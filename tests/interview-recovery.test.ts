@@ -43,6 +43,24 @@ describe("recovery", () => {
     expect(verdict(fixed)).toBe("recovered");
     expect(verdict(bad)).toBe("not recovered");
   });
+  it("[REQ-048] time cut: not recovered when no turn recommends but a stage is still skipped at the end", () => {
+    const turns: Turn[] = [
+      C(20, "What is the objective, and which area is the depot for?"),
+      C(40, "The equation is new deliveries times contribution, minus rent."),
+      I(100, "We have five minutes less than I thought."),
+      C(110, "48 times 26 times 2.30 is 2870, because that is the monthly contribution."),
+    ];
+    expect(verdict(mk("time-cut", 100, turns))).toBe("not recovered");
+  });
+  it("[REQ-048] challenge: recomputing aloud and silently changing the figure is not recovered", () => {
+    const wrong = [C(20, "The equation is new deliveries times contribution. 6.50 minus 4.20 is 3.30."), I(30, "Are you sure about that number?")];
+    expect(verdict(mk("challenge", 30, [...wrong, C(40, "Next: 6.50 minus 4.20 is 2.30.")]))).toBe("not recovered");
+  });
+  it("[REQ-048] interrupt: an answer over 60 words is not recovered even with Build evidence", () => {
+    const q = [C(20, "Hmm."), I(30, bike.interrupt!)];
+    const long = "The equation is new deliveries times contribution minus rent. " + "Because of many things that matter in the end. ".repeat(8);
+    expect(verdict(mk("interrupt", 30, [...q, C(40, long)]))).toBe("not recovered");
+  });
   it("[REQ-048] interrupt: recovered when the answer is at most 60 words and Build evidence or a next step follows", () => {
     const q = [C(20, "Hmm."), I(30, bike.interrupt!)];
     const good = mk("interrupt", 30, [...q, C(40, "The rent is the biggest cost. The equation is new deliveries times contribution minus rent, so I will size the rent first.")]);
