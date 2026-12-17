@@ -1,0 +1,60 @@
+{
+  "id": "ch-returns",
+  "type": "chart",
+  "origin": "original",
+  "title": "Online returns by category",
+  "prompt": "An online retailer shows the share of orders returned, in per cent, for four product categories this year and last year. What does the chart show, what does it imply, and what would you ask for next?",
+  "chart": {
+    "kind": "bar",
+    "unit": "per cent of orders",
+    "x": [
+      "Shoes",
+      "Dresses",
+      "Electronics",
+      "Homeware"
+    ],
+    "series": [
+      {
+        "name": "last",
+        "values": [
+          22,
+          30,
+          8,
+          6
+        ]
+      },
+      {
+        "name": "now",
+        "values": [
+          25,
+          38,
+          7,
+          6
+        ]
+      }
+    ]
+  },
+  "assumption": true,
+  "insights": [
+    {
+      "id": "i-dresses",
+      "text": "Dresses have the highest return rate, at 38%, up 8 points.",
+      "formula": "now_1 - last_1",
+      "expected": 8
+    },
+    {
+      "id": "i-relative",
+      "text": "The dress return rate rose by 26.7% on last year.",
+      "formula": "now_1 / last_1 - 1",
+      "expected": 0.266667
+    },
+    {
+      "id": "i-stable",
+      "text": "Electronics and homeware stay low and steady."
+    },
+    {
+      "id": "i-ask",
+      "text": "Ask for the reasons given for dress returns, such as fit or colour."
+    }
+  ]
+}

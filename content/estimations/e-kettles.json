@@ -1,0 +1,129 @@
+{
+  "id": "e-kettles",
+  "type": "estimation",
+  "origin": "original",
+  "title": "Kettles sold in the UK",
+  "prompt": "How many kettles are sold in the UK in a year?",
+  "clockS": 480,
+  "topics": [
+    {
+      "id": "t-scope",
+      "terms": [
+        "travel",
+        "hot water tap",
+        "what counts",
+        "include"
+      ],
+      "answer": "Electric kettles for the home. Hot water taps do not count."
+    },
+    {
+      "id": "t-who",
+      "terms": [
+        "offices",
+        "businesses",
+        "who buys"
+      ],
+      "answer": "Households only."
+    },
+    {
+      "id": "t-year",
+      "terms": [
+        "year",
+        "annual",
+        "period"
+      ],
+      "answer": "One calendar year."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "hh_uk",
+      "value": 28400000,
+      "unit": "households",
+      "anchor": "A-002"
+    },
+    {
+      "id": "own",
+      "value": 0.97,
+      "unit": "share of households with a kettle",
+      "assumption": true
+    },
+    {
+      "id": "life",
+      "value": 6,
+      "unit": "years a kettle lasts",
+      "assumption": true
+    },
+    {
+      "id": "new_hh",
+      "value": 150000,
+      "unit": "new households a year",
+      "assumption": true
+    },
+    {
+      "id": "pop_uk",
+      "value": 68265209,
+      "unit": "people",
+      "anchor": "A-001"
+    },
+    {
+      "id": "per_person",
+      "value": 0.07,
+      "unit": "kettles bought per person per year",
+      "assumption": true
+    }
+  ],
+  "depths": {
+    "quick": {
+      "equation": "Households with a kettle divided by the years a kettle lasts.",
+      "steps": [
+        {
+          "id": "owners",
+          "label": "Households with a kettle",
+          "formula": "hh_uk * own",
+          "expected": 27548000
+        },
+        {
+          "id": "kettles",
+          "label": "Kettles a year",
+          "formula": "owners / life",
+          "expected": 4591330
+        }
+      ]
+    },
+    "full": {
+      "equation": "Replacements, plus first kettles for new households.",
+      "steps": [
+        {
+          "id": "replace",
+          "label": "Replacements",
+          "formula": "hh_uk * own / life",
+          "expected": 4591330
+        },
+        {
+          "id": "first_k",
+          "label": "First kettles",
+          "formula": "new_hh * own",
+          "expected": 145500
+        },
+        {
+          "id": "kettles_full",
+          "label": "Kettles a year",
+          "formula": "replace + first_k",
+          "expected": 4736830
+        }
+      ]
+    }
+  },
+  "reference": {
+    "formula": "kettles",
+    "expected": 4591330
+  },
+  "tolerance": 1.5,
+  "check": {
+    "method": "People side: population times kettles bought per person per year.",
+    "formula": "pop_uk * per_person",
+    "expected": 4778560
+  },
+  "sensitive": "Years a kettle lasts."
+}

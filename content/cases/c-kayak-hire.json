@@ -139,6 +139,18 @@
       "value": 120000,
       "unit": "£",
       "assumption": true
+    },
+    {
+      "id": "fleet_this",
+      "value": 55,
+      "unit": "boats",
+      "assumption": true
+    },
+    {
+      "id": "util_this",
+      "value": 400,
+      "unit": "hours per boat",
+      "assumption": true
     }
   ],
   "steps": [
@@ -183,6 +195,12 @@
       "label": "Fall in profit",
       "formula": "profit_last - profit_this",
       "expected": 18000
+    },
+    {
+      "id": "growth",
+      "label": "Rise in hours rented",
+      "formula": "hours_this / hours_last - 1",
+      "expected": 0.1
     }
   ],
   "key": {

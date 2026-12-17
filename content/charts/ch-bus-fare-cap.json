@@ -1,0 +1,59 @@
+{
+  "id": "ch-bus-fare-cap",
+  "type": "chart",
+  "origin": "original",
+  "title": "Bus journeys after a fare cap",
+  "prompt": "A bus operator shows weekly journeys, in thousands, for eight weeks. A fare cap started at the beginning of week 5. What does the chart show, what does it imply, and what would you ask for next?",
+  "chart": {
+    "kind": "line",
+    "unit": "thousands of journeys",
+    "x": [
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "W7",
+      "W8"
+    ],
+    "series": [
+      {
+        "name": "journeys",
+        "values": [
+          40,
+          41,
+          39,
+          40,
+          46,
+          49,
+          51,
+          52
+        ]
+      }
+    ]
+  },
+  "assumption": true,
+  "insights": [
+    {
+      "id": "i-rise",
+      "text": "Journeys rose from 40 thousand in week 4 to 52 thousand in week 8, a 30% rise.",
+      "formula": "journeys_7 / journeys_3 - 1",
+      "expected": 0.3
+    },
+    {
+      "id": "i-flat",
+      "text": "Before the cap, journeys were flat at about 40 thousand a week."
+    },
+    {
+      "id": "i-slowing",
+      "text": "Growth is slowing: week 8 added only 1 thousand journeys.",
+      "formula": "journeys_7 - journeys_6",
+      "expected": 1
+    },
+    {
+      "id": "i-ask",
+      "text": "Ask for revenue per journey: more journeys at a capped fare may still mean less income."
+    }
+  ]
+}

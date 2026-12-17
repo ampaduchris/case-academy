@@ -1,0 +1,148 @@
+{
+  "id": "e-school-shoes",
+  "type": "estimation",
+  "origin": "original",
+  "title": "School shoes in England",
+  "prompt": "How many pairs of school shoes are bought for pupils in England in a year?",
+  "clockS": 480,
+  "topics": [
+    {
+      "id": "t-scope",
+      "terms": [
+        "trainers",
+        "school shoes",
+        "what counts",
+        "include"
+      ],
+      "answer": "Shoes bought to wear to school. Trainers for sport do not count."
+    },
+    {
+      "id": "t-who",
+      "terms": [
+        "pupils",
+        "private",
+        "independent",
+        "which schools"
+      ],
+      "answer": "Pupils in all schools in England, state and independent."
+    },
+    {
+      "id": "t-year",
+      "terms": [
+        "year",
+        "annual",
+        "period"
+      ],
+      "answer": "One school year."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "pupils",
+      "value": 8920227,
+      "unit": "pupils",
+      "anchor": "A-006"
+    },
+    {
+      "id": "wear_share",
+      "value": 0.95,
+      "unit": "share of pupils who wear school shoes",
+      "assumption": true
+    },
+    {
+      "id": "pairs",
+      "value": 1.5,
+      "unit": "pairs per pupil per year",
+      "assumption": true
+    },
+    {
+      "id": "primary_share",
+      "value": 0.55,
+      "unit": "share of pupils in primary school",
+      "assumption": true
+    },
+    {
+      "id": "pairs_primary",
+      "value": 2,
+      "unit": "pairs per primary pupil per year",
+      "assumption": true
+    },
+    {
+      "id": "pairs_secondary",
+      "value": 1.2,
+      "unit": "pairs per secondary pupil per year",
+      "assumption": true
+    },
+    {
+      "id": "births",
+      "value": 591072,
+      "unit": "live births a year",
+      "anchor": "A-004"
+    },
+    {
+      "id": "ages",
+      "value": 14,
+      "unit": "year groups of school age",
+      "assumption": true
+    },
+    {
+      "id": "england_share",
+      "value": 0.94,
+      "unit": "share of births in England",
+      "assumption": true
+    }
+  ],
+  "depths": {
+    "quick": {
+      "equation": "Pupils who wear school shoes times pairs per pupil per year.",
+      "steps": [
+        {
+          "id": "wearers",
+          "label": "Pupils who wear school shoes",
+          "formula": "pupils * wear_share",
+          "expected": 8474220
+        },
+        {
+          "id": "shoes",
+          "label": "Pairs a year",
+          "formula": "wearers * pairs",
+          "expected": 12711300
+        }
+      ]
+    },
+    "full": {
+      "equation": "Primary pupils, whose feet grow fast, and secondary pupils, each times their own rate.",
+      "steps": [
+        {
+          "id": "primary_n",
+          "label": "Pairs for primary pupils",
+          "formula": "pupils * primary_share * pairs_primary",
+          "expected": 9812250
+        },
+        {
+          "id": "secondary_n",
+          "label": "Pairs for secondary pupils",
+          "formula": "pupils * (1 - primary_share) * pairs_secondary",
+          "expected": 4816920
+        },
+        {
+          "id": "shoes_full",
+          "label": "Pairs a year",
+          "formula": "primary_n + secondary_n",
+          "expected": 14629200
+        }
+      ]
+    }
+  },
+  "reference": {
+    "formula": "shoes",
+    "expected": 12711300
+  },
+  "tolerance": 1.5,
+  "check": {
+    "method": "Cohort side: births a year in England times the number of school year groups times pairs per pupil.",
+    "formula": "births * england_share * ages * pairs",
+    "expected": 11667800
+  },
+  "sensitive": "Pairs per primary pupil per year."
+}

@@ -162,13 +162,19 @@
       "formula": "setup / net_month",
       "expected": 8.408,
       "tol": 0.002
+    },
+    {
+      "id": "net_no_shift",
+      "label": "Net a month with no shift",
+      "formula": "per_day * days * contribution - rent",
+      "expected": 1788
     }
   ],
   "key": {
     "Ask": "Restate: should a second depot open on the east side. Ask for the objective and the area. Profit is the goal.",
     "Build": "Extra profit is new deliveries times contribution, minus rent, set against set-up. Hypothesis: it pays only if most deliveries are new.",
     "Compute": "£6.50 minus £4.20 is £2.30. 48 new deliveries times 26 days times £2.30 is about £2,870. Less £1,800 rent is about £1,070 a month.",
-    "Check": "With no shift the net would be about £2,450 a month, so the shift matters. Payback is £9,000 over £1,070, about 8.4 months.",
+    "Check": "With no shift the net would be about £1,788 a month, so the shift matters. Payback is £9,000 over £1,070, about 8.4 months.",
     "Conclude": "Recommend opening. Payback is about 8.4 months, inside twelve. Risk: the 20% shift may be higher. Next step: pilot with three riders."
   },
   "timing": [

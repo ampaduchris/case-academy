@@ -1,0 +1,16 @@
+# Sources
+
+Every real-world figure in the content carries an anchor id from this table (spec REQ-178). Each anchor gives the value, unit, year, source, URL, the sentence or table cell quoted from the source, the date it was read and a confidence. Figures about invented clients, towns and charts are not anchors: they are marked `assumption` in the content.
+
+All sources are UK official statistics published under the Open Government Licence. The reasoning behind each anchor (why this source, how it is used, what it does not cover) is in `docs/REASONING_AUDIT.md`.
+
+Confidence: high means an official statistic quoted from the page for the stated year. A later release of the same series may exist; the year column says which release is used.
+
+| Id | Value | Unit | Year | Source | URL | Quote | Accessed | Confidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A-001 | 68265209 | people, UK resident population | 2023 (mid-year) | Office for National Statistics, Population estimates for the UK, England, Wales, Scotland and Northern Ireland: mid-2023 | https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2023 | "We estimate the UK population at mid-2023 as 68.3 million (68,265,209)." | 2026-12-17 | high |
+| A-002 | 28400000 | households, UK | 2023 | Office for National Statistics, Families and households in the UK: 2023 | https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2023 | "There were an estimated 28.4 million households in the UK in 2023." | 2026-12-17 | high |
+| A-003 | 2.36 | residents per household, UK | 2023 | Office for National Statistics, Families and households in the UK: 2023 | https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2023 | "The average household size was 2.36 residents per household, similar to the size in 2013 (2.37 residents)." | 2026-12-17 | high |
+| A-004 | 591072 | live births, England and Wales | 2023 | Office for National Statistics, Births in England and Wales: 2023 | https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/bulletins/birthsummarytablesenglandandwales/2023 | "In 2023, there were 591,072 live births in England and Wales" (the sentence continues with a comparison with 2022) | 2026-12-17 | high |
+| A-005 | 33967000 | licensed cars, UK, end of December | 2024 | Department for Transport, Vehicle licensing statistics, United Kingdom: 2024 | https://www.gov.uk/government/statistics/vehicle-licensing-statistics-2024/vehicle-licensing-statistics-united-kingdom-2024 | Table 3 (licensed road-using vehicles by body type, UK, 2024), row "Cars", licensed vehicles in thousands: 33,967 | 2026-12-17 | high |
+| A-006 | 8920227 | pupils in all schools in England, January census | 2026 | Department for Education, Schools, pupils and their characteristics | https://explore-education-statistics.service.gov.uk/find-statistics/school-pupils-and-their-characteristics | "There are just over 8.9 million pupils in January 2026, a decrease of 112,200 from last year"; headline count of pupils of all ages: 8,920,227 | 2026-12-17 | high |

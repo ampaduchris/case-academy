@@ -1,0 +1,199 @@
+{
+  "id": "c-car-park-price",
+  "type": "case",
+  "origin": "original",
+  "title": "Station car park: cut the price?",
+  "family": "pricing",
+  "interviewerLed": true,
+  "prompt": "A rail operator runs a 400-space car park at a commuter station, charging £8 a day. It is often half empty. Should it cut the price?",
+  "objective": "Raise car park income.",
+  "clockS": 1500,
+  "topics": [
+    {
+      "id": "t-objective",
+      "terms": [
+        "objective",
+        "goal",
+        "target",
+        "aim"
+      ],
+      "answer": "More income from the car park. Rail journeys are a bonus."
+    },
+    {
+      "id": "t-weekends",
+      "terms": [
+        "weekend*",
+        "saturday",
+        "sunday"
+      ],
+      "answer": "Weekends are free and out of scope."
+    },
+    {
+      "id": "t-season",
+      "terms": [
+        "season ticket*",
+        "permit*",
+        "monthly"
+      ],
+      "answer": "There are no season tickets for the car park."
+    }
+  ],
+  "data": [
+    {
+      "id": "d-occupancy",
+      "keywords": [
+        "occupancy",
+        "filled",
+        "how full"
+      ],
+      "text": "On weekdays 65% of spaces are filled."
+    },
+    {
+      "id": "d-trial",
+      "keywords": [
+        "trial",
+        "elastic*",
+        "lower price"
+      ],
+      "text": "A trial at another station found that a £6 price filled 90% of spaces."
+    },
+    {
+      "id": "d-days",
+      "keywords": [
+        "days",
+        "weekdays",
+        "charging"
+      ],
+      "text": "The car park charges on 250 weekdays a year."
+    },
+    {
+      "id": "d-costs",
+      "keywords": [
+        "costs",
+        "running"
+      ],
+      "text": "Running costs are fixed. The operator pays no fee per car."
+    },
+    {
+      "id": "d-council",
+      "keywords": [
+        "council",
+        "nearby",
+        "alternative"
+      ],
+      "text": "A council car park nearby charges £5."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "spaces",
+      "value": 400,
+      "unit": "spaces",
+      "assumption": true
+    },
+    {
+      "id": "price_now",
+      "value": 8,
+      "unit": "£ a day",
+      "assumption": true
+    },
+    {
+      "id": "occ_now",
+      "value": 0.65,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "price_new",
+      "value": 6,
+      "unit": "£ a day",
+      "assumption": true
+    },
+    {
+      "id": "occ_new",
+      "value": 0.9,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "days",
+      "value": 250,
+      "unit": "days a year",
+      "assumption": true
+    },
+    {
+      "id": "council",
+      "value": 5,
+      "unit": "£ a day",
+      "assumption": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "rev_now",
+      "label": "Daily income now",
+      "formula": "spaces * occ_now * price_now",
+      "expected": 2080
+    },
+    {
+      "id": "rev_new",
+      "label": "Daily income at £6",
+      "formula": "spaces * occ_new * price_new",
+      "expected": 2160
+    },
+    {
+      "id": "gain_day",
+      "label": "Gain a day",
+      "formula": "rev_new - rev_now",
+      "expected": 80
+    },
+    {
+      "id": "gain_year",
+      "label": "Gain a year",
+      "formula": "gain_day * days",
+      "expected": 20000
+    },
+    {
+      "id": "breakeven",
+      "label": "Occupancy needed at £6 to match today",
+      "formula": "rev_now / (spaces * price_new)",
+      "expected": 0.866667
+    }
+  ],
+  "key": {
+    "Ask": "Restate: 400 spaces at £8 a day, often half empty. Ask the objective, whether weekends count and whether season tickets exist.",
+    "Build": "Income is spaces times occupancy times price. Compare today with the lower price. Hypothesis: a lower price fills enough spaces to raise income.",
+    "Compute": "Today 400 spaces at 65% and £8 earn £2,080 a day. At £6 and 90% they earn £2,160, a gain of £80 a day, or £20,000 a year.",
+    "Check": "Break-even at £6 needs 86.7% occupancy. The trial reached 90%, a thin margin of safety. The council car park at £5 still undercuts the new price.",
+    "Conclude": "Cut the price to £6, with care. It adds about £20,000 a year if the trial result holds, but break-even is 86.7%. Risk: a smaller rise in use loses money. Next: trial £6 for three months and track daily occupancy."
+  },
+  "timing": [
+    {
+      "stage": "Ask",
+      "minutes": 2
+    },
+    {
+      "stage": "Build",
+      "minutes": 3
+    },
+    {
+      "stage": "Compute",
+      "minutes": 8
+    },
+    {
+      "stage": "Check",
+      "minutes": 4
+    },
+    {
+      "stage": "Conclude",
+      "minutes": 3
+    }
+  ],
+  "scripted": [
+    "What would you ask the operator?",
+    "How would you compare the two prices?",
+    "How sure are you of the gain?",
+    "What do you recommend?"
+  ],
+  "interrupt": "Before you go on: what occupancy does the lower price need?"
+}

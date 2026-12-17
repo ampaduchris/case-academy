@@ -1,9 +1,10 @@
-// Content lint (spec REQ-170, REQ-174). Run by the build: `node scripts/lint-content.ts [dir]`.
+// Content lint (spec REQ-170, REQ-174 to REQ-179, REQ-185). Run by the build: `node scripts/lint-content.ts [dir]`.
 // Exits 1 and names the file and the field of every problem.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import Ajv from "ajv";
+import { leakedAnswers, parseSources, sourceProblems, verifyNumbers, type Anchor } from "./lint-numbers.ts";
 
 export const TYPE_DIRS: Record<string, string> = {
   case: "cases",
@@ -95,8 +96,10 @@ function keywordProblems(file: string, c: any): Problem[] {
   return out;
 }
 
-export function lintItems(items: { file: string; json: unknown }[]): Problem[] {
+/** With `anchors` (from content/SOURCES.md) the source rules of REQ-178 and REQ-179 run too. */
+export function lintItems(items: { file: string; json: unknown }[], anchors?: Map<string, Anchor>): Problem[] {
   const out: Problem[] = [];
+  const used = new Set<string>();
   const v = getValidators();
   for (const { file, json } of items) {
     const type = (json as { type?: unknown } | null)?.type;
@@ -112,6 +115,13 @@ export function lintItems(items: { file: string; json: unknown }[]): Problem[] {
       continue;
     }
     if (type === "case") out.push(...keywordProblems(file, json));
+    out.push(...verifyNumbers(file, json), ...leakedAnswers(file, json));
+    if (anchors) out.push(...sourceProblems(file, json, anchors, used));
+  }
+  if (anchors) {
+    for (const id of anchors.keys()) {
+      if (!used.has(id)) out.push({ file: "SOURCES.md", field: id, message: `anchor ${id} is used by no content item` });
+    }
   }
   return out;
 }
@@ -131,7 +141,10 @@ export function lintDir(dir: string): Problem[] {
       }
     }
   }
-  return [...problems, ...lintItems(items)];
+  const src = join(dir, "SOURCES.md");
+  if (!existsSync(src)) return [...problems, { file: "SOURCES.md", field: "(file)", message: "content/SOURCES.md is missing" }, ...lintItems(items)];
+  const parsed = parseSources(readFileSync(src, "utf8"));
+  return [...problems, ...parsed.problems, ...lintItems(items, parsed.anchors)];
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

@@ -1,0 +1,204 @@
+{
+  "id": "c-gym-price",
+  "type": "case",
+  "origin": "original",
+  "title": "Gym membership: raise the price?",
+  "family": "pricing",
+  "interviewerLed": false,
+  "prompt": "A council leisure centre runs a gym with 2,000 members paying £30 a month. It wants to raise the price to £35. Should it?",
+  "objective": "Raise monthly margin without losing the gym's place as an affordable option.",
+  "clockS": 1500,
+  "topics": [
+    {
+      "id": "t-objective",
+      "terms": [
+        "objective",
+        "goal",
+        "target",
+        "aim"
+      ],
+      "answer": "More margin each month. The council also wants the gym to stay affordable."
+    },
+    {
+      "id": "t-timing",
+      "terms": [
+        "timing",
+        "start",
+        "notice"
+      ],
+      "answer": "The new price would start in three months, after a month's notice."
+    },
+    {
+      "id": "t-concessions",
+      "terms": [
+        "concession*",
+        "students",
+        "pensioners"
+      ],
+      "answer": "Concession prices stay as they are. Only the full price changes."
+    }
+  ],
+  "data": [
+    {
+      "id": "d-churn",
+      "keywords": [
+        "leave",
+        "cancel*",
+        "survey"
+      ],
+      "text": "A survey suggests 8% of members would leave at £35."
+    },
+    {
+      "id": "d-cost",
+      "keywords": [
+        "costs",
+        "variable",
+        "per member"
+      ],
+      "text": "Each member costs about £4 a month in towels, cleaning and card fees."
+    },
+    {
+      "id": "d-rivals",
+      "keywords": [
+        "competit*",
+        "rival*",
+        "private gym"
+      ],
+      "text": "A private gym two miles away charges £39 a month."
+    },
+    {
+      "id": "d-capacity",
+      "keywords": [
+        "capacity",
+        "peak",
+        "waiting list"
+      ],
+      "text": "The gym floor is full at peak times, and 300 people wait for classes."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "members",
+      "value": 2000,
+      "unit": "members",
+      "assumption": true
+    },
+    {
+      "id": "price_now",
+      "value": 30,
+      "unit": "£ per month",
+      "assumption": true
+    },
+    {
+      "id": "price_new",
+      "value": 35,
+      "unit": "£ per month",
+      "assumption": true
+    },
+    {
+      "id": "churn",
+      "value": 0.08,
+      "unit": "share of members who leave",
+      "assumption": true
+    },
+    {
+      "id": "var_cost",
+      "value": 4,
+      "unit": "£ per member per month",
+      "assumption": true
+    },
+    {
+      "id": "rival",
+      "value": 39,
+      "unit": "£ per month",
+      "assumption": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "unit_now",
+      "label": "Margin per member now",
+      "formula": "price_now - var_cost",
+      "expected": 26
+    },
+    {
+      "id": "unit_new",
+      "label": "Margin per member at the new price",
+      "formula": "price_new - var_cost",
+      "expected": 31
+    },
+    {
+      "id": "margin_now",
+      "label": "Monthly margin now",
+      "formula": "members * unit_now",
+      "expected": 52000
+    },
+    {
+      "id": "members_new",
+      "label": "Members after the rise",
+      "formula": "members * (1 - churn)",
+      "expected": 1840
+    },
+    {
+      "id": "margin_new",
+      "label": "Monthly margin after the rise",
+      "formula": "members_new * unit_new",
+      "expected": 57040
+    },
+    {
+      "id": "gain",
+      "label": "Gain a month",
+      "formula": "margin_new - margin_now",
+      "expected": 5040
+    },
+    {
+      "id": "full_new",
+      "label": "Margin if nobody left",
+      "formula": "members * unit_new",
+      "expected": 62000
+    },
+    {
+      "id": "breakeven",
+      "label": "Share who can leave before the rise loses money",
+      "formula": "1 - margin_now / full_new",
+      "expected": 0.16129
+    }
+  ],
+  "key": {
+    "Ask": "Restate: a rise from £30 to £35 a month for 2,000 members. Ask the objective, the start date and whether concessions change.",
+    "Build": "Compare monthly margin before and after: members times margin per member. Hypothesis: the rise pays if fewer members leave than the break-even share.",
+    "Compute": "Today 2,000 members at £26 of margin give £52,000 a month. At £35, 1,840 members at £31 give £57,040, a gain of £5,040.",
+    "Check": "Break-even: the rise pays unless more than 16.1% leave (one minus £52,000 over £62,000). The survey's 8% is about half that. A rival at £39 makes a large loss less likely.",
+    "Conclude": "Raise the price to £35. It adds £5,040 a month, and the survey loss is about half the break-even share. Risk: members say one thing in a survey and do another. Next: keep concessions and track cancellations each month."
+  },
+  "timing": [
+    {
+      "stage": "Ask",
+      "minutes": 2
+    },
+    {
+      "stage": "Build",
+      "minutes": 3
+    },
+    {
+      "stage": "Compute",
+      "minutes": 10
+    },
+    {
+      "stage": "Check",
+      "minutes": 4
+    },
+    {
+      "stage": "Conclude",
+      "minutes": 3
+    }
+  ],
+  "brainstorm": "How else could the gym raise its margin without a price rise?",
+  "interrupt": "Before you go on: what share of members could leave before the rise stops paying?",
+  "hints": {
+    "Build": [
+      "Compare margin, not revenue.",
+      "Work out how many members can leave before the rise loses money."
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "ch-energy-cost",
+  "type": "chart",
+  "origin": "original",
+  "title": "Energy cost per square metre",
+  "prompt": "A retailer shows energy cost per square metre for its large and small stores over five years. What does the chart show, what does it imply, and what would you ask for next?",
+  "chart": {
+    "kind": "line",
+    "unit": "£ per square metre",
+    "x": [
+      "Year 1",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5"
+    ],
+    "series": [
+      {
+        "name": "large",
+        "values": [
+          20,
+          22,
+          30,
+          28,
+          26
+        ]
+      },
+      {
+        "name": "small",
+        "values": [
+          24,
+          27,
+          39,
+          38,
+          37
+        ]
+      }
+    ]
+  },
+  "assumption": true,
+  "insights": [
+    {
+      "id": "i-gap",
+      "text": "Small stores cost more per square metre in every year."
+    },
+    {
+      "id": "i-wider",
+      "text": "In year 5 small stores cost £11 more per square metre than large stores.",
+      "formula": "small_4 - large_4",
+      "expected": 11
+    },
+    {
+      "id": "i-recover",
+      "text": "Large stores came down 13.3% from the year 3 peak; small stores barely moved.",
+      "formula": "1 - large_4 / large_2",
+      "expected": 0.133333
+    },
+    {
+      "id": "i-ask",
+      "text": "Ask what large stores changed after year 3, such as lighting or heating controls."
+    }
+  ]
+}

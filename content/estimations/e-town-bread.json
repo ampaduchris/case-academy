@@ -47,9 +47,9 @@
     },
     {
       "id": "hh_size",
-      "value": 2.4,
+      "value": 2.36,
       "unit": "people per household",
-      "assumption": true
+      "anchor": "A-003"
     },
     {
       "id": "loaves",
@@ -102,13 +102,13 @@
           "id": "households",
           "label": "Households",
           "formula": "pop / hh_size",
-          "expected": 50000
+          "expected": 50847.5
         },
         {
           "id": "loaves_total",
           "label": "Loaves a week",
           "formula": "households * loaves",
-          "expected": 150000
+          "expected": 152542
         }
       ]
     },
@@ -119,26 +119,26 @@
           "id": "households_f",
           "label": "Households",
           "formula": "pop / hh_size",
-          "expected": 50000
+          "expected": 50847.5
         },
         {
           "id": "buyers",
           "label": "Households that buy",
           "formula": "households_f * (1 - bake_share)",
-          "expected": 45000
+          "expected": 45762.7
         },
         {
           "id": "loaves_full",
           "label": "Loaves a week",
           "formula": "buyers * loaves_buyers",
-          "expected": 157500
+          "expected": 160169
         }
       ]
     }
   },
   "reference": {
     "formula": "households * loaves",
-    "expected": 150000
+    "expected": 152542
   },
   "tolerance": 1.5,
   "check": {
