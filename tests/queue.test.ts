@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { queue, type DrillState } from "../src/plan/drills";
 import { SKILLS, freshSkills, type SkillMap } from "../src/plan/skills";

@@ -5,18 +5,17 @@ import {
   STYLE_TABLE, advance, canHint, canSend, clockState, drawSeed, endSession, parseSeed, requestHint, setStage, startSession, stepper, takeTurn,
   type Session, type Style,
 } from "../interview/engine";
-import { SPRINT_ITEM_S, describeResult, gradeItem, newSprint, record, summarise, type Sprint } from "../interview/sprint";
 import { score } from "../scorer";
 import type { Attempt, Scorecard, Stage } from "../scorer";
 import { STAGES } from "../scorer/types";
 import { toScorerItem } from "../engine/practice";
-import type { MathsFamily } from "../maths/sprint";
+import { FAMILIES, SprintRun } from "./SprintRun";
+import { SPRINT_ITEM_S } from "../interview/sprint";
 import { ScorecardView } from "./Scorecard";
 import { CONTENT } from "./content";
-import { addAttempt, addSprint, clearCurrent, loadCurrent, saveCurrent, storageNotice } from "./store";
+import { addAttempt, clearCurrent, loadCurrent, saveCurrent, storageNotice } from "./store";
 
 const INTERVIEW_ITEMS = CONTENT.filter((i) => i.type === "case" || i.type === "estimation");
-const FAMILIES = CONTENT.filter((i) => i.type === "maths") as unknown as MathsFamily[];
 const STYLES = Object.keys(STYLE_TABLE) as Style[];
 
 const useHash = (): string => {
@@ -277,116 +276,43 @@ function Run(props: {
   );
 }
 
-// ---- maths sprint (REQ-110 to REQ-118) ----
+// ---- maths sprint (REQ-110 to REQ-118): setup here, the run in SprintRun ----
 
 function SprintPage() {
   const groups = [...new Set(FAMILIES.map((f) => f.group))].sort();
   const [seedText, setSeedText] = useState(() => String(drawSeed(Math.random)));
   const [chosen, setChosen] = useState<string[]>(groups);
-  const [sprint, setSprint] = useState<Sprint | null>(null);
-  const [id, setId] = useState("");
-  const [startedAt, setStartedAt] = useState(0);
-  const [now, setNow] = useState(0);
-  const [last, setLast] = useState<ReturnType<typeof describeResult> | null>(null);
-  const [answer, setAnswer] = useState("");
-  const live = useRef({ sprint, startedAt });
-  live.current = { sprint, startedAt };
-
-  const index = sprint ? sprint.results.length : 0;
-  const done = sprint !== null && index >= sprint.items.length;
-
-  const finish = (answerText: string | null) => {
-    const { sprint: sp, startedAt: t0 } = live.current;
-    if (!sp || sp.results.length >= sp.items.length) return;
-    const it = sp.items[sp.results.length]!;
-    const r = gradeItem(it, answerText, Date.now() - t0);
-    const next = record(sp, r);
-    setSprint(next);
-    setLast(describeResult(it, r.outcome));
-    setAnswer("");
-    setStartedAt(Date.now());
-    setNow(Date.now());
-    addSprint({ id, seed: sp.seed, at: Date.now(), results: next.results });
-  };
-
-  useEffect(() => {
-    if (!sprint || done) return;
-    const t = setInterval(() => {
-      const n = Date.now();
-      setNow(n);
-      if (n - live.current.startedAt >= SPRINT_ITEM_S * 1000) finish(null);
-    }, 250);
-    return () => clearInterval(t);
-  }, [sprint !== null, done]);
-
+  const [started, setStarted] = useState<{ seed: number; groups: string[]; id: string } | null>(null);
   const seed = parseSeed(seedText);
-  if (!sprint) {
+  if (started) {
     return (
       <section>
         <h2>Maths sprint</h2>
-        <p>Ten questions, {SPRINT_ITEM_S} seconds each.</p>
-        <p>
-          <label>
-            Seed <input type="text" value={seedText} onInput={(e) => setSeedText((e.target as HTMLInputElement).value)} />
-          </label>
-        </p>
-        <fieldset>
-          <legend>Groups</legend>
-          {groups.map((g) => (
-            <label key={g}>
-              <input type="checkbox" checked={chosen.includes(g)} onChange={(e) => setChosen((e.target as HTMLInputElement).checked ? [...chosen, g] : chosen.filter((x) => x !== g))} /> {g}{" "}
-            </label>
-          ))}
-        </fieldset>
-        <button
-          type="button"
-          disabled={seed === null || chosen.length === 0}
-          onClick={() => {
-            setSprint(newSprint(FAMILIES, seed!, chosen));
-            setId(`sprint-${Date.now().toString(36)}`);
-            setStartedAt(Date.now());
-            setNow(Date.now());
-          }}
-        >
-          Start sprint
-        </button>
-        <p><a href="#/interview">Back to interviewer mode</a></p>
+        <SprintRun seed={started.seed} groups={started.groups} id={started.id} done={() => <p><a href="#/interview">Back to interviewer mode</a></p>} />
       </section>
     );
   }
-  const item = sprint.items[index];
-  const left = Math.max(0, SPRINT_ITEM_S - Math.floor((now - startedAt) / 1000));
-  const sum = summarise(sprint);
   return (
     <section>
       <h2>Maths sprint</h2>
-      {!done && item ? (
-        <form onSubmit={(e) => { e.preventDefault(); finish(answer); }}>
-          <p data-testid="item-count">Item {index + 1} of {sprint.items.length}</p>
-          <p data-testid="question">{item.question}</p>
-          <p>Seconds left: <span data-testid="countdown">{left}</span></p>
-          <p>
-            <label>
-              Answer <input type="text" autoFocus value={answer} onInput={(e) => setAnswer((e.target as HTMLInputElement).value)} />
-            </label>
-          </p>
-        </form>
-      ) : null}
-      {last ? (
-        <div data-testid="last-result" aria-live="polite">
-          <p><strong>{last.outcome === "right" ? "Right" : last.outcome === "wrong" ? "Wrong" : "Time"}</strong></p>
-          <p>{last.question}</p>
-          <p>Reference value: {last.reference}</p>
-          <p>{last.method}</p>
-        </div>
-      ) : null}
-      {done ? (
-        <div data-testid="sprint-summary">
-          <p>Right: {sum.right} of {sprint.items.length}</p>
-          <p>Median time of answered items: {sum.medianMs === null ? "none answered" : `${(sum.medianMs / 1000).toFixed(1)} s`}</p>
-          <p><a href="#/interview">Back to interviewer mode</a></p>
-        </div>
-      ) : null}
+      <p>Ten questions, {SPRINT_ITEM_S} seconds each.</p>
+      <p>
+        <label>
+          Seed <input type="text" value={seedText} onInput={(e) => setSeedText((e.target as HTMLInputElement).value)} />
+        </label>
+      </p>
+      <fieldset>
+        <legend>Groups</legend>
+        {groups.map((g) => (
+          <label key={g}>
+            <input type="checkbox" checked={chosen.includes(g)} onChange={(e) => setChosen((e.target as HTMLInputElement).checked ? [...chosen, g] : chosen.filter((x) => x !== g))} /> {g}{" "}
+          </label>
+        ))}
+      </fieldset>
+      <button type="button" disabled={seed === null || chosen.length === 0} onClick={() => setStarted({ seed: seed!, groups: chosen, id: `sprint-${Date.now().toString(36)}` })}>
+        Start sprint
+      </button>
+      <p><a href="#/interview">Back to interviewer mode</a></p>
     </section>
   );
 }

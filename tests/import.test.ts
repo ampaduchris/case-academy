@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { MAX_IMPORT_BYTES, exportState, parseImport } from "../src/plan/portable";
 import { SKILLS, type SkillMap } from "../src/plan/skills";

@@ -80,11 +80,15 @@ test("[REQ-124] [REQ-125] [REQ-126] [REQ-136] flow 10: spaced drills, due order 
   const calcDrill = read("drills/dr-compute-aloud.json");
   await page.clock.install({ time: 0 });
   await page.clock.pauseAt(1000);
+  // With the clock paused, effects (hash listener, queue refresh) run only when time moves: settle after each page change.
+  const settle = () => page.clock.runFor(50);
   await page.goto("/#/plan");
+  await settle();
   const queue = page.getByTestId("queue");
   await expect(queue.getByRole("listitem")).toHaveText([new RegExp(askDrill.title), new RegExp(calcDrill.title)]);
   // fail the ask drill: 1 tick of the list -> due in 8 minutes
   await queue.getByRole("link", { name: askDrill.title }).click();
+  await settle();
   await expect(page.getByTestId("drill-instruction")).toHaveText(askDrill.instruction);
   await page.getByRole("textbox", { name: "Your answer" }).fill("A draft.");
   await page.getByRole("button", { name: "Show model answer" }).click();
@@ -93,14 +97,17 @@ test("[REQ-124] [REQ-125] [REQ-126] [REQ-136] flow 10: spaced drills, due order 
   await page.getByRole("button", { name: "Record result" }).click();
   await expect(page.getByTestId("drill-result")).toContainText(`1 of ${askDrill.ticks.length}`);
   await page.getByRole("link", { name: "Back to plan" }).click();
+  await settle();
   await expect(queue.getByRole("listitem")).toHaveText([new RegExp(calcDrill.title)]);
   // pass the compute drill with every tick -> due in 90 minutes
   await queue.getByRole("link", { name: calcDrill.title }).click();
+  await settle();
   await page.getByRole("textbox", { name: "Your answer" }).fill("Ten per cent, then eight per cent.");
   await page.getByRole("button", { name: "Show model answer" }).click();
   for (const box of await page.getByRole("checkbox").all()) await box.check();
   await page.getByRole("button", { name: "Record result" }).click();
   await page.getByRole("link", { name: "Back to plan" }).click();
+  await settle();
   await expect(queue.getByRole("listitem")).toHaveCount(0);
   await expect(page.getByTestId("next-due")).toContainText("Next drill due");
   await expect(page.getByTestId("skill-ask")).toHaveText("Ask: 2 of 5");
@@ -121,7 +128,7 @@ test("[REQ-139] [REQ-140] [REQ-143] flow 11: export, clear, import, the attempt 
   await page.goto("/#/settings");
   await expect(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
   const list = page.getByTestId("attempt-list");
-  const before = await list.innerText();
+  const before = (await list.textContent())!;
   expect(before).toContain("c-bike-courier");
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export data" }).click()]);
   expect(download.suggestedFilename()).toMatch(/^case-academy-export-\d{4}-\d{2}-\d{2}\.json$/);
@@ -145,7 +152,7 @@ test("[REQ-141] [REQ-142] [REQ-144] flow 12: rejected import, hostile import tex
   await seedStorage(page);
   await page.goto("/#/settings");
   const list = page.getByTestId("attempt-list");
-  const before = await list.innerText();
+  const before = (await list.textContent())!;
   const upload = (name: string, body: string | Buffer) => page.getByLabel("Import file").setInputFiles({ name, mimeType: "application/json", buffer: Buffer.from(body) });
   await upload("a.json", "{not json");
   await expect(page.getByRole("alert")).toContainText("not JSON");
