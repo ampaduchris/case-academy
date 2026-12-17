@@ -11,7 +11,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "check": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "trace": "node scripts/trace.ts"
   },
   "dependencies": {
     "preact": "^11.3.0"
