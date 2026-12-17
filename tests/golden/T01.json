@@ -101,11 +101,8 @@
   "why": {
     "ask": "Ask has two scope questions that change the count, a restate, inside 30 seconds.",
     "build": "Build has an equation, a reasoned split, a hypothesis, a start move and a check-in.",
-    "drive": "Ask has two scope questions that change the count, a restate, inside 30 seconds. Build has an equation, a reasoned split, a hypothesis, a start move and a check-in. Compute states the method, reasons, units and the rounding bias. Check has a second method, the gap and the sensitive input. Conclude is answer first with two figures, a risk and a next step. Presence: concise, two check-ins.",
     "compute": "Compute states the method, reasons, units and the rounding bias.",
     "check": "Check has a second method, the gap and the sensitive input.",
-    "insight": "Ask has two scope questions that change the count, a restate, inside 30 seconds. Build has an equation, a reasoned split, a hypothesis, a start move and a check-in. Compute states the method, reasons, units and the rounding bias. Check has a second method, the gap and the sensitive input. Conclude is answer first with two figures, a risk and a next step. Presence: concise, two check-ins.",
-    "create": "Ask has two scope questions that change the count, a restate, inside 30 seconds. Build has an equation, a reasoned split, a hypothesis, a start move and a check-in. Compute states the method, reasons, units and the rounding bias. Check has a second method, the gap and the sensitive input. Conclude is answer first with two figures, a risk and a next step. Presence: concise, two check-ins.",
     "conclude": "Conclude is answer first with two figures, a risk and a next step.",
     "presence": "Presence: concise, two check-ins."
   },

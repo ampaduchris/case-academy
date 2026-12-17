@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "drill.schema.json",
+  "title": "case-academy drill",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "type": {
+      "const": "drill"
+    },
+    "origin": {
+      "const": "original"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill": {
+      "enum": [
+        "ask",
+        "build",
+        "drive",
+        "compute",
+        "check",
+        "insight",
+        "conclude",
+        "maths"
+      ]
+    },
+    "instruction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ticks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 2
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "origin",
+    "title",
+    "skill",
+    "instruction",
+    "model",
+    "ticks"
+  ],
+  "additionalProperties": false
+}

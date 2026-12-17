@@ -75,11 +75,8 @@
   "why": {
     "ask": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
     "build": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
-    "drive": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
     "compute": "Compute is one unexplained share with no spoken operation.",
     "check": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
-    "insight": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
-    "create": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
     "conclude": "Conclude is a number only.",
     "presence": "Presence is brief and flat, with no check-in, but not rambling."
   },

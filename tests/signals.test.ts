@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { readFileSync } from "node:fs";
 import { SIGNALS, detectTurn, type Signal } from "../src/scorer/signals";
 import { loadItem } from "./helpers";

@@ -11,7 +11,7 @@ const cases: Case[] = [
   ["structure with two extras", [C(10, `${STRUCT} ${HYP} ${START}`)], {}, "BLD-4"],
   ["structure with all extras", [C(10, FULL)], {}, "BLD-5"],
   ["boundary: one extra", [C(10, `${STRUCT} ${HYP}`)], {}, "BLD-3"],
-  ["boundary: two extras", [C(10, `${STRUCT} ${START}`)], {}, "BLD-4"],
+  ["boundary: two extras", [C(10, `${STRUCT} ${START} ${CHECKIN}`)], {}, "BLD-4"],
   ["boundary: structure 90 s after Ask", [C(10, Q1), C(100, FULL)], {}, "BLD-5"],
   ["boundary: structure 91 s after Ask", [C(10, Q1), C(101, FULL)], {}, "BLD-4"],
   ["Ask skipped: structure 90 s after the prompt", [C(90, FULL)], {}, "BLD-5"],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { applyCaps, score, scoreWithTrace } from "../src/scorer";
 import { loadItem } from "./helpers";
 import { arbAttempt } from "./arb";
@@ -28,15 +28,16 @@ describe("scorer properties", () => {
     fc.assert(
       fc.property(arbAttempt, (a) => {
         const card = score(a, loadItem(a.itemId));
+        const rules = card.rules as Record<string, { rule: string } | undefined>;
         const active = activeOf(a);
         for (const d of ALL) {
           const s = (card.scores as Record<string, number | null>)[d];
           if (active.includes(d)) {
             expect(Number.isInteger(s) && s! >= 1 && s! <= 5, `${d}=${s}`).toBe(true);
-            expect(card.rules[d]?.rule).toMatch(/^[A-Z]{3}-[1-5]$/);
+            expect(rules[d]?.rule).toMatch(/^[A-Z]{3}-[1-5]$/);
           } else {
             expect(s).toBeNull();
-            expect(card.rules[d]).toBeUndefined();
+            expect(rules[d]).toBeUndefined();
           }
         }
         expect(Object.keys(card.rules).sort()).toEqual([...active].sort());
@@ -48,11 +49,14 @@ describe("scorer properties", () => {
     fc.assert(
       fc.property(arbAttempt, (a) => {
         const { scorecard, trace } = scoreWithTrace(a, loadItem(a.itemId));
+        const rules = scorecard.rules as Record<string, { rule: string }>;
+        const holdingBy = trace.rowsHolding as Record<string, number[]>;
+        const preCap = trace.preCap as Record<string, number | null>;
         for (const d of activeOf(a)) {
-          const holding = trace.rowsHolding[d]!;
+          const holding = holdingBy[d]!;
           const top = holding.length ? Math.max(...holding) : 1;
-          expect(scorecard.rules[d]!.rule.endsWith(`-${top}`), `${d}: ${scorecard.rules[d]!.rule} vs ${top}`).toBe(true);
-          expect(trace.preCap[d]).toBe(top);
+          expect(rules[d]!.rule.endsWith(`-${top}`), `${d}: ${rules[d]!.rule} vs ${top}`).toBe(true);
+          expect(preCap[d]).toBe(top);
         }
       }),
       { numRuns: 300 },
@@ -62,8 +66,9 @@ describe("scorer properties", () => {
     fc.assert(
       fc.property(arbAttempt, (a) => {
         const { scorecard, trace } = scoreWithTrace(a, loadItem(a.itemId));
+        const preCap2 = trace.preCap as Record<string, number | null>;
         for (const d of activeOf(a)) {
-          expect(scorecard.scores[d as keyof typeof scorecard.scores]!).toBeLessThanOrEqual(trace.preCap[d]!);
+          expect(scorecard.scores[d as keyof typeof scorecard.scores]!).toBeLessThanOrEqual(preCap2[d]!);
         }
         const once = applyCaps(trace.preCap, trace.capContext);
         const twice = applyCaps(once.scores, trace.capContext);

@@ -1,0 +1,58 @@
+{
+  "id": "ch-clinic-waiting",
+  "type": "chart",
+  "origin": "original",
+  "title": "Waiting time through the clinic day",
+  "prompt": "A clinic shows the average wait in minutes for each hour of the day. What does the chart show, what does it imply, and what would you ask for next?",
+  "chart": {
+    "kind": "line",
+    "unit": "minutes",
+    "x": [
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00"
+    ],
+    "series": [
+      {
+        "name": "wait",
+        "values": [
+          5,
+          8,
+          15,
+          22,
+          25,
+          18,
+          12,
+          20,
+          28,
+          15
+        ]
+      }
+    ]
+  },
+  "insights": [
+    {
+      "id": "i-peak",
+      "text": "The longest wait is 28 minutes, at 16:00.",
+      "formula": "wait_8",
+      "expected": 28
+    },
+    {
+      "id": "i-two-peaks",
+      "text": "There are two peaks, one around midday and one late in the afternoon."
+    },
+    {
+      "id": "i-afternoon",
+      "text": "The afternoon peak is 12% above the midday peak.",
+      "formula": "wait_8 / wait_4 - 1",
+      "expected": 0.12
+    }
+  ]
+}

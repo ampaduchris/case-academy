@@ -164,8 +164,8 @@
       5
     ],
     "insight": [
-      4,
-      5
+      3,
+      4
     ],
     "conclude": [
       4,
@@ -184,9 +184,24 @@
     "compute": "Compute: one slip (35 for 25), corrected aloud on the challenge, so no error stands; method and rounding are stated.",
     "check": "Check: a second method with figures; no sensitivity.",
     "insight": "Insight is complete.",
-    "create": "Ask and Build are complete. Drive: every transition is the candidate's, requests are precise, there is an interim synthesis and an unprompted close. Compute: one slip (35 for 25), corrected aloud on the challenge, so no error stands; method and rounding are stated. The slip was caught only when challenged, which is why 4 is inside the band. Check: a second method with figures; no sensitivity. Insight is complete. Presence: both events answered in under 40 words, two check-ins.",
     "conclude": "Ask and Build are complete. Drive: every transition is the candidate's, requests are precise, there is an interim synthesis and an unprompted close. Compute: one slip (35 for 25), corrected aloud on the challenge, so no error stands; method and rounding are stated. The slip was caught only when challenged, which is why 4 is inside the band. Check: a second method with figures; no sensitivity. Insight is complete. Presence: both events answered in under 40 words, two check-ins.",
     "presence": "Presence: both events answered in under 40 words, two check-ins."
   },
-  "targets": "ASK-5, BLD-5, DRV-5, CMP-5 (the error is corrected), CHK-4, INS-5, CON-5, PRE-5."
+  "targets": "ASK-5, BLD-5, DRV-5, CMP-5 (the error is corrected), CHK-4, INS-5, CON-5, PRE-5.",
+  "bandHistory": [
+    {
+      "dimension": "insight",
+      "from": [
+        4,
+        5
+      ],
+      "to": [
+        3,
+        4
+      ],
+      "deviation": "DEV-007",
+      "scoreSeen": 3,
+      "rule": "INS-3"
+    }
+  ]
 }

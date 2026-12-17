@@ -13,7 +13,7 @@ describe("rules that are not caps", () => {
       C(100, "Method: contribution times clinics times Saturdays. £500 times 12 times 48 is £288,000."),
     ];
     const led = att(
-      [I(10, B.scripted[1]!), cand[0]!, I(50, B.scripted[2]!), cand[1]!, I(90, B.scripted[3]!), cand[2]!],
+      [I(10, B.scripted![1]!), cand[0]!, I(50, B.scripted![2]!), cand[1]!, I(90, B.scripted![3]!), cand[2]!],
       { kind: "business", item: "B-B", format: "interviewer-led", style: "Interviewer-led" },
     );
     const free = att(

@@ -1,0 +1,62 @@
+{
+  "id": "ch-drinks-by-month",
+  "type": "chart",
+  "origin": "original",
+  "title": "Hot and cold drinks by month",
+  "prompt": "A café group shows monthly drink sales, in hundreds of cups. What does the chart show, what does it imply, and what would you ask for next?",
+  "chart": {
+    "kind": "bar",
+    "unit": "hundreds of cups",
+    "x": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun"
+    ],
+    "series": [
+      {
+        "name": "hot",
+        "values": [
+          120,
+          110,
+          90,
+          60,
+          40,
+          30
+        ]
+      },
+      {
+        "name": "cold",
+        "values": [
+          20,
+          25,
+          40,
+          70,
+          110,
+          130
+        ]
+      }
+    ]
+  },
+  "insights": [
+    {
+      "id": "i-hot-fall",
+      "text": "Hot drink sales fall by 75% from January to June.",
+      "formula": "(hot_0 - hot_5) / hot_0",
+      "expected": 0.75
+    },
+    {
+      "id": "i-crossover",
+      "text": "Cold drinks overtake hot drinks in April."
+    },
+    {
+      "id": "i-total",
+      "text": "Total sales rise by about 14% from January to June, so the mix changes more than the total.",
+      "formula": "(hot_5 + cold_5) / (hot_0 + cold_0) - 1",
+      "expected": 0.1429,
+      "tol": 0.01
+    }
+  ]
+}

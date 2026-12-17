@@ -9,10 +9,12 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && node scripts/lint-content.ts && vite build",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "trace": "node scripts/trace.ts"
+    "trace": "node scripts/trace.ts",
+    "content": "node scripts/lint-content.ts",
+    "baseline": "WRITE_BASELINE=1 vitest run tests/baseline.test.ts"
   },
   "dependencies": {
     "preact": "^11.3.0"

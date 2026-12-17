@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildBaseline } from "../scripts/baseline";
 
 const DOCS = join(new URL("..", import.meta.url).pathname, "docs");
 
 describe("calibration baseline", () => {
+  if (process.env.WRITE_BASELINE) {
+    const day = process.env.WRITE_BASELINE === "1" ? new Date().toISOString().slice(0, 10) : process.env.WRITE_BASELINE;
+    writeFileSync(join(DOCS, `calibration-baseline-${day}.json`), JSON.stringify(buildBaseline(), null, 1) + "\n");
+  }
   const files = readdirSync(DOCS).filter((f) => /^calibration-baseline-\d{4}-\d{2}-\d{2}\.json$/.test(f));
   it("[REQ-104] one dated baseline file is committed", () => {
     expect(files).toHaveLength(1);

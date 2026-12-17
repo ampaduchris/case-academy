@@ -23,7 +23,7 @@ const cases: Case[] = [
     { events: [{ type: "step-away", t: 10, recovery: "recovered" }] },
     "ASK-4",
   ],
-  ["announced questions count as a question, not a topic", [C(10, "Two quick questions before I start.")], {}, "ASK-1"],
+  ["announced questions are a clarifying question but match no topic", [C(10, "Two quick questions before I start.")], {}, "ASK-3"],
   ["a question about no topic is not Ask evidence of a topic", [C(10, "What time does the sun set in Leeds?"), C(20, STRUCT)], {}, "ASK-1"],
 ];
 

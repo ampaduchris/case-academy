@@ -1,0 +1,158 @@
+{
+  "id": "e-campus-cups",
+  "type": "estimation",
+  "origin": "original",
+  "title": "Hot drink cups on a campus",
+  "prompt": "How many takeaway hot drink cups are used on a campus of 20,000 students in a ten-week term?",
+  "clockS": 480,
+  "topics": [
+    {
+      "id": "t-scope",
+      "terms": [
+        "staff",
+        "visitors",
+        "students",
+        "who counts",
+        "include"
+      ],
+      "answer": "Students only. Staff and visitors do not count."
+    },
+    {
+      "id": "t-cups",
+      "terms": [
+        "takeaway",
+        "mugs",
+        "reusable",
+        "what counts",
+        "cup*"
+      ],
+      "answer": "Disposable takeaway cups only. Reusable mugs do not count."
+    },
+    {
+      "id": "t-time",
+      "terms": [
+        "term",
+        "weeks",
+        "teaching days",
+        "exams",
+        "period"
+      ],
+      "answer": "Ten teaching weeks of four and a half campus days each."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "students",
+      "value": 20000,
+      "unit": "people",
+      "assumption": true
+    },
+    {
+      "id": "share_buy",
+      "value": 0.4,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "cups_per_buyer",
+      "value": 1.2,
+      "unit": "cups per buyer per day",
+      "assumption": true
+    },
+    {
+      "id": "days",
+      "value": 45,
+      "unit": "campus days",
+      "assumption": true
+    },
+    {
+      "id": "res_share",
+      "value": 0.3,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "res_buy",
+      "value": 0.3,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "com_buy",
+      "value": 0.5,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "outlets",
+      "value": 6,
+      "unit": "outlets",
+      "assumption": true
+    },
+    {
+      "id": "per_outlet",
+      "value": 1700,
+      "unit": "cups per day",
+      "assumption": true
+    }
+  ],
+  "depths": {
+    "quick": {
+      "equation": "Students times the share who buy, times cups a day, times days.",
+      "steps": [
+        {
+          "id": "buyers",
+          "label": "Buyers",
+          "formula": "students * share_buy",
+          "expected": 8000
+        },
+        {
+          "id": "cups_day",
+          "label": "Cups a day",
+          "formula": "buyers * cups_per_buyer",
+          "expected": 9600
+        },
+        {
+          "id": "cups_term",
+          "label": "Cups in the term",
+          "formula": "cups_day * days",
+          "expected": 432000
+        }
+      ]
+    },
+    "full": {
+      "equation": "Residents and commuters separately, each with its own share who buy.",
+      "steps": [
+        {
+          "id": "buyers_f",
+          "label": "Buyers",
+          "formula": "students * res_share * res_buy + students * (1 - res_share) * com_buy",
+          "expected": 8800
+        },
+        {
+          "id": "cups_day_f",
+          "label": "Cups a day",
+          "formula": "buyers_f * cups_per_buyer",
+          "expected": 10560
+        },
+        {
+          "id": "cups_full",
+          "label": "Cups in the term",
+          "formula": "cups_day_f * days",
+          "expected": 475200
+        }
+      ]
+    }
+  },
+  "reference": {
+    "formula": "cups_term",
+    "expected": 432000
+  },
+  "tolerance": 1.5,
+  "check": {
+    "method": "Supply side: what the campus outlets sell in a day, over the term.",
+    "formula": "outlets * per_outlet * days",
+    "expected": 459000
+  },
+  "sensitive": "The share of students who buy a hot drink on a campus day."
+}

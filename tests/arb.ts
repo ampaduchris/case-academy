@@ -1,5 +1,5 @@
 // fast-check generators for scorer properties. Test code only.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { readFileSync } from "node:fs";
 import type { Attempt, Turn } from "../src/scorer/types";
 import { loadItem } from "./helpers";

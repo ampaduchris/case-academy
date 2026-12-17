@@ -124,11 +124,8 @@
   "why": {
     "ask": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
     "build": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
-    "drive": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
     "compute": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
     "check": "The unprompted second method comes later, so Check is not only a reply to the challenge.",
-    "insight": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
-    "create": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
     "conclude": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
     "presence": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge."
   },

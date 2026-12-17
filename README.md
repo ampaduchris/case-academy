@@ -27,6 +27,10 @@ The specification is [docs/spec.md](docs/spec.md). It is the sole authority for 
 | LIM-7 Model review | The optional model review is advice from a model. It never changes a rule score. Its quality is measured only by the eval of section 12.3, on one named model, on the date of the baseline. |
 | LIM-8 Calibration size | The scorer is tuned on 20 transcripts and checked on 10 it was not tuned on. All 30 were written by a model. This is a small set with one family of author. |
 
+## Calibration status
+
+Session 3.3 ran the hold-out set once, as the exit test. It failed. Of 73 cells, 90.4% were in band and the mean signed error was -0.110, which meet the requirement. The largest miss was 2 points, where the requirement allows 1. The tuning set passes in full. The scorer was not changed after the hold-out run, so the hold-out result is unseen by the scorer's tuning. The figures are in `docs/calibration-baseline-2026-12-17.json`. Requirement REQ-102 stays open.
+
 ## Authorship
 
 Built by directing Claude Code. No hand-written code. Every pull request was opened by the agent and approved and merged by me. Model and effort for every session are recorded in [docs/BUILD-LOG.md](docs/BUILD-LOG.md).

@@ -1,0 +1,295 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "estimation.schema.json",
+  "title": "case-academy estimation",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "type": {
+      "const": "estimation"
+    },
+    "origin": {
+      "const": "original"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clockS": {
+      "type": "integer",
+      "minimum": 60
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "terms",
+          "answer"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchor": {
+            "type": "string",
+            "pattern": "^A-[0-9]{3}$"
+          },
+          "assumption": {
+            "const": true
+          }
+        },
+        "required": [
+          "id",
+          "value",
+          "unit"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "anchor"
+            ],
+            "not": {
+              "required": [
+                "assumption"
+              ]
+            }
+          },
+          {
+            "required": [
+              "assumption"
+            ],
+            "not": {
+              "required": [
+                "anchor"
+              ]
+            }
+          }
+        ]
+      },
+      "minItems": 2
+    },
+    "depths": {
+      "type": "object",
+      "properties": {
+        "quick": {
+          "type": "object",
+          "properties": {
+            "equation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "formula": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "expected": {
+                    "type": "number"
+                  },
+                  "tol": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 0.5
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "formula",
+                  "expected"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "equation",
+            "steps"
+          ],
+          "additionalProperties": false
+        },
+        "full": {
+          "type": "object",
+          "properties": {
+            "equation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$"
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "formula": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "expected": {
+                    "type": "number"
+                  },
+                  "tol": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 0.5
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "formula",
+                  "expected"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            }
+          },
+          "required": [
+            "equation",
+            "steps"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "quick",
+        "full"
+      ],
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "formula": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "formula",
+        "expected"
+      ],
+      "additionalProperties": false
+    },
+    "tolerance": {
+      "type": "number",
+      "minimum": 1.2
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "formula": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "method",
+        "formula",
+        "expected"
+      ],
+      "additionalProperties": false
+    },
+    "sensitive": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interrupt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "origin",
+    "title",
+    "prompt",
+    "clockS",
+    "topics",
+    "inputs",
+    "depths",
+    "reference",
+    "tolerance",
+    "check",
+    "sensitive"
+  ],
+  "additionalProperties": false
+}

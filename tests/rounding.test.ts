@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { formatReference, roundHalfAway } from "../src/maths/round";
 import { parseAnswer } from "../src/maths/parse";
 
@@ -9,7 +9,7 @@ describe("rounding and display", () => {
     expect(formatReference(2.5, 0)).toBe("3");
     expect(formatReference(-2.5, 0)).toBe("-3");
   });
-  it("[REQ-115] reference values use British thousands separators", () => {
+  it("reference values use British thousands separators", () => {
     expect(formatReference(1234567.891, 2)).toBe("1,234,567.89");
     expect(formatReference(288000, 0)).toBe("288,000");
     expect(formatReference(-1500, 0)).toBe("-1,500");

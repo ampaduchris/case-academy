@@ -1,0 +1,373 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "case.schema.json",
+  "title": "case-academy case",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "type": {
+      "const": "case"
+    },
+    "origin": {
+      "const": "original"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family": {
+      "enum": [
+        "profitability",
+        "market-entry",
+        "growth",
+        "operations",
+        "pricing"
+      ]
+    },
+    "interviewerLed": {
+      "type": "boolean"
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clockS": {
+      "type": "integer",
+      "minimum": 300
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "terms",
+          "answer"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "need": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "keywords",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchor": {
+            "type": "string",
+            "pattern": "^A-[0-9]{3}$"
+          },
+          "assumption": {
+            "const": true
+          }
+        },
+        "required": [
+          "id",
+          "value",
+          "unit"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "anchor"
+            ],
+            "not": {
+              "required": [
+                "assumption"
+              ]
+            }
+          },
+          {
+            "required": [
+              "assumption"
+            ],
+            "not": {
+              "required": [
+                "anchor"
+              ]
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected": {
+            "type": "number"
+          },
+          "tol": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 0.5
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "formula",
+          "expected"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "key": {
+      "type": "object",
+      "properties": {
+        "Ask": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Build": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Compute": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Conclude": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "Ask",
+        "Build",
+        "Compute",
+        "Check",
+        "Conclude"
+      ],
+      "additionalProperties": false
+    },
+    "timing": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "enum": [
+              "Ask",
+              "Build",
+              "Compute",
+              "Check",
+              "Conclude"
+            ]
+          },
+          "minutes": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "stage",
+          "minutes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "brainstorm": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interrupt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scripted": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "hints": {
+      "type": "object",
+      "properties": {
+        "Ask": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "Build": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "Compute": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "Check": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "Conclude": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "origin",
+    "title",
+    "family",
+    "interviewerLed",
+    "prompt",
+    "objective",
+    "clockS",
+    "topics",
+    "data",
+    "inputs",
+    "steps",
+    "key",
+    "timing"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "interviewerLed": {
+        "const": true
+      }
+    },
+    "required": [
+      "interviewerLed"
+    ]
+  },
+  "then": {
+    "required": [
+      "scripted"
+    ],
+    "properties": {
+      "scripted": {
+        "minItems": 4
+      }
+    }
+  }
+}

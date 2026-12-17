@@ -1,0 +1,28 @@
+{
+  "id": "dx-sample-a",
+  "type": "diagnostic",
+  "origin": "original",
+  "title": "Sample diagnostic A",
+  "parts": [
+    {
+      "kind": "opening",
+      "ref": "c-kayak-hire"
+    },
+    {
+      "kind": "estimation",
+      "ref": "e-town-bread"
+    },
+    {
+      "kind": "chart",
+      "ref": "ch-drinks-by-month"
+    },
+    {
+      "kind": "sprint",
+      "seed": 101
+    },
+    {
+      "kind": "conclusion",
+      "ref": "c-kayak-hire"
+    }
+  ]
+}

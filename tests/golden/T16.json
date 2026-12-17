@@ -88,11 +88,8 @@
   "why": {
     "ask": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
     "build": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
-    "drive": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
     "compute": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
     "check": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
-    "insight": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
-    "create": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
     "conclude": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
     "presence": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure."
   },

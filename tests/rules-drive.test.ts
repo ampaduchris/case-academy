@@ -26,20 +26,20 @@ const cases: Case[] = [
   ["a close prompted by the interviewer is not unprompted", [C(10, REQ1), I(20, D2), C(30, REQ2), I(40, "What do you recommend?"), C(50, REC)], biz, "DRV-3"],
   ["overrun lowers DRV-5 to DRV-4", [C(10, REQ1), I(20, D2), C(30, REQ2), I(40, D1), C(50, SYN), C(70, REC)], { ...biz, overrunS: 20 }, "DRV-4"],
   // Interviewer-led reading: N counts signposted answers and a request is not required.
-  ["interviewer-led: nothing signposted", [I(5, B.scripted[0]!), C(10, "I would see whether it makes money.")], { item: "B-B", kind: "business", format: "interviewer-led" }, "DRV-1"],
-  ["interviewer-led: a vague request", [I(5, B.scripted[0]!), C(10, VAGUE)], { item: "B-B", kind: "business", format: "interviewer-led" }, "DRV-2"],
+  ["interviewer-led: nothing signposted", [I(5, B.scripted![0]!), C(10, "I would see whether it makes money.")], { item: "B-B", kind: "business", format: "interviewer-led" }, "DRV-1"],
+  ["interviewer-led: a vague request", [I(5, B.scripted![0]!), C(10, VAGUE)], { item: "B-B", kind: "business", format: "interviewer-led" }, "DRV-2"],
   [
     "interviewer-led: one signposted answer",
-    [I(5, B.scripted[0]!), C(10, "Here is the equation: revenue minus cost, across clinics and weeks.")],
+    [I(5, B.scripted![0]!), C(10, "Here is the equation: revenue minus cost, across clinics and weeks.")],
     { item: "B-B", kind: "business", format: "interviewer-led" },
     "DRV-3",
   ],
   [
     "interviewer-led: two signposted answers and a synthesis",
     [
-      I(5, B.scripted[0]!),
+      I(5, B.scripted![0]!),
       C(10, "Here is the equation: revenue minus cost, across clinics and weeks."),
-      I(30, B.scripted[1]!),
+      I(30, B.scripted![1]!),
       C(40, "Method: revenue minus cost for one Saturday. 40 times £90 is £3,600."),
       C(60, "So far: a Saturday pays for itself."),
     ],
@@ -49,9 +49,9 @@ const cases: Case[] = [
   [
     "interviewer-led: the same with an unprompted close",
     [
-      I(5, B.scripted[0]!),
+      I(5, B.scripted![0]!),
       C(10, "Here is the equation: revenue minus cost, across clinics and weeks."),
-      I(30, B.scripted[1]!),
+      I(30, B.scripted![1]!),
       C(40, "Method: revenue minus cost for one Saturday. 40 times £90 is £3,600."),
       C(60, "So far: a Saturday pays for itself."),
       C(80, "My recommendation is to open on Saturdays."),

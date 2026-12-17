@@ -1,0 +1,20 @@
+{
+  "id": "au-estimation-habits",
+  "type": "audio",
+  "origin": "original",
+  "title": "Three habits for estimations",
+  "chapters": [
+    {
+      "title": "Say the equation first",
+      "script": "Start every estimation with the equation. Say it in one line before any number. For example: cups a day equals customers times cups per customer. The equation tells the listener where you are going."
+    },
+    {
+      "title": "Give each figure a reason",
+      "script": "Every number you assume needs a reason in the same breath. Say: I assume one café for every two thousand people, because a neighbourhood of that size supports one or two. A bare number is a guess."
+    },
+    {
+      "title": "Check against an outside figure",
+      "script": "Finish with a second route to the answer. Work from the supply side if you started from the demand side. Say how far apart the two results are, and which input moves the answer most."
+    }
+  ]
+}

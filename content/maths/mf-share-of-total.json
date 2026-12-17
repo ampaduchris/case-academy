@@ -1,0 +1,25 @@
+{
+  "id": "mf-share-of-total",
+  "type": "maths",
+  "origin": "original",
+  "title": "A share of a team",
+  "group": "shares",
+  "unit": "share",
+  "tol": 0.01,
+  "dp": 3,
+  "method": "Divide the part by the total.",
+  "question": "A team of {total} people includes {part} engineers. What share of the team is engineers?",
+  "params": {
+    "total": {
+      "min": 20,
+      "max": 200,
+      "step": 20
+    },
+    "part": {
+      "min": 5,
+      "max": 15,
+      "step": 5
+    }
+  },
+  "formula": "part / total"
+}

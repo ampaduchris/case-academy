@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { parseAnswer } from "../src/maths/parse";
 
 describe("answer parser", () => {
@@ -59,7 +59,7 @@ describe("answer parser", () => {
   });
   it("[REQ-113] [M4] any string gives a finite number or unparseable and never throws", () => {
     fc.assert(
-      fc.property(fc.oneof(fc.string(), fc.fullUnicodeString(), fc.constantFrom("1e999", "9".repeat(400), "Infinity", "-Infinity", "NaN")), (s) => {
+      fc.property(fc.oneof(fc.string(), fc.string({ unit: "binary" }), fc.constantFrom("1e999", "9".repeat(400), "Infinity", "-Infinity", "NaN")), (s) => {
         const got = parseAnswer(s);
         if (got !== null) {
           expect(Number.isFinite(got.value)).toBe(true);

@@ -1,0 +1,231 @@
+{
+  "id": "c-kayak-hire",
+  "type": "case",
+  "origin": "original",
+  "title": "Kayak hire: more bookings, less profit",
+  "family": "profitability",
+  "interviewerLed": false,
+  "prompt": "Our client rents kayaks on a lake in the north of England. Bookings rose 10% this season, but profit fell from £90,000 to £72,000. The owner wants to know why, and what to do.",
+  "objective": "Restore profit to £90,000 next season.",
+  "clockS": 1500,
+  "topics": [
+    {
+      "id": "t-objective",
+      "terms": [
+        "objective",
+        "goal",
+        "target",
+        "aim",
+        "by when"
+      ],
+      "answer": "Back to £90,000 next season, without raising the headline hourly price."
+    },
+    {
+      "id": "t-period",
+      "terms": [
+        "season",
+        "when",
+        "period",
+        "trend",
+        "gradual*"
+      ],
+      "answer": "The fall showed across the whole season, with no single bad month."
+    },
+    {
+      "id": "t-model",
+      "terms": [
+        "business model",
+        "products",
+        "services",
+        "what do they"
+      ],
+      "answer": "The client rents kayaks and paddle boards by the hour and sells a few snacks."
+    },
+    {
+      "id": "t-rivals",
+      "terms": [
+        "competit*",
+        "rival*",
+        "alternatives"
+      ],
+      "answer": "One new rental firm opened on the far shore last year."
+    }
+  ],
+  "data": [
+    {
+      "id": "d-volume",
+      "keywords": [
+        "volume",
+        "bookings",
+        "hours rented"
+      ],
+      "text": "Hours rented rose from 20,000 to 22,000."
+    },
+    {
+      "id": "d-price",
+      "keywords": [
+        "price",
+        "discount*",
+        "average rate"
+      ],
+      "text": "The average price per hour fell from £12.00 to £10.50, mostly because of a new bundle deal."
+    },
+    {
+      "id": "d-maintenance",
+      "keywords": [
+        "maintenance",
+        "repairs",
+        "costs"
+      ],
+      "text": "Maintenance and repairs rose from £30,000 to £39,000. All other costs were flat at £120,000."
+    },
+    {
+      "id": "d-fleet",
+      "keywords": [
+        "boats",
+        "fleet"
+      ],
+      "text": "The fleet grew from 40 to 55 boats."
+    },
+    {
+      "id": "d-utilisation",
+      "keywords": [
+        "utilisation",
+        "busy",
+        "idle"
+      ],
+      "text": "Each boat averaged 500 hours last season and 400 hours this season."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "hours_last",
+      "value": 20000,
+      "unit": "hours",
+      "assumption": true
+    },
+    {
+      "id": "hours_this",
+      "value": 22000,
+      "unit": "hours",
+      "assumption": true
+    },
+    {
+      "id": "price_last",
+      "value": 12,
+      "unit": "£ per hour",
+      "assumption": true
+    },
+    {
+      "id": "price_this",
+      "value": 10.5,
+      "unit": "£ per hour",
+      "assumption": true
+    },
+    {
+      "id": "maint_last",
+      "value": 30000,
+      "unit": "£",
+      "assumption": true
+    },
+    {
+      "id": "maint_this",
+      "value": 39000,
+      "unit": "£",
+      "assumption": true
+    },
+    {
+      "id": "other",
+      "value": 120000,
+      "unit": "£",
+      "assumption": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "rev_last",
+      "label": "Revenue last season",
+      "formula": "hours_last * price_last",
+      "expected": 240000
+    },
+    {
+      "id": "rev_this",
+      "label": "Revenue this season",
+      "formula": "hours_this * price_this",
+      "expected": 231000
+    },
+    {
+      "id": "rev_fall",
+      "label": "Fall in revenue",
+      "formula": "rev_last - rev_this",
+      "expected": 9000
+    },
+    {
+      "id": "maint_rise",
+      "label": "Rise in maintenance",
+      "formula": "maint_this - maint_last",
+      "expected": 9000
+    },
+    {
+      "id": "profit_last",
+      "label": "Profit last season",
+      "formula": "rev_last - maint_last - other",
+      "expected": 90000
+    },
+    {
+      "id": "profit_this",
+      "label": "Profit this season",
+      "formula": "rev_this - maint_this - other",
+      "expected": 72000
+    },
+    {
+      "id": "profit_fall",
+      "label": "Fall in profit",
+      "formula": "profit_last - profit_this",
+      "expected": 18000
+    }
+  ],
+  "key": {
+    "Ask": "Restate: profit fell £18,000 although bookings rose. Ask for the target and the period. The objective is £90,000 next season.",
+    "Build": "Profit is revenue minus cost. Split revenue into hours times price, and cost into maintenance and the rest. Hypothesis: the extra hours came at a lower price and wore the boats faster.",
+    "Compute": "Revenue fell £9,000 (22,000 hours at £10.50 against 20,000 at £12.00). Maintenance rose £9,000. Each explains half of the £18,000 fall.",
+    "Check": "Rebuild both profits from the lines: £90,000 and £72,000 match the prompt. Check that 55 boats at 400 hours is 22,000 hours.",
+    "Conclude": "Recommend ending the bundle deal and servicing boats on a schedule. Two reasons with figures, one risk (demand falls at the full price), and next steps (test the price on weekdays)."
+  },
+  "timing": [
+    {
+      "stage": "Ask",
+      "minutes": 2
+    },
+    {
+      "stage": "Build",
+      "minutes": 3
+    },
+    {
+      "stage": "Compute",
+      "minutes": 12
+    },
+    {
+      "stage": "Check",
+      "minutes": 3
+    },
+    {
+      "stage": "Conclude",
+      "minutes": 3
+    }
+  ],
+  "brainstorm": "What could the owner do to raise the hours each boat is rented?",
+  "interrupt": "Before you go on: which of the two causes would you size first, and why?",
+  "extensions": [
+    "What if a second rival opened next year?"
+  ],
+  "hints": {
+    "Build": [
+      "Split profit into revenue and cost.",
+      "Split revenue into hours and price."
+    ],
+    "Compute": [
+      "Start with last season, then this season."
+    ]
+  }
+}
