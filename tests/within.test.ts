@@ -11,7 +11,9 @@ const m2 = () =>
     fc.double({ min: 0, max: 1, noNaN: true }),
     (mag, neg, tol, frac) => {
       const a = neg ? -mag : mag;
-      const dIn = (neg ? -1 : 1) * tol * frac;
+      // d stops tol * 1e-9 short of the edge (DEV-016): the margin, at least abs(a) * 1e-12, covers the
+      // rounding of a * (1 + d), at most about 4.4e-16 * abs(a). The exact edge is the REQ-112 unit case.
+      const dIn = (neg ? -1 : 1) * tol * frac * (1 - 1e-9);
       expect(within(a * (1 + dIn), a, tol)).toBe(true);
       const dOut = tol + 1e-6 + 1e-4;
       expect(within(a * (1 + dOut), a, tol)).toBe(false);
