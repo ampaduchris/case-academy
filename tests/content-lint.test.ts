@@ -84,7 +84,7 @@ describe("schema fixtures", () => {
     expect(lintNoSources("estimations/b.json", b).join("\n")).toContain("sensitive");
     const c = est();
     c.tolerance = 1.1;
-    expect(lintNoSources("estimations/c.json", c).join("\n")).toContain("tolerance");
+    expect(lintItems([{ file: "estimations/c.json", json: c }]).map((p) => p.field)).toContain("tolerance");
     const d = est();
     delete d.check;
     expect(lintNoSources("estimations/d.json", d).join("\n")).toContain("check");
@@ -133,9 +133,17 @@ describe("REQ-175 and REQ-176: numbers recompute", () => {
     const i = x.inputs.find((n: any) => n.id === "retest");
     i.value = 0.6;
     x.depths.full.steps.at(-1).expected = Math.round(x.depths.full.steps[0].expected * 1.6);
-    const p = lintNoSources("e/x.json", x).join("\n");
-    expect(p).toContain("depths");
-    expect(p).toContain("tolerance factor");
+    expect(lintNoSources("e/y.json", load("estimations", "e-mot-tests.json"))).toEqual([]);
+    const p = lintNoSources("e/x.json", x);
+    // full disagrees with both quick and the reference; quick and the reference still agree.
+    expect(p).toHaveLength(2);
+    for (const m of p) {
+      expect(m).toContain("depths");
+      expect(m).toContain("full");
+      expect(m).toContain("tolerance factor 1.5");
+    }
+    expect(p.some((m) => m.includes("quick"))).toBe(true);
+    expect(p.some((m) => m.includes("reference"))).toBe(true);
   });
   it("[REQ-176] a check outside the tolerance factor of the reference fails", () => {
     const x = clone(load("estimations", "e-mot-tests.json"));
