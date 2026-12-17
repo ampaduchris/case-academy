@@ -63,7 +63,7 @@ describe("practice case", () => {
     const live = Object.entries(biz.scores).filter(([, v]) => v !== null).map(([k]) => k);
     expect(live.sort()).toEqual(["ask", "build", "check", "compute", "conclude", "drive", "insight", "presence"]);
     for (const k of live) expect(biz.rules[k as keyof typeof biz.rules]?.rule).toMatch(/\w/);
-    const est = buildPracticeAttempt({ id: "a5", item: bread, answers: full, finalFigure: "150000" });
+    const est = buildPracticeAttempt({ id: "a5", item: bread, answers: full });
     expect(est.kind).toBe("estimation");
     const card = score(est, toScorerItem(bread));
     expect(Object.values(card.scores).filter((v) => v !== null)).toHaveLength(6);
@@ -71,7 +71,7 @@ describe("practice case", () => {
   it("[REQ-016] giving up is recorded on the attempt", () => {
     const a = buildPracticeAttempt({ id: "a6", item: bread, answers: {}, gaveUp: true });
     expect(a.flags.gaveUp).toBe(true);
-    expect(buildPracticeAttempt({ id: "a7", item: bread, answers: full, finalFigure: "1" }).flags.gaveUp).toBe(false);
+    expect(buildPracticeAttempt({ id: "a7", item: bread, answers: full }).flags.gaveUp).toBe(false);
   });
   it("[REQ-013] the builder does not mutate its inputs and is deterministic", () => {
     const answers = { ...full };

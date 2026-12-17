@@ -42,6 +42,10 @@ jobs:
         run: npm run trace
       - name: Build
         run: npm run build
+      - name: Install the browser for end-to-end tests
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests
+        run: npm run e2e
 
   gitleaks:
     runs-on: ubuntu-24.04

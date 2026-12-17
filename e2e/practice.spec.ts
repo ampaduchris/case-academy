@@ -49,7 +49,7 @@ test("[REQ-012] [REQ-013] flow 1 variant: one stage left empty is skipped and sc
     await page.getByRole("button", { name: stage === "Conclude" ? "Finish and score" : "Next stage" }).click();
   }
   await expect(page.getByTestId("skipped")).toHaveText("Skipped: Check");
-  await expect(page.getByTestId("score-row").filter({ hasText: "Check" }).getByTestId("score")).toHaveText("1");
+  await expect(page.getByTestId("score-row").filter({ has: page.getByTestId("dim").filter({ hasText: /^Check$/ }) }).getByTestId("score")).toHaveText("1");
 });
 
 test("[REQ-014] [REQ-015] [REQ-016] flow 2: estimation at both depths, verdict, reference hidden until submission", async ({ page }) => {
@@ -115,12 +115,15 @@ test("[REQ-018] flow 4: audio episode with speech synthesis", async ({ page }) =
     const w = window as any;
     w.__spoken = [] as string[];
     w.SpeechSynthesisUtterance = function (this: any, text: string) { this.text = text; };
-    w.speechSynthesis = {
-      speak(u: any) { w.__spoken.push(u.text); },
-      pause() { w.__spoken.push("<pause>"); },
-      resume() {},
-      cancel() { w.__spoken.push("<stop>"); },
-    };
+    Object.defineProperty(window, "speechSynthesis", {
+      configurable: true,
+      value: {
+        speak(u: any) { w.__spoken.push(u.text); },
+        pause() { w.__spoken.push("<pause>"); },
+        resume() {},
+        cancel() { w.__spoken.push("<stop>"); },
+      },
+    });
   });
   await openItem(page, "Reading a chart aloud");
   await expect(page.getByText("Begin with the headline")).toBeVisible();
