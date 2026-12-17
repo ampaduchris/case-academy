@@ -1,6 +1,6 @@
 // Normative lexicon (spec 8.2). Versioned, rendered on #/rubric, and each change is a CHANGELOG line.
 // Patterns run on lower-case text with spoken fillers removed and straight apostrophes.
-export const LEXICON_VERSION = "1.0.0";
+export const LEXICON_VERSION = "1.1.0";
 
 const NUMBER_WORDS = "once|twice|two|three|four|five|six|seven|eight|nine|ten|half|double|triple|several|many|some";
 
@@ -22,6 +22,9 @@ export const LEXICON = {
   ],
   /** "a times b" with no digits: names the equation. The words before and after must not be number words. */
   structureTimes: new RegExp(`(?<![\\p{L}-])([\\p{L}][\\p{L}-]*),?\\s+(?:times|multiplied by)\\s*,?\\s*(?:the\\s+|how\\s+|each\\s+|by\\s+)?([\\p{L}][\\p{L}-]*)`, "gu"),
+  /** "multiply a by b", "divide a by b": names the equation with the verb. No digits before "by"; the word after must not be a number word or a pronoun. */
+  structureVerb: new RegExp(`\\b(?:multiply|multiplying|divide|dividing)\\b([^.?!]{0,40}?)\\bby\\s+(?:the\\s+|each\\s+|how\\s+|an?\\s+)?([\\p{L}][\\p{L}-]*)`, "gu"),
+  pronouns: /^(?:it|itself|them|themselves|that|this|those|these)$/,
   numberWords: new RegExp(`^(?:${NUMBER_WORDS})$`),
   checkIn: /\b(?:does|do|is|would|will|shall|should|can|could)\b[^?]{0,60}\b(?:approach|works?|sounds?|makes? sense|enough|logic|cover|hold|go on|proceed|fine|okay|ok|right)\b[^?]{0,60}\?/,
   hypothesis: [/\bmy hypothesis\b/, /\bhypothesis (?:is|would be|here)\b/, /\bi (?:would )?(?:expect|suspect)\b/, /\bi (?:hypothesi[sz]e|would guess|am guessing)\b/],

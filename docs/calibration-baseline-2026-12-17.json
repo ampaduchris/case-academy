@@ -1,7 +1,7 @@
 {
  "format": 1,
- "scorerVersion": "1.0.1",
- "lexiconVersion": "1.0.0",
+ "scorerVersion": "1.0.2",
+ "lexiconVersion": "1.1.0",
  "holdoutSeen": true,
  "summary": {
   "tuning": {
@@ -12,9 +12,9 @@
   },
   "holdout": {
    "cells": 73,
-   "inBand": 68,
-   "meanSignedError": -0.0822,
-   "largestMiss": 2
+   "inBand": 69,
+   "meanSignedError": -0.0548,
+   "largestMiss": 1
   }
  },
  "cells": [
@@ -2051,10 +2051,10 @@
     3,
     3
    ],
-   "score": 1,
-   "rule": "BLD-1",
+   "score": 3,
+   "rule": "BLD-3",
    "caps": [],
-   "error": -2
+   "error": 0
   },
   {
    "id": "H02",

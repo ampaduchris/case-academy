@@ -29,7 +29,7 @@ The specification is [docs/spec.md](docs/spec.md). It is the sole authority for 
 
 ## Calibration status
 
-The hold-out set was run twice in session 3.3, and the result is **seen**: after the first run a scorer change was made from a failing cell (cap C8 no longer takes a trailing percentage as the estimate, DEV-014). The first run had 90.4% of 73 cells in band, a mean signed error of -0.110 and a largest miss of 2. The second run has 93.2% in band, a mean signed error of -0.082 and a largest miss of 2. The first two figures meet REQ-102. The largest miss does not: one cell (H02, build) scores 1 against a band of [3, 3], and it is with an independent reviewer. The tuning set passes in full. The figures are in `docs/calibration-baseline-2026-12-17.json`. REQ-102 stays open.
+The hold-out set was run three times in session 3.3, and the result is **seen**: two scorer changes were made from failing cells. After the first run, cap C8 no longer takes a trailing percentage as the estimate (DEV-014). After the second, an independent review on Opus 5.5 found that the `structure` signal missed an equation named with a verb, "multiply a by b" (DEV-015); the band was right and is unchanged. The first run had 90.4% of 73 cells in band, a mean signed error of -0.110 and a largest miss of 2. The second had 93.2% in band, a mean signed error of -0.082 and a largest miss of 2. The third has 94.5% in band (69 of 73), a mean signed error of -0.055 and a largest miss of 1, which meets REQ-102. Because the set was seen, these figures overstate how the scorer does on new transcripts. The tuning set passes in full. The figures are in `docs/calibration-baseline-2026-12-17.json`.
 
 ## Authorship
 

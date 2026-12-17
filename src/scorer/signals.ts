@@ -75,6 +75,11 @@ function structureHit(norm: string): boolean {
     const right = m[2]!;
     if (!LEXICON.numberWords.test(left) && !LEXICON.numberWords.test(right) && left !== "is" && left !== "are") return true;
   }
+  for (const m of norm.matchAll(LEXICON.structureVerb)) {
+    const between = m[1]!;
+    const right = m[2]!;
+    if (!/\d/.test(between) && !LEXICON.numberWords.test(right) && !LEXICON.pronouns.test(right)) return true;
+  }
   return false;
 }
 

@@ -8,7 +8,7 @@ import { CAP_TABLE, EVIDENCE_SIGNALS, RULE_TABLE } from "./rules";
 import { validateAttempt } from "./validate";
 import { DIMENSIONS, STAGES, STAGE_DIMENSION, type Attempt, type Dimension, type Evidence, type Scorecard, type Scores, type ScorerItem, type Stage } from "./types";
 
-export const SCORER_VERSION = "1.0.1";
+export const SCORER_VERSION = "1.0.2";
 
 export interface Trace {
   /** Scores of the rows 2 to 5 whose conditions hold, before the caps. */
