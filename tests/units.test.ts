@@ -20,13 +20,13 @@ describe("percent and share families", () => {
     expect(gradeAnswer("12", 12, { unit: "plain", tol: 0 })).toBe(true);
     expect(gradeAnswer("unknown", 12, { unit: "plain", tol: 0.1 })).toBe(false);
   });
-  it("[REQ-114] [M5] v and v% are equal in a percent family; s and (s times 100)% equal in a share family", () => {
-    fc.assert(
+  it("[REQ-114] [M5] v and v% are equal in a percent family; s and (s times 100)% equal in a share family", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: -100000, max: 100000 }).map((n) => n / 100), (v) => {
         expect(normalise(`${v}`, "percent")).toBe(normalise(`${v}%`, "percent"));
       }),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 10000 }).map((n) => n / 10000), (s) => {
         const pct = Math.round(s * 10000) / 100;
         expect(normalise(`${pct}%`, "share")).toBeCloseTo(s, 9);

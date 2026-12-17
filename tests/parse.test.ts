@@ -37,8 +37,8 @@ describe("answer parser", () => {
       expect(parseAnswer(text)).toBeNull();
     });
   }
-  it("[REQ-113] [M3] a finite number with separators, a currency sign or a percent sign parses back", () => {
-    fc.assert(
+  it("[REQ-113] [M3] a finite number with separators, a currency sign or a percent sign parses back", async () => {
+    await fc.assert(
       fc.property(
         fc.double({ min: -1e9, max: 1e9, noNaN: true }).map((n) => Math.round(n * 100) / 100),
         fc.constantFrom("none", "comma", "pound", "dollar", "percent"),
@@ -57,8 +57,8 @@ describe("answer parser", () => {
       ),
     );
   });
-  it("[REQ-113] [M4] any string gives a finite number or unparseable and never throws", () => {
-    fc.assert(
+  it("[REQ-113] [M4] any string gives a finite number or unparseable and never throws", async () => {
+    await fc.assert(
       fc.property(fc.oneof(fc.string(), fc.string({ unit: "binary" }), fc.constantFrom("1e999", "9".repeat(400), "Infinity", "-Infinity", "NaN")), (s) => {
         const got = parseAnswer(s);
         if (got !== null) {

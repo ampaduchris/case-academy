@@ -11,8 +11,8 @@ const activeOf = (a: { kind: string; flags: { brainstorm: boolean } }) =>
   a.kind === "estimation" ? ACTIVE_EST : a.flags.brainstorm ? [...ACTIVE_BUS, "create"] : ACTIVE_BUS;
 
 describe("scorer properties", () => {
-  it("[REQ-051] [K1] score is deterministic and leaves its inputs unchanged", () => {
-    fc.assert(
+  it("[REQ-051] [K1] score is deterministic and leaves its inputs unchanged", async () => {
+    await fc.assert(
       fc.property(arbAttempt, (a) => {
         const item = loadItem(a.itemId);
         const before = JSON.stringify([a, item]);
@@ -24,8 +24,8 @@ describe("scorer properties", () => {
       { numRuns: 300 },
     );
   });
-  it("[REQ-052] [K2] scores are integers 1 to 5 on active dimensions and null elsewhere, one rule id each", () => {
-    fc.assert(
+  it("[REQ-052] [K2] scores are integers 1 to 5 on active dimensions and null elsewhere, one rule id each", async () => {
+    await fc.assert(
       fc.property(arbAttempt, (a) => {
         const card = score(a, loadItem(a.itemId));
         const rules = card.rules as Record<string, { rule: string } | undefined>;
@@ -45,8 +45,8 @@ describe("scorer properties", () => {
       { numRuns: 300 },
     );
   });
-  it("[REQ-074] [K4] exactly one rule fires per active dimension and it is the highest row that holds", () => {
-    fc.assert(
+  it("[REQ-074] [K4] exactly one rule fires per active dimension and it is the highest row that holds", async () => {
+    await fc.assert(
       fc.property(arbAttempt, (a) => {
         const { scorecard, trace } = scoreWithTrace(a, loadItem(a.itemId));
         const rules = scorecard.rules as Record<string, { rule: string }>;
@@ -62,8 +62,8 @@ describe("scorer properties", () => {
       { numRuns: 300 },
     );
   });
-  it("[REQ-085] [K5] a cap never raises a score and applying the caps twice equals once", () => {
-    fc.assert(
+  it("[REQ-085] [K5] a cap never raises a score and applying the caps twice equals once", async () => {
+    await fc.assert(
       fc.property(arbAttempt, (a) => {
         const { scorecard, trace } = scoreWithTrace(a, loadItem(a.itemId));
         const preCap2 = trace.preCap as Record<string, number | null>;
@@ -80,8 +80,8 @@ describe("scorer properties", () => {
       { numRuns: 300 },
     );
   });
-  it("[REQ-091] [K6] every evidence quote is a substring of the candidate turn at its time, at most 160 characters", () => {
-    fc.assert(
+  it("[REQ-091] [K6] every evidence quote is a substring of the candidate turn at its time, at most 160 characters", async () => {
+    await fc.assert(
       fc.property(arbAttempt, (a) => {
         const card = score(a, loadItem(a.itemId));
         for (const r of Object.values(card.rules)) {

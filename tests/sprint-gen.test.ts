@@ -23,9 +23,9 @@ describe("sprint generation", () => {
     expect(fam.length).toBeGreaterThanOrEqual(2);
     for (const f of fam) expect(INDEPENDENT[f.id], f.id).toBeTypeOf("function");
   });
-  it("[REQ-111] [M1] reference equals an independent recomputation; same seed gives equal items", () => {
+  it("[REQ-111] [M1] reference equals an independent recomputation; same seed gives equal items", async () => {
     const fam = families();
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 0xffffffff }), fc.integer({ min: 0, max: fam.length - 1 }), (seed, k) => {
         const f = fam[k]!;
         const a = generateItem(f, seed);

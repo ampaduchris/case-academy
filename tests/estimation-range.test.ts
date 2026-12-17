@@ -24,8 +24,8 @@ describe("estimation range", () => {
     expect(ratio(200, 300)).toBeCloseTo(1.5);
     expect(ratio(300, 200)).toBeCloseTo(1.5);
   });
-  it("[REQ-015] [M7] swapping answer and reference leaves the verdict unchanged", () => {
-    fc.assert(
+  it("[REQ-015] [M7] swapping answer and reference leaves the verdict unchanged", async () => {
+    await fc.assert(
       fc.property(
         fc.double({ min: 0.001, max: 1e9, noNaN: true }),
         fc.double({ min: 0.001, max: 1e9, noNaN: true }),

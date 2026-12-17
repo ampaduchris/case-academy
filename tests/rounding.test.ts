@@ -25,8 +25,8 @@ describe("rounding and display", () => {
     expect(shown).toBe(0.13);
     expect(roundHalfAway(0.125, 2)).not.toBe(0.125);
   });
-  it("[REQ-116] [M6] the displayed text parses back to within half a unit in the last place", () => {
-    fc.assert(
+  it("[REQ-116] [M6] the displayed text parses back to within half a unit in the last place", async () => {
+    await fc.assert(
       fc.property(fc.double({ min: -1e9, max: 1e9, noNaN: true }), fc.integer({ min: 0, max: 4 }), (v, dp) => {
         const text = formatReference(v, dp);
         const back = parseAnswer(text);

@@ -66,8 +66,8 @@ describe("signal invariance", () => {
     const swapped = cased.replace(/'/g, () => (mask[k++ % mask.length] ? "’" : "'")).replace(/’/g, (m) => (runs[k++ % runs.length]! % 2 ? "'" : m));
     return swapped.replace(/ /g, () => " ".repeat(1 + (runs[k++ % runs.length]! % 3)));
   };
-  it("[REQ-056] [K3] case, apostrophe style and white space runs change no signal", () => {
-    fc.assert(
+  it("[REQ-056] [K3] case, apostrophe style and white space runs change no signal", async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(...all),
         fc.array(fc.boolean(), { minLength: 1, maxLength: 12 }),
