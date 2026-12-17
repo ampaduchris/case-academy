@@ -56,6 +56,6 @@ Written in session 3.7 on 17 Dec 2026 by Claude Opus 5.5. Each page was fetched 
 
 ## Not checked
 
-- The fetched pages were read once each, by one fetch. A second read of each page was not made.
+- Each quote was read twice on 17 Dec 2026: once by a page fetch, then by a plain download of each page and an exact text match of the quote (for A-005, the table cell "Cars" with 33,967; for A-006, also the count 8,920,227). All seven matched.
 - No anchor was checked against a second source.
 - Later releases of A-001 to A-004 exist. They were not read, so how far the figures have moved is not known.
