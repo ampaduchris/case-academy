@@ -182,6 +182,20 @@ describe("caps C5 to C8", () => {
     expect(scorecard.scores.compute).toBeLessThanOrEqual(3);
     expect(scorecard.scores.conclude).toBeLessThanOrEqual(3);
   });
+  it("[REQ-084] C8 reads the estimate, not a trailing percentage: 120,000 then 80% is not capped", () => {
+    const { attempt, item } = c8("120,000");
+    const last = attempt.turns[attempt.turns.length - 1]!;
+    last.say += " I am 80% confident in that.";
+    const { trace } = scoreWithTrace(attempt, item);
+    expect(trace.capsMet).not.toContain("C8");
+  });
+  it("[REQ-084] C8 still caps a far-off estimate followed by a percentage: 27,700 then 80%", () => {
+    const { attempt, item } = c8("27,700");
+    const last = attempt.turns[attempt.turns.length - 1]!;
+    last.say += " I am 80% confident in that.";
+    const { trace } = scoreWithTrace(attempt, item);
+    expect(trace.capsMet).toContain("C8");
+  });
   it("[REQ-084] C8 just missed: 27,800 is not capped", () => {
     const { attempt, item } = c8("27,800");
     const { scorecard, trace } = scoreWithTrace(attempt, item);
