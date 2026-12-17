@@ -14,7 +14,18 @@ npm run build
 
 ## Limits
 
-The limits of the finished app are set out in section 1.2 of the specification, which is adopted in a later session.
+The specification is [docs/spec.md](docs/spec.md). It is the sole authority for behaviour. These limits are copied from its section 1.2. The app is not built yet.
+
+| Limit | Meaning |
+| --- | --- |
+| LIM-1 Rules read words, not meaning | The scorer matches phrases, counts and timings. A candidate who says the right thing in unusual words can be scored low. A candidate who says "my hypothesis is" before nonsense can be scored high. |
+| LIM-2 Not a prediction | A score is a count of observable behaviours. It does not predict the outcome of a real interview. |
+| LIM-3 Correctness of ideas | The scorer checks arithmetic that is spoken as an equation and figures that map to a verified step. It does not judge whether a structure is the right one for the case or whether an idea is good. |
+| LIM-4 Non-obvious ideas | The Create descriptor at 5 asks for one non-obvious idea. The rules do not assess this element (section 8.4, Create). |
+| LIM-5 Typed answers | Filler words and pace are measured only from dictated turns. A typed attempt is scored on Presence from turn length, check-ins and recoveries only, and the scorecard says so. |
+| LIM-6 Dictation | Dictation uses the browser speech interface, which is absent in some browsers and in headless test browsers. It is tested against a mock. Transcription errors are the candidate's to correct before a turn is sent. |
+| LIM-7 Model review | The optional model review is advice from a model. It never changes a rule score. Its quality is measured only by the eval of section 12.3, on one named model, on the date of the baseline. |
+| LIM-8 Calibration size | The scorer is tuned on 20 transcripts and checked on 10 it was not tuned on. All 30 were written by a model. This is a small set with one family of author. |
 
 ## Authorship
 

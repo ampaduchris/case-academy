@@ -38,6 +38,8 @@ jobs:
         run: npm run check
       - name: Unit tests
         run: npm test
+      - name: Requirement trace
+        run: npm run trace
       - name: Build
         run: npm run build
 
