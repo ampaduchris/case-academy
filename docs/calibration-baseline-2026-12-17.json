@@ -1,8 +1,8 @@
 {
  "format": 1,
- "scorerVersion": "1.0.0",
+ "scorerVersion": "1.0.1",
  "lexiconVersion": "1.0.0",
- "holdoutSeen": false,
+ "holdoutSeen": true,
  "summary": {
   "tuning": {
    "cells": 148,
@@ -12,8 +12,8 @@
   },
   "holdout": {
    "cells": 73,
-   "inBand": 66,
-   "meanSignedError": -0.1096,
+   "inBand": 68,
+   "meanSignedError": -0.0822,
    "largestMiss": 2
   }
  },
@@ -1986,12 +1986,10 @@
     4,
     5
    ],
-   "score": 3,
+   "score": 5,
    "rule": "CMP-5",
-   "caps": [
-    "C8"
-   ],
-   "error": -1
+   "caps": [],
+   "error": 0
   },
   {
    "id": "H01",
@@ -2014,12 +2012,10 @@
     4,
     5
    ],
-   "score": 3,
+   "score": 5,
    "rule": "CON-5",
-   "caps": [
-    "C8"
-   ],
-   "error": -1
+   "caps": [],
+   "error": 0
   },
   {
    "id": "H01",

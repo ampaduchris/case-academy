@@ -34,6 +34,8 @@ export interface Segment {
   figuresAfterFirst: number;
   hasFigure: boolean;
   lastFigure: Figure | null;
+  /** Last figure that is not a percentage: the estimate that cap C8 compares (DEV-014). */
+  lastEstimate: Figure | null;
   words: number;
   durationS: number;
   reasons: number;
@@ -429,9 +431,11 @@ function buildSegment(kept: TurnInfo[], attempt: Attempt): Segment {
     }
   });
   const lastFigure = allFigs.length ? allFigs[allFigs.length - 1]! : null;
+  const plainFigs = allFigs.filter((f) => !f.percent);
+  const lastEstimate = plainFigs.length ? plainFigs[plainFigs.length - 1]! : null;
   return {
     turns: kept, text, sentences: sents.map((s) => s.orig), firstSentence,
-    figuresAfterFirst: distinct.length, hasFigure: allFigs.length > 0, lastFigure,
+    figuresAfterFirst: distinct.length, hasFigure: allFigs.length > 0, lastFigure, lastEstimate,
     words: wordCount(text), durationS: attempt.input === "typed" ? 0 : dur, reasons, answerFirst, risk, nextSteps,
   };
 }

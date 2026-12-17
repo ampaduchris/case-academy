@@ -8,7 +8,7 @@ import { CAP_TABLE, EVIDENCE_SIGNALS, RULE_TABLE } from "./rules";
 import { validateAttempt } from "./validate";
 import { DIMENSIONS, STAGES, STAGE_DIMENSION, type Attempt, type Dimension, type Evidence, type Scorecard, type Scores, type ScorerItem, type Stage } from "./types";
 
-export const SCORER_VERSION = "1.0.0";
+export const SCORER_VERSION = "1.0.1";
 
 export interface Trace {
   /** Scores of the rows 2 to 5 whose conditions hold, before the caps. */
@@ -27,8 +27,8 @@ export function activeDimensions(attempt: Attempt): Dimension[] {
 function capContext(a: Analysis): CapContext {
   const { attempt, item, segment } = a;
   let c8 = false;
-  if (attempt.kind === "estimation" && segment?.lastFigure && item.reference && item.tolerance) {
-    const v = segment.lastFigure.value;
+  if (attempt.kind === "estimation" && segment?.lastEstimate && item.reference && item.tolerance) {
+    const v = segment.lastEstimate.value;
     if (v > 0 && item.reference > 0) c8 = ratio(v, item.reference) > 3 * item.tolerance;
   }
   return {

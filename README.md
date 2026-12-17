@@ -29,7 +29,7 @@ The specification is [docs/spec.md](docs/spec.md). It is the sole authority for 
 
 ## Calibration status
 
-Session 3.3 ran the hold-out set once, as the exit test. It failed. Of 73 cells, 90.4% were in band and the mean signed error was -0.110, which meet the requirement. The largest miss was 2 points, where the requirement allows 1. The tuning set passes in full. The scorer was not changed after the hold-out run, so the hold-out result is unseen by the scorer's tuning. The figures are in `docs/calibration-baseline-2026-12-17.json`. Requirement REQ-102 stays open.
+The hold-out set was run twice in session 3.3, and the result is **seen**: after the first run a scorer change was made from a failing cell (cap C8 no longer takes a trailing percentage as the estimate, DEV-014). The first run had 90.4% of 73 cells in band, a mean signed error of -0.110 and a largest miss of 2. The second run has 93.2% in band, a mean signed error of -0.082 and a largest miss of 2. The first two figures meet REQ-102. The largest miss does not: one cell (H02, build) scores 1 against a band of [3, 3], and it is with an independent reviewer. The tuning set passes in full. The figures are in `docs/calibration-baseline-2026-12-17.json`. REQ-102 stays open.
 
 ## Authorship
 

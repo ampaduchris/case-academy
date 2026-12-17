@@ -5,7 +5,7 @@ import { scoreWithTrace } from "../src/scorer";
 import { loadGolden, loadItem } from "../tests/helpers";
 
 /** Set to true by hand when a hold-out result was used to change the scorer (spec 8.7, process rule 4). */
-export const HOLDOUT_SEEN = false;
+export const HOLDOUT_SEEN = true;
 
 export interface BaselineCell {
   id: string;
