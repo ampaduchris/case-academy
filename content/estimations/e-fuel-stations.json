@@ -1,0 +1,159 @@
+{
+  "id": "e-fuel-stations",
+  "type": "estimation",
+  "origin": "original",
+  "title": "Petrol stations the UK needs",
+  "prompt": "How many petrol stations does the UK need to serve its cars?",
+  "clockS": 480,
+  "topics": [
+    {
+      "id": "t-scope",
+      "terms": [
+        "diesel",
+        "petrol",
+        "what counts",
+        "forecourt*"
+      ],
+      "answer": "Any forecourt selling petrol or diesel to the public."
+    },
+    {
+      "id": "t-vehicles",
+      "terms": [
+        "lorries",
+        "vans",
+        "which vehicles"
+      ],
+      "answer": "Cars only. Ignore vans and lorries."
+    },
+    {
+      "id": "t-electric",
+      "terms": [
+        "electric",
+        "charging",
+        "ev"
+      ],
+      "answer": "Fully electric cars do not use a petrol station."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "cars",
+      "value": 33967000,
+      "unit": "licensed cars",
+      "anchor": "A-005"
+    },
+    {
+      "id": "fills",
+      "value": 0.7,
+      "unit": "fills per car per week",
+      "assumption": true
+    },
+    {
+      "id": "per_station",
+      "value": 2500,
+      "unit": "fills per station per week",
+      "assumption": true
+    },
+    {
+      "id": "elec",
+      "value": 0.05,
+      "unit": "share of cars fully electric",
+      "assumption": true
+    },
+    {
+      "id": "pumps",
+      "value": 8,
+      "unit": "pumps per station",
+      "assumption": true
+    },
+    {
+      "id": "per_pump",
+      "value": 6,
+      "unit": "fills per pump per busy hour",
+      "assumption": true
+    },
+    {
+      "id": "hours",
+      "value": 16,
+      "unit": "opening hours a day",
+      "assumption": true
+    },
+    {
+      "id": "util",
+      "value": 0.5,
+      "unit": "average use of pump capacity",
+      "assumption": true
+    },
+    {
+      "id": "pop_uk",
+      "value": 68265209,
+      "unit": "people",
+      "anchor": "A-001"
+    },
+    {
+      "id": "per_station_people",
+      "value": 7500,
+      "unit": "people served per station",
+      "assumption": true
+    }
+  ],
+  "depths": {
+    "quick": {
+      "equation": "Fills a week divided by fills one station can serve a week.",
+      "steps": [
+        {
+          "id": "fills_week",
+          "label": "Fills a week",
+          "formula": "cars * fills",
+          "expected": 23776900
+        },
+        {
+          "id": "stations",
+          "label": "Stations",
+          "formula": "fills_week / per_station",
+          "expected": 9510.76
+        }
+      ]
+    },
+    "full": {
+      "equation": "Fills by cars that burn fuel, divided by what eight pumps can serve over a week at the average use.",
+      "steps": [
+        {
+          "id": "fuel_cars",
+          "label": "Cars that burn fuel",
+          "formula": "cars * (1 - elec)",
+          "expected": 32268600
+        },
+        {
+          "id": "fills_full",
+          "label": "Fills a week",
+          "formula": "fuel_cars * fills",
+          "expected": 22588100
+        },
+        {
+          "id": "capacity",
+          "label": "Fills per station per week",
+          "formula": "pumps * per_pump * hours * 7 * util",
+          "expected": 2688
+        },
+        {
+          "id": "stations_full",
+          "label": "Stations",
+          "formula": "fills_full / capacity",
+          "expected": 8403.29
+        }
+      ]
+    }
+  },
+  "reference": {
+    "formula": "stations",
+    "expected": 9510.76
+  },
+  "tolerance": 1.5,
+  "check": {
+    "method": "Population side: people divided by the people one station serves.",
+    "formula": "pop_uk / per_station_people",
+    "expected": 9102.03
+  },
+  "sensitive": "Fills per station per week."
+}

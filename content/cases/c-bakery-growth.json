@@ -1,0 +1,215 @@
+{
+  "id": "c-bakery-growth",
+  "type": "case",
+  "origin": "original",
+  "title": "Bakery chain: grow by a fifth",
+  "family": "growth",
+  "interviewerLed": true,
+  "prompt": "A bakery chain has 12 shops in one region, each taking about £400,000 a year. The founder wants revenue 20% higher within two years. How should it grow?",
+  "objective": "Grow revenue by 20% within two years.",
+  "clockS": 1500,
+  "topics": [
+    {
+      "id": "t-objective",
+      "terms": [
+        "objective",
+        "goal",
+        "target",
+        "aim"
+      ],
+      "answer": "Revenue 20% higher within two years, with profit at least holding its share."
+    },
+    {
+      "id": "t-limits",
+      "terms": [
+        "borrow*",
+        "funding",
+        "money"
+      ],
+      "answer": "The founder will not borrow. Growth is paid for from cash."
+    },
+    {
+      "id": "t-region",
+      "terms": [
+        "region",
+        "area",
+        "where"
+      ],
+      "answer": "Any town within an hour of the central bakery."
+    }
+  ],
+  "data": [
+    {
+      "id": "d-shops",
+      "keywords": [
+        "new shop",
+        "fit out",
+        "open*"
+      ],
+      "text": "A new shop takes about £350,000 in its first full year and costs £250,000 to fit out."
+    },
+    {
+      "id": "d-wholesale",
+      "keywords": [
+        "wholesale",
+        "cafés",
+        "trade"
+      ],
+      "text": "Local cafés buy about £40,000 a year each from a wholesale baker."
+    },
+    {
+      "id": "d-margins",
+      "keywords": [
+        "margin*",
+        "profit"
+      ],
+      "text": "Shops earn a 12% operating margin. Wholesale earns 18%."
+    },
+    {
+      "id": "d-bakery",
+      "keywords": [
+        "capacity",
+        "bakery",
+        "ovens"
+      ],
+      "text": "The central bakery runs at 70% of capacity."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "shops",
+      "value": 12,
+      "unit": "shops",
+      "assumption": true
+    },
+    {
+      "id": "rev_shop",
+      "value": 400000,
+      "unit": "£ a year",
+      "assumption": true
+    },
+    {
+      "id": "growth",
+      "value": 0.2,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "new_shop",
+      "value": 350000,
+      "unit": "£ a year",
+      "assumption": true
+    },
+    {
+      "id": "fitout",
+      "value": 250000,
+      "unit": "£ per shop",
+      "assumption": true
+    },
+    {
+      "id": "rev_cafe",
+      "value": 40000,
+      "unit": "£ a year",
+      "assumption": true
+    },
+    {
+      "id": "m_shop",
+      "value": 0.12,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "m_wh",
+      "value": 0.18,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "util",
+      "value": 0.7,
+      "unit": "share",
+      "assumption": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "rev_now",
+      "label": "Revenue today",
+      "formula": "shops * rev_shop",
+      "expected": 4800000
+    },
+    {
+      "id": "target_add",
+      "label": "Revenue to add",
+      "formula": "rev_now * growth",
+      "expected": 960000
+    },
+    {
+      "id": "new_shops",
+      "label": "New shops needed",
+      "formula": "target_add / new_shop",
+      "expected": 2.74286
+    },
+    {
+      "id": "cafes",
+      "label": "Cafés needed",
+      "formula": "target_add / rev_cafe",
+      "expected": 24
+    },
+    {
+      "id": "profit_shops",
+      "label": "Profit on the added revenue through shops",
+      "formula": "target_add * m_shop",
+      "expected": 115200
+    },
+    {
+      "id": "profit_wh",
+      "label": "Profit on the added revenue through wholesale",
+      "formula": "target_add * m_wh",
+      "expected": 172800
+    },
+    {
+      "id": "capex",
+      "label": "Fit-out for the new shops",
+      "formula": "new_shops * fitout",
+      "expected": 685714
+    }
+  ],
+  "key": {
+    "Ask": "Restate: 12 shops, a 20% revenue rise in two years. Ask the objective, how growth is paid for and how far the region reaches.",
+    "Build": "Size the gap, then compare two routes to fill it: new shops and wholesale to cafés. Hypothesis: wholesale fills the gap with less cash and a higher margin, because the bakery has spare capacity.",
+    "Compute": "Revenue today is £4.8 million, so the target adds £960,000. That is about 2.74 new shops or 24 cafés.",
+    "Check": "Profit on the added revenue is £115,200 through shops against £172,800 through wholesale. Shops also need £685,714 of fit-out. At 70% of capacity the bakery can make the extra volume.",
+    "Conclude": "Grow through wholesale to cafés. It adds £172,800 of profit with no fit-out cost, using spare capacity. Risk: winning 24 cafés takes a sales effort the chain does not have. Next: sign five cafés as a pilot and open one shop only if the pilot fails."
+  },
+  "timing": [
+    {
+      "stage": "Ask",
+      "minutes": 2
+    },
+    {
+      "stage": "Build",
+      "minutes": 4
+    },
+    {
+      "stage": "Compute",
+      "minutes": 9
+    },
+    {
+      "stage": "Check",
+      "minutes": 4
+    },
+    {
+      "stage": "Conclude",
+      "minutes": 3
+    }
+  ],
+  "scripted": [
+    "How big is the gap?",
+    "What are the ways to fill it?",
+    "Which route makes more profit?",
+    "What would you tell the founder?"
+  ],
+  "brainstorm": "What other ways could the chain grow revenue?",
+  "interrupt": "Before you go on: what would make wholesale the wrong choice?"
+}

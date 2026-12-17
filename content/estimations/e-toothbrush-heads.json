@@ -1,0 +1,149 @@
+{
+  "id": "e-toothbrush-heads",
+  "type": "estimation",
+  "origin": "original",
+  "title": "Toothbrush heads in the UK",
+  "prompt": "How many toothbrushes and electric brush heads do people in the UK buy in a year?",
+  "clockS": 480,
+  "topics": [
+    {
+      "id": "t-scope",
+      "terms": [
+        "electric",
+        "manual",
+        "what counts",
+        "include"
+      ],
+      "answer": "Both count: a manual brush and a replacement electric head each count as one."
+    },
+    {
+      "id": "t-who",
+      "terms": [
+        "children",
+        "babies",
+        "everyone",
+        "who buys"
+      ],
+      "answer": "Everyone living in the UK, of any age."
+    },
+    {
+      "id": "t-year",
+      "terms": [
+        "year",
+        "annual",
+        "period"
+      ],
+      "answer": "One calendar year."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "pop_uk",
+      "value": 68265209,
+      "unit": "people",
+      "anchor": "A-001"
+    },
+    {
+      "id": "heads_pp",
+      "value": 3,
+      "unit": "brushes or heads per person per year",
+      "assumption": true
+    },
+    {
+      "id": "share_brush",
+      "value": 0.95,
+      "unit": "share of people who brush",
+      "assumption": true
+    },
+    {
+      "id": "elec_share",
+      "value": 0.4,
+      "unit": "share of brushers using an electric brush",
+      "assumption": true
+    },
+    {
+      "id": "manual_rate",
+      "value": 3,
+      "unit": "manual brushes per user per year",
+      "assumption": true
+    },
+    {
+      "id": "elec_rate",
+      "value": 2.5,
+      "unit": "heads per electric user per year",
+      "assumption": true
+    },
+    {
+      "id": "hh_uk",
+      "value": 28400000,
+      "unit": "households",
+      "anchor": "A-002"
+    },
+    {
+      "id": "per_hh",
+      "value": 7,
+      "unit": "brushes or heads per household per year",
+      "assumption": true
+    }
+  ],
+  "depths": {
+    "quick": {
+      "equation": "People who brush times brushes per person per year.",
+      "steps": [
+        {
+          "id": "brushers_q",
+          "label": "People who brush",
+          "formula": "pop_uk * share_brush",
+          "expected": 64851900
+        },
+        {
+          "id": "heads",
+          "label": "Brushes and heads a year",
+          "formula": "brushers_q * heads_pp",
+          "expected": 194556000
+        }
+      ]
+    },
+    "full": {
+      "equation": "People who brush, split into manual and electric users, times the replacement rate of each.",
+      "steps": [
+        {
+          "id": "brushers",
+          "label": "People who brush",
+          "formula": "pop_uk * share_brush",
+          "expected": 64851900
+        },
+        {
+          "id": "manual_n",
+          "label": "Manual brushes a year",
+          "formula": "brushers * (1 - elec_share) * manual_rate",
+          "expected": 116734000
+        },
+        {
+          "id": "elec_n",
+          "label": "Electric heads a year",
+          "formula": "brushers * elec_share * elec_rate",
+          "expected": 64851900
+        },
+        {
+          "id": "heads_full",
+          "label": "Brushes and heads a year",
+          "formula": "manual_n + elec_n",
+          "expected": 181585000
+        }
+      ]
+    }
+  },
+  "reference": {
+    "formula": "heads",
+    "expected": 194556000
+  },
+  "tolerance": 1.5,
+  "check": {
+    "method": "Household side: households times brushes and heads bought per household.",
+    "formula": "hh_uk * per_hh",
+    "expected": 198800000
+  },
+  "sensitive": "Brushes or heads bought per person per year.",
+  "interrupt": "Before you go on: why might people replace a brush less often than advised?"
+}

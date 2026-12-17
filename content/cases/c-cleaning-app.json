@@ -1,0 +1,173 @@
+{
+  "id": "c-cleaning-app",
+  "type": "case",
+  "origin": "original",
+  "title": "Home cleaning app: is the market big enough?",
+  "family": "market-entry",
+  "interviewerLed": false,
+  "prompt": "Our client cleans offices and wants to launch an app for booking home cleaners across the UK. Its board wants £30 million of revenue within five years. Is the market big enough?",
+  "objective": "Decide whether £30 million of revenue in five years is a realistic goal.",
+  "clockS": 1500,
+  "topics": [
+    {
+      "id": "t-objective",
+      "terms": [
+        "objective",
+        "goal",
+        "target",
+        "aim"
+      ],
+      "answer": "£30 million of revenue a year by year five."
+    },
+    {
+      "id": "t-model",
+      "terms": [
+        "business model",
+        "how it earns",
+        "fee"
+      ],
+      "answer": "The app takes a share of each booking. Cleaners are self-employed."
+    },
+    {
+      "id": "t-scope",
+      "terms": [
+        "uk",
+        "scope",
+        "where"
+      ],
+      "answer": "The whole of the UK, homes only."
+    }
+  ],
+  "data": [
+    {
+      "id": "d-share",
+      "keywords": [
+        "households",
+        "pay for",
+        "use a cleaner"
+      ],
+      "text": "About one household in ten pays for a cleaner."
+    },
+    {
+      "id": "d-spend",
+      "keywords": [
+        "spend",
+        "monthly",
+        "how much"
+      ],
+      "text": "Those households spend about £100 a month on cleaning."
+    },
+    {
+      "id": "d-commission",
+      "keywords": [
+        "commission",
+        "cut",
+        "take rate"
+      ],
+      "text": "Booking apps keep about 20% of each booking."
+    },
+    {
+      "id": "d-rivals",
+      "keywords": [
+        "competit*",
+        "rival*",
+        "other apps"
+      ],
+      "text": "Two booking apps already operate. The larger lists 5,000 cleaners."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "hh_uk",
+      "value": 28400000,
+      "unit": "households",
+      "anchor": "A-002"
+    },
+    {
+      "id": "share",
+      "value": 0.1,
+      "unit": "share of households",
+      "assumption": true
+    },
+    {
+      "id": "spend_m",
+      "value": 100,
+      "unit": "£ per month",
+      "assumption": true
+    },
+    {
+      "id": "target",
+      "value": 30000000,
+      "unit": "£ a year",
+      "assumption": true
+    },
+    {
+      "id": "commission",
+      "value": 0.2,
+      "unit": "share of each booking",
+      "assumption": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "users",
+      "label": "Households that pay for a cleaner",
+      "formula": "hh_uk * share",
+      "expected": 2840000
+    },
+    {
+      "id": "spend_y",
+      "label": "Spend per household a year",
+      "formula": "spend_m * 12",
+      "expected": 1200
+    },
+    {
+      "id": "market",
+      "label": "Market a year",
+      "formula": "users * spend_y",
+      "expected": 3408000000
+    },
+    {
+      "id": "bookings",
+      "label": "Bookings needed a year",
+      "formula": "target / commission",
+      "expected": 150000000
+    },
+    {
+      "id": "share_needed",
+      "label": "Share of the market needed",
+      "formula": "bookings / market",
+      "expected": 0.0440141
+    }
+  ],
+  "key": {
+    "Ask": "Restate: £30 million of revenue a year within five years, from a share of each booking. Ask how the app earns and where it operates.",
+    "Build": "Size the market from households down: households, share that pay a cleaner, spend a year. Then compare with the bookings the target needs. Hypothesis: the target needs a small share of a large market.",
+    "Compute": "28.4 million households, one in ten paying £1,200 a year, is a market of about £3.41 billion. £30 million at a 20% cut needs £150 million of bookings.",
+    "Check": "That is a share of about 4.4%. Check the spend against a quick sum: £100 a month is about one clean a week.",
+    "Conclude": "Yes: the target needs about 4.4% of a £3.41 billion market. Two reasons: the market is large, and the share is modest. Risk: rivals already hold the cleaners. Next: test in one city and measure bookings per cleaner."
+  },
+  "timing": [
+    {
+      "stage": "Ask",
+      "minutes": 2
+    },
+    {
+      "stage": "Build",
+      "minutes": 3
+    },
+    {
+      "stage": "Compute",
+      "minutes": 8
+    },
+    {
+      "stage": "Check",
+      "minutes": 4
+    },
+    {
+      "stage": "Conclude",
+      "minutes": 3
+    }
+  ],
+  "interrupt": "Before you go on: what would make this market smaller than it looks?"
+}

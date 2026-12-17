@@ -40,6 +40,7 @@
       }
     ]
   },
+  "assumption": true,
   "insights": [
     {
       "id": "i-hot-fall",
@@ -53,7 +54,7 @@
     },
     {
       "id": "i-total",
-      "text": "Total sales rise by about 14% from January to June, so the mix changes more than the total.",
+      "text": "Total sales rise by about 14.3% from January to June, so the mix changes more than the total.",
       "formula": "(hot_5 + cold_5) / (hot_0 + cold_0) - 1",
       "expected": 0.1429,
       "tol": 0.01

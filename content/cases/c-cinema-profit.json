@@ -1,0 +1,218 @@
+{
+  "id": "c-cinema-profit",
+  "type": "case",
+  "origin": "original",
+  "title": "Independent cinema: same crowds, less profit",
+  "family": "profitability",
+  "interviewerLed": false,
+  "prompt": "An independent cinema sold the same number of tickets as last year, but its profit fell from £276,000 to £204,000. Why, and what should it do?",
+  "objective": "Restore profit to last year's level.",
+  "clockS": 1500,
+  "topics": [
+    {
+      "id": "t-objective",
+      "terms": [
+        "objective",
+        "goal",
+        "target",
+        "aim"
+      ],
+      "answer": "Profit back to last year's level within a year."
+    },
+    {
+      "id": "t-period",
+      "terms": [
+        "period",
+        "when",
+        "trend",
+        "season*"
+      ],
+      "answer": "The fall showed in every month."
+    },
+    {
+      "id": "t-model",
+      "terms": [
+        "business model",
+        "how it earns",
+        "products"
+      ],
+      "answer": "Tickets, plus food and drink sold in the foyer."
+    }
+  ],
+  "data": [
+    {
+      "id": "d-visits",
+      "keywords": [
+        "admissions",
+        "tickets sold",
+        "attendance"
+      ],
+      "text": "Admissions were 80,000 in both years."
+    },
+    {
+      "id": "d-tickets",
+      "keywords": [
+        "ticket price",
+        "distributor*",
+        "film hire"
+      ],
+      "text": "The average ticket is £9. Half of ticket revenue goes to the film distributors."
+    },
+    {
+      "id": "d-snacks",
+      "keywords": [
+        "snack*",
+        "food",
+        "drink"
+      ],
+      "text": "Spend on food and drink per visitor fell from £4.50 to £3.00."
+    },
+    {
+      "id": "d-margin",
+      "keywords": [
+        "margin",
+        "gross"
+      ],
+      "text": "Food and drink keep a 60% margin."
+    },
+    {
+      "id": "d-fixed",
+      "keywords": [
+        "costs",
+        "rent",
+        "staff"
+      ],
+      "text": "Staff, rent and energy cost £300,000 in both years."
+    },
+    {
+      "id": "d-nearby",
+      "keywords": [
+        "nearby",
+        "supermarket",
+        "competit*"
+      ],
+      "text": "A supermarket opened next door last spring."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "visits",
+      "value": 80000,
+      "unit": "visits",
+      "assumption": true
+    },
+    {
+      "id": "ticket",
+      "value": 9,
+      "unit": "£",
+      "assumption": true
+    },
+    {
+      "id": "film_share",
+      "value": 0.5,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "snack_last",
+      "value": 4.5,
+      "unit": "£ per visitor",
+      "assumption": true
+    },
+    {
+      "id": "snack_this",
+      "value": 3,
+      "unit": "£ per visitor",
+      "assumption": true
+    },
+    {
+      "id": "snack_m",
+      "value": 0.6,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "fixed",
+      "value": 300000,
+      "unit": "£",
+      "assumption": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "ticket_net",
+      "label": "Ticket income kept",
+      "formula": "visits * ticket * (1 - film_share)",
+      "expected": 360000
+    },
+    {
+      "id": "snack_p_last",
+      "label": "Food and drink profit last year",
+      "formula": "visits * snack_last * snack_m",
+      "expected": 216000
+    },
+    {
+      "id": "snack_p_this",
+      "label": "Food and drink profit this year",
+      "formula": "visits * snack_this * snack_m",
+      "expected": 144000
+    },
+    {
+      "id": "profit_last",
+      "label": "Profit last year",
+      "formula": "ticket_net + snack_p_last - fixed",
+      "expected": 276000
+    },
+    {
+      "id": "profit_this",
+      "label": "Profit this year",
+      "formula": "ticket_net + snack_p_this - fixed",
+      "expected": 204000
+    },
+    {
+      "id": "fall",
+      "label": "Fall in profit",
+      "formula": "profit_last - profit_this",
+      "expected": 72000
+    },
+    {
+      "id": "drop",
+      "label": "Fall in spend per visitor",
+      "formula": "snack_last - snack_this",
+      "expected": 1.5
+    }
+  ],
+  "key": {
+    "Ask": "Restate: flat ticket sales, profit down from £276,000 to £204,000. Ask the objective, the timing of the fall and how the cinema earns.",
+    "Build": "Profit is ticket income kept, plus food and drink profit, less fixed costs. Hypothesis: with tickets flat, the fall sits in food and drink.",
+    "Compute": "Food and drink profit fell from £216,000 to £144,000: 80,000 visits times a £1.50 fall in spend times the 60% margin. That is the whole £72,000 fall.",
+    "Check": "Ticket income kept is £360,000 in both years. Rebuild both profits: £360,000 plus £216,000 less £300,000 is £276,000, and with £144,000 it is £204,000. Both match the prompt.",
+    "Conclude": "Win back foyer spend: food and drink explain all of the £72,000 fall, likely because the new supermarket sells snacks for less. Risk: matching its prices cuts the margin. Next: test a ticket-and-snack bundle and a bring-your-own fee."
+  },
+  "timing": [
+    {
+      "stage": "Ask",
+      "minutes": 2
+    },
+    {
+      "stage": "Build",
+      "minutes": 3
+    },
+    {
+      "stage": "Compute",
+      "minutes": 9
+    },
+    {
+      "stage": "Check",
+      "minutes": 4
+    },
+    {
+      "stage": "Conclude",
+      "minutes": 3
+    }
+  ],
+  "brainstorm": "How could the cinema raise spend per visitor?",
+  "extensions": [
+    "What if admissions also fell by 10%?"
+  ]
+}

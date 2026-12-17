@@ -1,0 +1,53 @@
+{
+  "id": "ch-funnel",
+  "type": "chart",
+  "origin": "original",
+  "title": "Sign-ups to paying customers",
+  "prompt": "A software firm shows how many people reach each step of its sign-up funnel in a month. What does the chart show, what does it imply, and what would you ask for next?",
+  "chart": {
+    "kind": "bar",
+    "unit": "people",
+    "x": [
+      "Visited",
+      "Signed up",
+      "Started trial",
+      "Paid"
+    ],
+    "series": [
+      {
+        "name": "people",
+        "values": [
+          10000,
+          2500,
+          1000,
+          300
+        ]
+      }
+    ]
+  },
+  "assumption": true,
+  "insights": [
+    {
+      "id": "i-paid",
+      "text": "Only 3% of visitors become paying customers.",
+      "formula": "people_3 / people_0",
+      "expected": 0.03
+    },
+    {
+      "id": "i-drop",
+      "text": "The biggest drop is from visit to sign-up: 75% of visitors leave.",
+      "formula": "1 - people_1 / people_0",
+      "expected": 0.75
+    },
+    {
+      "id": "i-trial",
+      "text": "Of those who start a trial, 30% pay.",
+      "formula": "people_3 / people_2",
+      "expected": 0.3
+    },
+    {
+      "id": "i-ask",
+      "text": "Ask where visitors come from, to see which sources sign up least."
+    }
+  ]
+}

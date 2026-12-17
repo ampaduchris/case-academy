@@ -1,0 +1,130 @@
+{
+  "id": "e-mot-tests",
+  "type": "estimation",
+  "origin": "original",
+  "title": "Car MOT tests in a year",
+  "prompt": "How many car MOT tests are carried out in the UK in a year?",
+  "clockS": 480,
+  "topics": [
+    {
+      "id": "t-scope",
+      "terms": [
+        "retest*",
+        "vans",
+        "motorbikes",
+        "what counts"
+      ],
+      "answer": "Car tests only, retests included."
+    },
+    {
+      "id": "t-rule",
+      "terms": [
+        "new car*",
+        "rule",
+        "when needed"
+      ],
+      "answer": "A car needs its first test at three years old, then one every year."
+    },
+    {
+      "id": "t-year",
+      "terms": [
+        "year",
+        "annual",
+        "period"
+      ],
+      "answer": "One calendar year."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "cars",
+      "value": 33967000,
+      "unit": "licensed cars",
+      "anchor": "A-005"
+    },
+    {
+      "id": "share_old",
+      "value": 0.85,
+      "unit": "share of cars aged three years or more",
+      "assumption": true
+    },
+    {
+      "id": "per_car",
+      "value": 1,
+      "unit": "tests per car per year",
+      "assumption": true
+    },
+    {
+      "id": "retest",
+      "value": 0.1,
+      "unit": "retests per first test",
+      "assumption": true
+    },
+    {
+      "id": "stations",
+      "value": 23000,
+      "unit": "test stations",
+      "assumption": true
+    },
+    {
+      "id": "per_day",
+      "value": 5,
+      "unit": "car tests per station per working day",
+      "assumption": true
+    },
+    {
+      "id": "days",
+      "value": 260,
+      "unit": "working days a year",
+      "assumption": true
+    }
+  ],
+  "depths": {
+    "quick": {
+      "equation": "Licensed cars aged three years or more, one test each.",
+      "steps": [
+        {
+          "id": "older",
+          "label": "Cars aged three or more",
+          "formula": "cars * share_old",
+          "expected": 28872000
+        },
+        {
+          "id": "tests",
+          "label": "Tests a year",
+          "formula": "older * per_car",
+          "expected": 28872000
+        }
+      ]
+    },
+    "full": {
+      "equation": "Cars that need a test, plus the retests after a failure.",
+      "steps": [
+        {
+          "id": "first",
+          "label": "First tests",
+          "formula": "cars * share_old",
+          "expected": 28872000
+        },
+        {
+          "id": "tests_full",
+          "label": "Tests a year",
+          "formula": "first * (1 + retest)",
+          "expected": 31759100
+        }
+      ]
+    }
+  },
+  "reference": {
+    "formula": "tests",
+    "expected": 28872000
+  },
+  "tolerance": 1.5,
+  "check": {
+    "method": "Supply side: test stations times tests per working day times working days.",
+    "formula": "stations * per_day * days",
+    "expected": 29900000
+  },
+  "sensitive": "Share of cars aged three years or more.",
+  "interrupt": "Before you go on: what would change your answer most if the first test moved to four years?"
+}

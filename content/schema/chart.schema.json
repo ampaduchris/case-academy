@@ -110,6 +110,13 @@
         ],
         "additionalProperties": false
       }
+    },
+    "anchor": {
+      "type": "string",
+      "pattern": "^A-[0-9]{3}$"
+    },
+    "assumption": {
+      "const": true
     }
   },
   "required": [
@@ -121,5 +128,27 @@
     "chart",
     "insights"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": [
+        "anchor"
+      ],
+      "not": {
+        "required": [
+          "assumption"
+        ]
+      }
+    },
+    {
+      "required": [
+        "assumption"
+      ],
+      "not": {
+        "required": [
+          "anchor"
+        ]
+      }
+    }
+  ]
 }

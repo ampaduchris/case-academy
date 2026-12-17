@@ -1,0 +1,196 @@
+{
+  "id": "c-pharmacy-wait",
+  "type": "case",
+  "origin": "original",
+  "title": "Hospital pharmacy: long waits",
+  "family": "operations",
+  "interviewerLed": true,
+  "prompt": "A hospital outpatient pharmacy has seen the average wait for a prescription climb to 40 minutes. The hospital wants it under 20 minutes. What is going on, and what should it do?",
+  "objective": "Bring the average wait under 20 minutes.",
+  "clockS": 1500,
+  "topics": [
+    {
+      "id": "t-objective",
+      "terms": [
+        "objective",
+        "goal",
+        "target",
+        "aim"
+      ],
+      "answer": "An average wait under 20 minutes, within six months."
+    },
+    {
+      "id": "t-change",
+      "terms": [
+        "changed",
+        "recent*",
+        "new"
+      ],
+      "answer": "Nothing in the process has changed this year. Demand has grown."
+    },
+    {
+      "id": "t-patients",
+      "terms": [
+        "patients",
+        "outpatient*",
+        "who comes"
+      ],
+      "answer": "Outpatients collecting a prescription after a clinic visit."
+    }
+  ],
+  "data": [
+    {
+      "id": "d-arrivals",
+      "keywords": [
+        "arrivals",
+        "per hour",
+        "demand"
+      ],
+      "text": "Between 10:00 and 13:00, 54 prescriptions arrive each hour."
+    },
+    {
+      "id": "d-staff",
+      "keywords": [
+        "staff",
+        "pharmacists",
+        "rota"
+      ],
+      "text": "Four staff dispense during the peak."
+    },
+    {
+      "id": "d-time",
+      "keywords": [
+        "minutes per",
+        "dispens*",
+        "process"
+      ],
+      "text": "Each prescription takes 6 minutes of staff time to check and hand over."
+    },
+    {
+      "id": "d-peak",
+      "keywords": [
+        "peak",
+        "busiest",
+        "morning"
+      ],
+      "text": "The rest of the day, arrivals are about a third of the peak rate."
+    },
+    {
+      "id": "d-wards",
+      "keywords": [
+        "ward*",
+        "inpatient*"
+      ],
+      "text": "Ward orders are also filled by the same staff during the peak."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "wait_now",
+      "value": 40,
+      "unit": "minutes",
+      "assumption": true
+    },
+    {
+      "id": "wait_target",
+      "value": 20,
+      "unit": "minutes",
+      "assumption": true
+    },
+    {
+      "id": "arrivals",
+      "value": 54,
+      "unit": "prescriptions per hour",
+      "assumption": true
+    },
+    {
+      "id": "staff",
+      "value": 4,
+      "unit": "staff",
+      "assumption": true
+    },
+    {
+      "id": "mins",
+      "value": 6,
+      "unit": "minutes per prescription",
+      "assumption": true
+    },
+    {
+      "id": "peak_h",
+      "value": 3,
+      "unit": "hours",
+      "assumption": true
+    },
+    {
+      "id": "hour",
+      "value": 60,
+      "unit": "minutes",
+      "assumption": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "capacity",
+      "label": "Prescriptions filled an hour",
+      "formula": "staff * hour / mins",
+      "expected": 40
+    },
+    {
+      "id": "shortfall",
+      "label": "Queue growth an hour",
+      "formula": "arrivals - capacity",
+      "expected": 14
+    },
+    {
+      "id": "backlog",
+      "label": "Queue at the end of the peak",
+      "formula": "shortfall * peak_h",
+      "expected": 42
+    },
+    {
+      "id": "staff_needed",
+      "label": "Staff needed at peak",
+      "formula": "arrivals * mins / hour",
+      "expected": 5.4
+    }
+  ],
+  "key": {
+    "Ask": "Restate: waits of 40 minutes against a target of 20. Ask what changed, when the queue builds and who the patients are.",
+    "Build": "Compare demand and capacity at the peak: prescriptions arriving each hour against what the staff can fill. Hypothesis: the peak exceeds capacity, so a queue builds every day.",
+    "Compute": "Four staff at 6 minutes each fill 40 an hour. 54 arrive, so 14 an hour join the queue, and 42 wait at the end of a 3-hour peak.",
+    "Check": "Staff needed at the peak: 54 times 6 over 60, or 5.4. Check the order of size: a queue of 42 served at 40 an hour is about an hour of waiting at its worst, so an average of 40 minutes fits.",
+    "Conclude": "Add staff at the peak and move ward orders out of it. The peak needs 5.4 staff and has four. Risk: demand keeps growing. Next: count arrivals by hour for two weeks and test the new rota."
+  },
+  "timing": [
+    {
+      "stage": "Ask",
+      "minutes": 2
+    },
+    {
+      "stage": "Build",
+      "minutes": 3
+    },
+    {
+      "stage": "Compute",
+      "minutes": 10
+    },
+    {
+      "stage": "Check",
+      "minutes": 4
+    },
+    {
+      "stage": "Conclude",
+      "minutes": 3
+    }
+  ],
+  "scripted": [
+    "What would you want to know first?",
+    "How would you compare demand and capacity?",
+    "What does your number say about the wait?",
+    "What would you recommend to the hospital?"
+  ],
+  "interrupt": "Before you go on: which single change would cut the queue fastest?",
+  "extensions": [
+    "What if demand grows another 10% next year?"
+  ]
+}

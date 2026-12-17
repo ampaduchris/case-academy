@@ -1,0 +1,148 @@
+{
+  "id": "e-nappies",
+  "type": "estimation",
+  "origin": "original",
+  "title": "Disposable nappies in England and Wales",
+  "prompt": "How many disposable nappies are used in England and Wales in a year?",
+  "clockS": 480,
+  "topics": [
+    {
+      "id": "t-scope",
+      "terms": [
+        "disposable",
+        "cloth",
+        "reusable",
+        "what counts"
+      ],
+      "answer": "Disposable nappies only. Cloth nappies do not count."
+    },
+    {
+      "id": "t-where",
+      "terms": [
+        "england",
+        "wales",
+        "region",
+        "where"
+      ],
+      "answer": "England and Wales together."
+    },
+    {
+      "id": "t-year",
+      "terms": [
+        "year",
+        "annual",
+        "period"
+      ],
+      "answer": "One calendar year."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "births",
+      "value": 591072,
+      "unit": "live births a year",
+      "anchor": "A-004"
+    },
+    {
+      "id": "years_in",
+      "value": 2.5,
+      "unit": "years in nappies per child",
+      "assumption": true
+    },
+    {
+      "id": "per_day",
+      "value": 5,
+      "unit": "nappies per child per day",
+      "assumption": true
+    },
+    {
+      "id": "first_year",
+      "value": 7,
+      "unit": "nappies per day in the first year",
+      "assumption": true
+    },
+    {
+      "id": "later",
+      "value": 4,
+      "unit": "nappies per day after the first year",
+      "assumption": true
+    },
+    {
+      "id": "later_years",
+      "value": 1.5,
+      "unit": "years in nappies after the first year",
+      "assumption": true
+    },
+    {
+      "id": "disp_share",
+      "value": 0.95,
+      "unit": "share of children in disposables",
+      "assumption": true
+    },
+    {
+      "id": "shops",
+      "value": 9000,
+      "unit": "shops selling nappies",
+      "assumption": true
+    },
+    {
+      "id": "packs",
+      "value": 110,
+      "unit": "packs sold per shop per week",
+      "assumption": true
+    },
+    {
+      "id": "per_pack",
+      "value": 40,
+      "unit": "nappies per pack",
+      "assumption": true
+    }
+  ],
+  "depths": {
+    "quick": {
+      "equation": "Children in nappies times nappies per child per day times days in a year.",
+      "steps": [
+        {
+          "id": "children",
+          "label": "Children in nappies",
+          "formula": "births * years_in",
+          "expected": 1477680
+        },
+        {
+          "id": "nappies",
+          "label": "Nappies a year",
+          "formula": "children * per_day * 365",
+          "expected": 2696770000
+        }
+      ]
+    },
+    "full": {
+      "equation": "Each birth cohort: a first year at a higher rate, then a lower rate until potty training, for children in disposables.",
+      "steps": [
+        {
+          "id": "per_child",
+          "label": "Nappies per child over the nappy years",
+          "formula": "first_year * 365 + later * 365 * later_years",
+          "expected": 4745
+        },
+        {
+          "id": "nappies_full",
+          "label": "Nappies a year",
+          "formula": "births * per_child * disp_share",
+          "expected": 2664400000
+        }
+      ]
+    }
+  },
+  "reference": {
+    "formula": "nappies",
+    "expected": 2696770000
+  },
+  "tolerance": 1.5,
+  "check": {
+    "method": "Retail side: shops times packs sold a week times nappies per pack times weeks in a year.",
+    "formula": "shops * packs * per_pack * 52",
+    "expected": 2059200000
+  },
+  "sensitive": "Years a child spends in nappies."
+}
