@@ -17,6 +17,9 @@ const cases: Case[] = [
   ["Ask skipped: structure 90 s after the prompt", [C(90, FULL)], {}, "BLD-5"],
   ["Ask skipped: structure 91 s after the prompt", [C(91, FULL)], {}, "BLD-4"],
   ["a reason for a split counts as an extra", [C(10, `Let me split it into chains and independents, because chains sell more. ${START}`)], {}, "BLD-4"],
+  ["an equation named with the verb multiply", [C(10, "Take the number of households and multiply by cars per household."), C(30, COMPUTE)], {}, "BLD-3"],
+  ["an equation named with the verb divide", [C(10, "I would divide the population by people per household."), C(30, COMPUTE)], {}, "BLD-3"],
+  ["near miss: multiply by a number word names no equation", [C(10, "Then multiply by two for the weekend."), C(30, COMPUTE)], {}, "BLD-1"],
 ];
 
 describe("Build rules", () => {

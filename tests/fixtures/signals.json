@@ -92,6 +92,18 @@
    {
     "say": "Bicycles times tubes per bicycle per year.",
     "item": "E-A"
+   },
+   {
+    "say": "Take the number of households and multiply by cars per household.",
+    "item": "E-A"
+   },
+   {
+    "say": "I would divide the population by people per household.",
+    "item": "E-A"
+   },
+   {
+    "say": "Count the bicycles, then multiply them by tubes per bicycle.",
+    "item": "E-A"
    }
   ],
   "negative": [
@@ -109,6 +121,18 @@
    },
    {
     "say": "I would like to think about it.",
+    "item": "E-A"
+   },
+   {
+    "say": "Multiply 400 by 300 to get the total.",
+    "item": "E-A"
+   },
+   {
+    "say": "Then multiply by two for the weekend.",
+    "item": "E-A"
+   },
+   {
+    "say": "Divide it by itself and you get one.",
     "item": "E-A"
    }
   ]
