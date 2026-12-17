@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { STYLE_TABLE, advance, planEvents, startSession, takeTurn, type Style } from "../src/interview/engine";
 import { detectTurn } from "../src/scorer/signals";
 import { toScorerItem } from "../src/engine/practice";

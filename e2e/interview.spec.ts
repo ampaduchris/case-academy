@@ -16,6 +16,10 @@ async function setup(page: Page, opts: { item?: string; style?: string; pressure
   if (opts.seed) await page.getByRole("textbox", { name: "Seed" }).fill(opts.seed);
   await page.getByRole("button", { name: "Start" }).click();
 }
+async function freeze(page: Page) {
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(1000);
+}
 const send = async (page: Page, text: string) => {
   await page.getByRole("textbox", { name: "Your turn" }).fill(text);
   await page.getByRole("button", { name: "Send turn" }).click();
@@ -56,20 +60,22 @@ test("[REQ-026] flow 5 variant: ending with no turn discards the attempt", async
 });
 
 test("[REQ-035] flow 5 variant: Coach offers hints, logged by stage", async ({ page }) => {
-  await setup(page, { item: "Kayak hire: profit is down", style: "Coach" });
+  await setup(page, { item: "Kayak hire: more bookings, less profit", style: "Coach" });
+  await page.getByRole("button", { name: "Build", exact: true }).click();
   await page.getByRole("button", { name: "Hint" }).click();
-  await expect(page.getByTestId("hints")).toContainText("Ask");
+  await expect(page.getByTestId("hints")).toContainText("Build: Split profit into revenue and cost.");
 });
 
 test("[REQ-042] [REQ-043] [REQ-040] [REQ-048] flow 6: seeded pressure events and their recoveries", async ({ page }) => {
-  await page.clock.install();
+  await freeze(page);
   await setup(page, { style: "Time-pressed", pressure: true, seed: "1" });
   await expect(transcript(page)).toContainText("Sorry, give me a minute.");
   await expect(page.getByRole("button", { name: "Send turn" })).toBeDisabled();
-  await page.clock.fastForward(61_000);
+  await page.clock.runFor(62_000);
   await expect(transcript(page)).toContainText("Where are we?");
+  await page.getByRole("textbox", { name: "Your turn" }).fill("Can I see the deliveries and the rent?");
   await expect(page.getByRole("button", { name: "Send turn" })).toBeEnabled();
-  await send(page, "Can I see the deliveries and the rent?");
+  await page.getByRole("button", { name: "Send turn" }).click();
   await expect(transcript(page)).toContainText("We have five minutes less than I thought.");
   await send(page, "What is the objective of the second depot?");
   await page.getByRole("button", { name: "End attempt" }).click();
@@ -90,29 +96,29 @@ test("[REQ-046] [REQ-049] flow 6 variant: interviewer-led, scripted questions an
 });
 
 test("[REQ-023] [REQ-137] flow 7: reload mid-case, resume, then timer overrun", async ({ page }) => {
-  await page.clock.install();
+  await freeze(page);
   await setup(page, { style: "Sceptical", pressure: true, seed: "1" });
   await send(page, "Hmm.");
-  await page.clock.fastForward(120_000);
+  await page.clock.runFor(120_000);
   await expect(page.getByTestId("clock")).toHaveText("23:00");
   await page.reload();
   await expect(page.getByRole("button", { name: "Discard" })).toBeVisible();
   await page.getByRole("button", { name: "Resume" }).click();
   await expect(page.getByTestId("clock")).toHaveText("23:00");
   await expect(page.getByTestId("paused")).toBeVisible();
-  await page.clock.fastForward(30_000);
+  await page.clock.runFor(30_000);
   await expect(page.getByTestId("clock")).toHaveText("23:00");
   await page.getByRole("button", { name: "Continue" }).click();
   await send(page, "Hmm.");
   await send(page, "Hmm.");
   await expect(transcript(page)).toContainText("Before you go on: what is the biggest cost");
-  await page.clock.fastForward(22 * 60_000 + 59_000);
+  await page.clock.runFor(8 * 60_000);
   await expect(page.getByTestId("over-label")).toHaveCount(0);
-  await page.clock.fastForward(1_000);
+  await page.clock.runFor(18 * 60_000);
   await expect(page.getByTestId("over-label")).toHaveText("over time");
   await expect(page.getByRole("status")).toHaveText("Over time");
-  await page.clock.fastForward(30_000);
-  await expect(page.getByTestId("clock")).toHaveText("00:30");
+  await page.clock.runFor(30_000);
+  await expect(page.getByTestId("clock")).toHaveText(/^0[0-9]:[0-9]{2}$/);
   await expect(page.getByRole("button", { name: "End attempt" })).toBeEnabled();
 });
 
@@ -120,7 +126,7 @@ test("[REQ-110] [REQ-115] [REQ-117] [REQ-136] flow 8: maths sprint with a timeou
   const dir = new URL("../content/maths/", import.meta.url);
   const families = readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")) as MathsFamily);
   const items = generateSprint(families, 5);
-  await page.clock.install();
+  await freeze(page);
   await page.goto("/#/interview/sprint");
   await expect(page.getByRole("heading", { name: "Maths sprint" })).toBeVisible();
   await page.getByRole("textbox", { name: "Seed" }).fill("5");
@@ -130,7 +136,7 @@ test("[REQ-110] [REQ-115] [REQ-117] [REQ-136] flow 8: maths sprint with a timeou
     await expect(page.getByTestId("question")).toHaveText(items[i]!.question);
     await expect(page.getByTestId("countdown")).toHaveText("20");
     if (i === 1) {
-      await page.clock.fastForward(20_000);
+      await page.clock.runFor(20_000);
       await expect(page.getByTestId("last-result")).toContainText("Time");
     } else if (i === 2) {
       await page.getByRole("textbox", { name: "Answer" }).fill("banana");

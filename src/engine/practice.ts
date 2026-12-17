@@ -21,6 +21,9 @@ export interface ContentItem {
   steps?: Step[];
   key?: Record<string, string>;
   interrupt?: string;
+  brainstorm?: string;
+  extensions?: string[];
+  hints?: Partial<Record<Stage, string[]>>;
   scripted?: string[];
   interviewerLed?: boolean;
   reference?: { formula: string; expected: number };
