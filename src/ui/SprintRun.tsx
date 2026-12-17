@@ -1,0 +1,81 @@
+// One maths sprint run (spec 9.1, REQ-110 to REQ-117). Starts on mount. Used by Interview mode and the diagnostic.
+import { useEffect, useRef, useState } from "preact/hooks";
+import type { ComponentChildren } from "preact";
+import { SPRINT_ITEM_S, describeResult, gradeItem, newSprint, record, summarise, type Sprint } from "../interview/sprint";
+import type { MathsFamily } from "../maths/sprint";
+import { CONTENT } from "./content";
+import { addSprint } from "./store";
+
+export const FAMILIES = CONTENT.filter((i) => i.type === "maths") as unknown as MathsFamily[];
+
+export function SprintRun({ seed, groups, id, done: renderDone }: { seed: number; groups?: string[]; id: string; done: (sp: Sprint) => ComponentChildren }) {
+  const [sprint, setSprint] = useState<Sprint>(() => newSprint(FAMILIES, seed, groups));
+  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const [now, setNow] = useState(() => Date.now());
+  const [last, setLast] = useState<ReturnType<typeof describeResult> | null>(null);
+  const [answer, setAnswer] = useState("");
+  const live = useRef({ sprint, startedAt });
+  live.current = { sprint, startedAt };
+
+  const index = sprint.results.length;
+  const done = index >= sprint.items.length;
+
+  const finish = (answerText: string | null) => {
+    const { sprint: sp, startedAt: t0 } = live.current;
+    if (sp.results.length >= sp.items.length) return;
+    const it = sp.items[sp.results.length]!;
+    const r = gradeItem(it, answerText, Date.now() - t0);
+    const next = record(sp, r);
+    setSprint(next);
+    setLast(describeResult(it, r.outcome));
+    setAnswer("");
+    setStartedAt(Date.now());
+    setNow(Date.now());
+    addSprint({ id, seed: sp.seed, at: Date.now(), results: next.results });
+  };
+
+  useEffect(() => {
+    if (done) return;
+    const t = setInterval(() => {
+      const n = Date.now();
+      setNow(n);
+      if (n - live.current.startedAt >= SPRINT_ITEM_S * 1000) finish(null);
+    }, 250);
+    return () => clearInterval(t);
+  }, [done]);
+
+  const item = sprint.items[index];
+  const left = Math.max(0, SPRINT_ITEM_S - Math.floor((now - startedAt) / 1000));
+  const sum = summarise(sprint);
+  return (
+    <div>
+      {!done && item ? (
+        <form onSubmit={(e) => { e.preventDefault(); finish(answer); }}>
+          <p data-testid="item-count">Item {index + 1} of {sprint.items.length}</p>
+          <p data-testid="question">{item.question}</p>
+          <p>Seconds left: <span data-testid="countdown">{left}</span></p>
+          <p>
+            <label>
+              Answer <input type="text" autoFocus value={answer} onInput={(e) => setAnswer((e.target as HTMLInputElement).value)} />
+            </label>
+          </p>
+        </form>
+      ) : null}
+      {last ? (
+        <div data-testid="last-result" aria-live="polite">
+          <p><strong>{last.outcome === "right" ? "Right" : last.outcome === "wrong" ? "Wrong" : "Time"}</strong></p>
+          <p>{last.question}</p>
+          <p>Reference value: {last.reference}</p>
+          <p>{last.method}</p>
+        </div>
+      ) : null}
+      {done ? (
+        <div data-testid="sprint-summary">
+          <p>Right: {sum.right} of {sprint.items.length}</p>
+          <p>Median time of answered items: {sum.medianMs === null ? "none answered" : `${(sum.medianMs / 1000).toFixed(1)} s`}</p>
+          {renderDone(sprint)}
+        </div>
+      ) : null}
+    </div>
+  );
+}

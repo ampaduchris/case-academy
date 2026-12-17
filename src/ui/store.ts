@@ -2,6 +2,9 @@
 import { countAttempts } from "../engine/practice";
 import type { Session } from "../interview/engine";
 import type { SprintResult } from "../interview/sprint";
+import type { DiagnosticProgress } from "../plan/diagnostic";
+import type { DrillState } from "../plan/drills";
+import { freshSkills, type SkillMap } from "../plan/skills";
 
 export const KEY = "case-academy:v1";
 
@@ -19,10 +22,14 @@ export interface State {
   updatedAt: number;
   attempts: StoredAttempt[];
   sprints: StoredSprint[];
+  drills: Record<string, DrillState>;
+  skills: SkillMap;
+  diagnostic: DiagnosticProgress | null;
   current?: CurrentAttempt | null;
 }
 
-const empty = (): State => ({ schema: 1, updatedAt: 0, attempts: [], sprints: [], current: null });
+export const emptyState = (): State => ({ schema: 1, updatedAt: 0, attempts: [], sprints: [], drills: {}, skills: freshSkills(), diagnostic: null, current: null });
+const empty = emptyState;
 let memory: State = empty();
 let backend: Storage | null | undefined;
 let failed = false;
@@ -54,7 +61,16 @@ export function loadState(): State {
     if (!raw) return memory;
     const parsed = JSON.parse(raw) as Partial<State>;
     if (parsed.schema === 1 && Array.isArray(parsed.attempts)) {
-      memory = { ...empty(), ...parsed, attempts: parsed.attempts, sprints: Array.isArray(parsed.sprints) ? parsed.sprints : [] } as State;
+      const base = empty();
+      memory = {
+        ...base,
+        ...parsed,
+        attempts: parsed.attempts,
+        sprints: Array.isArray(parsed.sprints) ? parsed.sprints : [],
+        drills: parsed.drills && typeof parsed.drills === "object" ? parsed.drills : {},
+        skills: { ...base.skills, ...(parsed.skills ?? {}) },
+        diagnostic: parsed.diagnostic ?? null,
+      } as State;
       return memory;
     }
   } catch {
@@ -96,4 +112,33 @@ export function addSprint(sp: StoredSprint): State {
 
 export function attemptCounts(): Record<string, number> {
   return countAttempts(loadState().attempts);
+}
+
+/** REQ-136: one write after every part of the diagnostic. */
+export function saveDiagnostic(p: DiagnosticProgress): State {
+  return write({ ...loadState(), updatedAt: Date.now(), diagnostic: p });
+}
+/** The last part is done: keep the estimates, drop the progress. One write. */
+export function completeDiagnostic(skills: SkillMap): State {
+  return write({ ...loadState(), updatedAt: Date.now(), skills, diagnostic: null });
+}
+/** REQ-136: one write after every drill result, with the skill estimate it moved. */
+export function saveDrillResult(id: string, drill: DrillState, skills: SkillMap): State {
+  const st = loadState();
+  return write({ ...st, updatedAt: Date.now(), drills: { ...st.drills, [id]: drill }, skills });
+}
+/** REQ-140: replace the whole state after the candidate confirmed. */
+export function replaceState(next: State): State {
+  return write(next);
+}
+/** REQ-144: remove the stored state. */
+export function clearAll(): State {
+  memory = empty();
+  try {
+    storage()?.removeItem(KEY);
+    failed = false;
+  } catch {
+    failed = true;
+  }
+  return memory;
 }
