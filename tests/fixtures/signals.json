@@ -1,0 +1,946 @@
+{
+ "restated": {
+  "positive": [
+   {
+    "say": "Let me restate: we want cups sold by cafés in Leeds on one weekday.",
+    "item": "E-A"
+   },
+   {
+    "say": "If I understand the question, we need the number of tubes sold in a year.",
+    "item": "E-A"
+   },
+   {
+    "say": "So we are deciding whether to open on Saturdays.",
+    "item": "B-A"
+   },
+   {
+    "say": "So the question is why profit fell while revenue stayed flat.",
+    "item": "B-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Let me think for a moment.",
+    "item": "E-A"
+   },
+   {
+    "say": "I understand that you are busy.",
+    "item": "E-A"
+   },
+   {
+    "say": "So we should open on Saturdays.",
+    "item": "B-A"
+   },
+   {
+    "say": "The restaurant restated its menu last week.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "clarifying_question": {
+  "positive": [
+   {
+    "say": "Do we count only cafés, or offices and restaurants too?",
+    "item": "E-A"
+   },
+   {
+    "say": "Is a weekday an ordinary working day?",
+    "item": "E-A"
+   },
+   {
+    "say": "Two quick questions before I start.",
+    "item": "E-A"
+   },
+   {
+    "say": "Is the target to restore profit to £6.0 million, and by when?",
+    "item": "B-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Cafés in Leeds sell a lot of coffee.",
+    "item": "E-A"
+   },
+   {
+    "say": "What time does the sun set in Leeds?",
+    "item": "E-A"
+   },
+   {
+    "say": "Do you know the country well?",
+    "item": "E-A"
+   },
+   {
+    "say": "Do you like coffee?",
+    "item": "E-A"
+   }
+  ]
+ },
+ "structure": {
+  "positive": [
+   {
+    "say": "Here is the equation: number of cafés times cups per café.",
+    "item": "E-A"
+   },
+   {
+    "say": "I would split the market into chains and independents.",
+    "item": "E-A"
+   },
+   {
+    "say": "I would look at three areas: revenue, costs and competition.",
+    "item": "B-A"
+   },
+   {
+    "say": "Bicycles times tubes per bicycle per year.",
+    "item": "E-A"
+   },
+   {
+    "say": "Take the number of households and multiply by cars per household.",
+    "item": "E-A"
+   },
+   {
+    "say": "I would divide the population by people per household.",
+    "item": "E-A"
+   },
+   {
+    "say": "Count the bicycles, then multiply them by tubes per bicycle.",
+    "item": "E-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "I would start with the cost lines.",
+    "item": "B-A"
+   },
+   {
+    "say": "There are many cafés in Leeds.",
+    "item": "E-A"
+   },
+   {
+    "say": "Self-serve customers leave at three times the rate of assisted ones.",
+    "item": "B-A"
+   },
+   {
+    "say": "I would like to think about it.",
+    "item": "E-A"
+   },
+   {
+    "say": "Multiply 400 by 300 to get the total.",
+    "item": "E-A"
+   },
+   {
+    "say": "Then multiply by two for the weekend.",
+    "item": "E-A"
+   },
+   {
+    "say": "Divide it by itself and you get one.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "check_in": {
+  "positive": [
+   {
+    "say": "Does that approach work?",
+    "item": "E-A"
+   },
+   {
+    "say": "Does that logic hold for you before I go on?",
+    "item": "B-A"
+   },
+   {
+    "say": "Is that enough of a check given the time?",
+    "item": "E-A"
+   },
+   {
+    "say": "Shall I go on to the recommendation?",
+    "item": "B-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Does the café sell tea?",
+    "item": "E-A"
+   },
+   {
+    "say": "That approach works for me.",
+    "item": "E-A"
+   },
+   {
+    "say": "Does anyone like coffee?",
+    "item": "E-A"
+   },
+   {
+    "say": "Is the goal profit?",
+    "item": "B-A"
+   }
+  ]
+ },
+ "hypothesis": {
+  "positive": [
+   {
+    "say": "My hypothesis is that chains sell more than half the cups.",
+    "item": "E-A"
+   },
+   {
+    "say": "I expect the fall to come from costs.",
+    "item": "B-A"
+   },
+   {
+    "say": "I suspect waste is the driver.",
+    "item": "B-A"
+   },
+   {
+    "say": "Revenue is flat, so my hypothesis is that costs rose.",
+    "item": "B-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Let me test the idea.",
+    "item": "E-A"
+   },
+   {
+    "say": "The hypothesis section of the paper was long.",
+    "item": "E-A"
+   },
+   {
+    "say": "I do not expect a quick answer.",
+    "item": "E-A"
+   },
+   {
+    "say": "I can see the data now.",
+    "item": "B-A"
+   }
+  ]
+ },
+ "start_move": {
+  "positive": [
+   {
+    "say": "I would start with the number of cafés.",
+    "item": "E-A"
+   },
+   {
+    "say": "I will start by sizing the population.",
+    "item": "E-A"
+   },
+   {
+    "say": "Let me start with the cost lines.",
+    "item": "B-A"
+   },
+   {
+    "say": "I'd start from the demand side.",
+    "item": "E-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "We start the clock now.",
+    "item": "E-A"
+   },
+   {
+    "say": "I would end with the risks.",
+    "item": "E-A"
+   },
+   {
+    "say": "A start-up opened in Leeds.",
+    "item": "E-A"
+   },
+   {
+    "say": "The start of the day is busy.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "request_precise": {
+  "positive": [
+   {
+    "say": "Could I have the cost lines for both years?",
+    "item": "B-A"
+   },
+   {
+    "say": "Can I see sales by price and volume?",
+    "item": "B-A"
+   },
+   {
+    "say": "What share of production is unsold?",
+    "item": "B-A"
+   },
+   {
+    "say": "Do you have anything on waste?",
+    "item": "B-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "I would like the cost lines.",
+    "item": "B-A"
+   },
+   {
+    "say": "Do you have any data?",
+    "item": "B-A"
+   },
+   {
+    "say": "Is the target profit?",
+    "item": "B-A"
+   },
+   {
+    "say": "Costs are the main issue.",
+    "item": "B-A"
+   }
+  ]
+ },
+ "request_vague": {
+  "positive": [
+   {
+    "say": "Do you have any data?",
+    "item": "B-A"
+   },
+   {
+    "say": "Any information you have?",
+    "item": "B-A"
+   },
+   {
+    "say": "Can I see some numbers?",
+    "item": "B-A"
+   },
+   {
+    "say": "Could I get the figures?",
+    "item": "B-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Can I see the cost lines?",
+    "item": "B-A"
+   },
+   {
+    "say": "What data do you have on waste?",
+    "item": "B-A"
+   },
+   {
+    "say": "The data is clear.",
+    "item": "B-A"
+   },
+   {
+    "say": "Is the target profit?",
+    "item": "B-A"
+   }
+  ]
+ },
+ "figure_with_reason": {
+  "positive": [
+   {
+    "say": "I assume one café per 2,000 people, because a neighbourhood supports one or two.",
+    "item": "E-A"
+   },
+   {
+    "say": "Say each needs a tube every 3 years, since punctures are common.",
+    "item": "E-A"
+   },
+   {
+    "say": "Given that diaries are 85% full, some patients would move.",
+    "item": "B-B"
+   },
+   {
+    "say": "Assuming 30% are chains, there are 120 chain outlets.",
+    "item": "E-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "I assume one café per 2,000 people.",
+    "item": "E-A"
+   },
+   {
+    "say": "Because chains are busy, they sell more.",
+    "item": "E-A"
+   },
+   {
+    "say": "There are 400 cafés. Because chains are busy they sell more.",
+    "item": "E-A"
+   },
+   {
+    "say": "Since then nothing has changed.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "maths_spoken": {
+  "positive": [
+   {
+    "say": "400 times 0.3 is 120.",
+    "item": "E-A"
+   },
+   {
+    "say": "150,000 over 190,000 is about 79%.",
+    "item": "E-A"
+   },
+   {
+    "say": "£3,600 minus £2,200 is £1,400.",
+    "item": "B-B"
+   },
+   {
+    "say": "120 + 280 = 400.",
+    "item": "E-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Volume rose 4% and ingredients rose 8%.",
+    "item": "B-A"
+   },
+   {
+    "say": "I would multiply cafés by cups.",
+    "item": "E-A"
+   },
+   {
+    "say": "Self-serve customers leave at 3 times the rate of assisted ones.",
+    "item": "B-C"
+   },
+   {
+    "say": "A 2-3 year range is typical.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "units": {
+  "positive": [
+   {
+    "say": "About 400 cafés.",
+    "item": "E-A"
+   },
+   {
+    "say": "That costs £3,600.",
+    "item": "B-B"
+   },
+   {
+    "say": "A rate of 6%.",
+    "item": "B-C"
+   },
+   {
+    "say": "12 million bicycles.",
+    "item": "E-B"
+   }
+  ],
+  "negative": [
+   {
+    "say": "40 times 90 is 3,600.",
+    "item": "B-B"
+   },
+   {
+    "say": "Divide 40 by 90.",
+    "item": "B-B"
+   },
+   {
+    "say": "The answer is 120.",
+    "item": "E-A"
+   },
+   {
+    "say": "800,000 divided by 2,000 is 400.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "method_first": {
+  "positive": [
+   {
+    "say": "Method: waste cost is ingredient spend times the unsold share. Last year 15.0 times 9% is 1.35.",
+    "item": "B-A"
+   },
+   {
+    "say": "I size cafés from population: 800,000 divided by 2,000 is 400.",
+    "item": "E-A"
+   },
+   {
+    "say": "Method first: leavers per group, then the blended rate. 750 times 6% is 45.",
+    "item": "B-C"
+   },
+   {
+    "say": "I calculate demand as people times visits: 800,000 times 0.15 is 120,000.",
+    "item": "E-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "800,000 divided by 2,000 is 400. Method: population over density.",
+    "item": "E-A"
+   },
+   {
+    "say": "400 cafés, then 120 chains.",
+    "item": "E-A"
+   },
+   {
+    "say": "The size of the market is large: 800,000 people.",
+    "item": "E-A"
+   },
+   {
+    "say": "The methodology section is long: see 5 pages.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "rounding_bias": {
+  "positive": [
+   {
+    "say": "I rounded the café count down, so this is slightly low.",
+    "item": "E-A"
+   },
+   {
+    "say": "Rounded up to offset the missing tea shops.",
+    "item": "E-A"
+   },
+   {
+    "say": "About 14 million, rounded down slightly.",
+    "item": "E-B"
+   },
+   {
+    "say": "Rounding down here, which keeps the estimate on the low side.",
+    "item": "E-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Rounded to the nearest million.",
+    "item": "E-B"
+   },
+   {
+    "say": "The number went down.",
+    "item": "E-A"
+   },
+   {
+    "say": "Prices round the corner.",
+    "item": "E-A"
+   },
+   {
+    "say": "The floor is slightly warm.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "sanity_check": {
+  "positive": [
+   {
+    "say": "That seems reasonable for a country that cycles.",
+    "item": "E-B"
+   },
+   {
+    "say": "As a check, 8 million households buy one tube.",
+    "item": "E-B"
+   },
+   {
+    "say": "That makes sense against the case numbers.",
+    "item": "B-A"
+   },
+   {
+    "say": "The result looks plausible.",
+    "item": "E-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "I will make sense of the table.",
+    "item": "B-A"
+   },
+   {
+    "say": "The checkout was busy.",
+    "item": "E-A"
+   },
+   {
+    "say": "This is unreasonable pricing.",
+    "item": "E-A"
+   },
+   {
+    "say": "I will check the weather.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "second_method_or_anchor": {
+  "positive": [
+   {
+    "say": "A quick check another way: 8 million households at one tube each.",
+    "item": "E-B"
+   },
+   {
+    "say": "From the supply side, 1,000 salons times 3 chairs.",
+    "item": "E-C"
+   },
+   {
+    "say": "As a second method, 15% of people buy one coffee.",
+    "item": "E-A"
+   },
+   {
+    "say": "A published figure says 120,000 cups.",
+    "item": "E-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Compared with last year, that is 5 points more.",
+    "item": "B-A"
+   },
+   {
+    "say": "I would use another approach.",
+    "item": "E-A"
+   },
+   {
+    "say": "The second step is to compute.",
+    "item": "E-A"
+   },
+   {
+    "say": "The supply was late.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "gap_reconciled": {
+  "positive": [
+   {
+    "say": "The two results are within about 7% of each other.",
+    "item": "E-A"
+   },
+   {
+    "say": "The answer sits in a range of £0.8 to £0.9 million.",
+    "item": "B-A"
+   },
+   {
+    "say": "The gap between the two is 6%.",
+    "item": "E-A"
+   },
+   {
+    "say": "They differ by about 10%.",
+    "item": "E-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Within the budget.",
+    "item": "E-A"
+   },
+   {
+    "say": "A wide range of products.",
+    "item": "E-A"
+   },
+   {
+    "say": "There is a gap in the data.",
+    "item": "B-A"
+   },
+   {
+    "say": "The results are close.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "sensitivity": {
+  "positive": [
+   {
+    "say": "The most sensitive input is cups per chain outlet.",
+    "item": "E-A"
+   },
+   {
+    "say": "At 500 instead of 600, the total drops by 12,000.",
+    "item": "E-A"
+   },
+   {
+    "say": "If chains are 20% of sites rather than 30%, the total falls to 112,000.",
+    "item": "E-A"
+   },
+   {
+    "say": "The decision is sensitive to that 25%.",
+    "item": "B-B"
+   }
+  ],
+  "negative": [
+   {
+    "say": "If you have time, I would continue.",
+    "item": "E-A"
+   },
+   {
+    "say": "A sensitive topic for the client.",
+    "item": "B-A"
+   },
+   {
+    "say": "I would use cups instead of litres.",
+    "item": "E-A"
+   },
+   {
+    "say": "It rained instead.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "so_what": {
+  "positive": [
+   {
+    "say": "That means the question is why ingredient spend rose.",
+    "item": "B-A"
+   },
+   {
+    "say": "Which implies the range or the ordering changed.",
+    "item": "B-A"
+   },
+   {
+    "say": "This points to waste.",
+    "item": "B-A"
+   },
+   {
+    "say": "So that suggests onboarding matters.",
+    "item": "B-C"
+   }
+  ],
+  "negative": [
+   {
+    "say": "I mean maybe 100,000.",
+    "item": "E-A"
+   },
+   {
+    "say": "The mean score is 5.",
+    "item": "E-A"
+   },
+   {
+    "say": "That is the figure.",
+    "item": "B-A"
+   },
+   {
+    "say": "A suggestion box.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "next_step": {
+  "positive": [
+   {
+    "say": "Next I would check whether volume explains it.",
+    "item": "B-A",
+    "prev": "Yes."
+   },
+   {
+    "say": "Could I have the change in units sold and in average price?",
+    "item": "B-A",
+    "prev": "D2."
+   },
+   {
+    "say": "Then I would look at waste by shop.",
+    "item": "B-A",
+    "prev": "Fine."
+   },
+   {
+    "say": "Let me now turn to the cost side.",
+    "item": "B-A",
+    "prev": "Sure."
+   }
+  ],
+  "negative": [
+   {
+    "say": "Could I have the cost lines?",
+    "item": "B-A",
+    "prev": "What would you like next?"
+   },
+   {
+    "say": "Next I would check waste.",
+    "item": "B-A",
+    "prev": "What would you like to do next?"
+   },
+   {
+    "say": "Costs are the main issue.",
+    "item": "B-A",
+    "prev": "Yes."
+   },
+   {
+    "say": "Revenue is flat.",
+    "item": "B-A",
+    "prev": "Go ahead."
+   }
+  ]
+ },
+ "interim_synthesis": {
+  "positive": [
+   {
+    "say": "So far: the fall is a cost problem and ingredients are 80% of it.",
+    "item": "B-A"
+   },
+   {
+    "say": "Where we are: costs explain the fall.",
+    "item": "B-A"
+   },
+   {
+    "say": "To summarise what we know, waste is up.",
+    "item": "B-A"
+   },
+   {
+    "say": "So far we have found one group with high churn.",
+    "item": "B-C"
+   }
+  ],
+  "negative": [
+   {
+    "say": "So we should open.",
+    "item": "B-B"
+   },
+   {
+    "say": "Far from clear.",
+    "item": "B-A"
+   },
+   {
+    "say": "The summary is above.",
+    "item": "B-A"
+   },
+   {
+    "say": "Where is the data?",
+    "item": "B-A"
+   }
+  ]
+ },
+ "recommendation": {
+  "positive": [
+   {
+    "say": "My recommendation is to open on Saturdays.",
+    "item": "B-B"
+   },
+   {
+    "say": "My answer is about 8 million tubes.",
+    "item": "E-B"
+   },
+   {
+    "say": "I would go with 200,000.",
+    "item": "E-A"
+   },
+   {
+    "say": "I recommend reducing waste.",
+    "item": "B-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Is a recommendation needed now?",
+    "item": "B-A"
+   },
+   {
+    "say": "I would go with the cost lines first.",
+    "item": "B-A"
+   },
+   {
+    "say": "My answers vary.",
+    "item": "B-A"
+   },
+   {
+    "say": "I would not recommend that.",
+    "item": "B-A"
+   }
+  ]
+ },
+ "risk": {
+  "positive": [
+   {
+    "say": "The main risk is the chain share.",
+    "item": "E-A"
+   },
+   {
+    "say": "The risk is that some patients only move.",
+    "item": "B-B"
+   },
+   {
+    "say": "This changes unless staffing is solved.",
+    "item": "B-B"
+   },
+   {
+    "say": "A caveat: the interval is a guess.",
+    "item": "E-B"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Customers at risk of leaving are few.",
+    "item": "B-C"
+   },
+   {
+    "say": "We take the risk-free route.",
+    "item": "E-A"
+   },
+   {
+    "say": "The plan is fine.",
+    "item": "E-A"
+   },
+   {
+    "say": "I would risk it.",
+    "item": "E-A"
+   }
+  ]
+ },
+ "next_steps_named": {
+  "positive": [
+   {
+    "say": "Next step: count the chain outlets from a store locator.",
+    "item": "E-A"
+   },
+   {
+    "say": "Next steps: restart assisted onboarding this month.",
+    "item": "B-C"
+   },
+   {
+    "say": "The next step is a pilot in three clinics.",
+    "item": "B-B"
+   },
+   {
+    "say": "As next steps, get waste by product line.",
+    "item": "B-A"
+   }
+  ],
+  "negative": [
+   {
+    "say": "Next I would check the volume.",
+    "item": "B-A"
+   },
+   {
+    "say": "The step after that is unclear.",
+    "item": "E-A"
+   },
+   {
+    "say": "We stepped back.",
+    "item": "E-A"
+   },
+   {
+    "say": "I would pilot nothing.",
+    "item": "B-B"
+   }
+  ]
+ },
+ "error_recovery": {
+  "positive": [
+   {
+    "say": "Correction: 1,250 times 2% is 25, not 35.",
+    "item": "B-C"
+   },
+   {
+    "say": "Let me correct that: it is 25.",
+    "item": "B-C"
+   },
+   {
+    "say": "I misspoke, the total is 70.",
+    "item": "B-C"
+   },
+   {
+    "say": "Sorry, that was wrong. 45 plus 25 is 70.",
+    "item": "B-C"
+   }
+  ],
+  "negative": [
+   {
+    "say": "That is the correct answer.",
+    "item": "B-C"
+   },
+   {
+    "say": "I correct the exam papers.",
+    "item": "E-A"
+   },
+   {
+    "say": "He was wrong about the market.",
+    "item": "B-A"
+   },
+   {
+    "say": "No mistakes were found.",
+    "item": "E-A"
+   }
+  ]
+ }
+}

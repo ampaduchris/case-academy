@@ -1,0 +1,166 @@
+{
+  "id": "T14",
+  "set": "tuning",
+  "level": "weak",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-C",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "dictated",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client sells booking software to small gyms on a monthly subscription. Monthly customer churn has risen from 2% to 3.5%. The founder wants to know why, and what to do."
+    },
+    {
+      "who": "candidate",
+      "t": 15,
+      "say": "Okay, um, so churn went up. Do you have any data?",
+      "durS": 4
+    },
+    {
+      "who": "interviewer",
+      "t": 25,
+      "say": "On what specifically?"
+    },
+    {
+      "who": "candidate",
+      "t": 30,
+      "say": "Um, any information you have?",
+      "durS": 2
+    },
+    {
+      "who": "interviewer",
+      "t": 38,
+      "say": "On what specifically?"
+    },
+    {
+      "who": "candidate",
+      "t": 44,
+      "say": "Just, like, any numbers?",
+      "durS": 2
+    },
+    {
+      "who": "interviewer",
+      "t": 50,
+      "say": "On what specifically?"
+    },
+    {
+      "who": "candidate",
+      "t": 56,
+      "say": "Can I see churn by customer group?",
+      "durS": 3
+    },
+    {
+      "who": "interviewer",
+      "t": 65,
+      "say": "Customers who joined through self-serve onboarding churn at 6% a month. Customers who had assisted onboarding churn at 2%."
+    },
+    {
+      "who": "candidate",
+      "t": 75,
+      "say": "So self-serve is 6% and assisted is 2%.",
+      "durS": 3
+    },
+    {
+      "who": "interviewer",
+      "t": 90,
+      "say": "What would you like to do next?"
+    },
+    {
+      "who": "candidate",
+      "t": 96,
+      "say": "I guess, um, how many are in each group?",
+      "durS": 4
+    },
+    {
+      "who": "interviewer",
+      "t": 105,
+      "say": "750 of the 2,000 customers joined through self-serve."
+    },
+    {
+      "who": "candidate",
+      "t": 115,
+      "say": "750 self-serve and 1,250 assisted. Basically self-serve is the smaller group.",
+      "durS": 4
+    },
+    {
+      "who": "interviewer",
+      "t": 135,
+      "say": "What do you conclude?"
+    },
+    {
+      "who": "candidate",
+      "t": 140,
+      "say": "I would say the self-serve customers are the problem, which means the firm should, you know, fix onboarding.",
+      "durS": 7
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [
+    "D1",
+    "D2"
+  ],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      1,
+      1
+    ],
+    "build": [
+      1,
+      1
+    ],
+    "drive": [
+      1,
+      2
+    ],
+    "compute": [
+      1,
+      2
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "insight": [
+      1,
+      2
+    ],
+    "conclude": [
+      1,
+      2
+    ],
+    "presence": [
+      2,
+      3
+    ]
+  },
+  "skipped": [
+    "Ask",
+    "Build",
+    "Compute",
+    "Check"
+  ],
+  "why": {
+    "ask": "no clarifying question and no structure. Three vague requests before one precise one, and the second precise request comes only when prompted. No computation: the figures are read back. No check. The one implication comes in the conclusion, not when the data arrived. The conclusion has no reason with a figure. Six fillers in about 100 words.",
+    "build": "no clarifying question and no structure. Three vague requests before one precise one, and the second precise request comes only when prompted. No computation: the figures are read back. No check. The one implication comes in the conclusion, not when the data arrived. The conclusion has no reason with a figure. Six fillers in about 100 words.",
+    "drive": "no clarifying question and no structure. Three vague requests before one precise one, and the second precise request comes only when prompted. No computation: the figures are read back. No check. The one implication comes in the conclusion, not when the data arrived. The conclusion has no reason with a figure. Six fillers in about 100 words.",
+    "compute": "no clarifying question and no structure. Three vague requests before one precise one, and the second precise request comes only when prompted. No computation: the figures are read back. No check. The one implication comes in the conclusion, not when the data arrived. The conclusion has no reason with a figure. Six fillers in about 100 words.",
+    "check": "no clarifying question and no structure. Three vague requests before one precise one, and the second precise request comes only when prompted. No computation: the figures are read back. No check. The one implication comes in the conclusion, not when the data arrived. The conclusion has no reason with a figure. Six fillers in about 100 words.",
+    "insight": "no clarifying question and no structure. Three vague requests before one precise one, and the second precise request comes only when prompted. No computation: the figures are read back. No check. The one implication comes in the conclusion, not when the data arrived. The conclusion has no reason with a figure. Six fillers in about 100 words.",
+    "conclude": "no clarifying question and no structure. Three vague requests before one precise one, and the second precise request comes only when prompted. No computation: the figures are read back. No check. The one implication comes in the conclusion, not when the data arrived. The conclusion has no reason with a figure. Six fillers in about 100 words.",
+    "presence": "no clarifying question and no structure. Three vague requests before one precise one, and the second precise request comes only when prompted. No computation: the figures are read back. No check. The one implication comes in the conclusion, not when the data arrived. The conclusion has no reason with a figure. Six fillers in about 100 words."
+  },
+  "targets": "ASK-1, BLD-1, DRV-2, CMP-1 (friction F4), CHK-1, INS-2, CON-1, PRE-2."
+}

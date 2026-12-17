@@ -1,0 +1,204 @@
+{
+  "id": "c-bike-courier",
+  "type": "case",
+  "origin": "original",
+  "title": "Bicycle couriers: a second depot",
+  "family": "market-entry",
+  "interviewerLed": true,
+  "prompt": "Our client is a bicycle courier firm in a mid-sized city. It has one depot in the centre and is considering a second on the east side. Should it open it?",
+  "objective": "Raise annual profit; payback inside twelve months.",
+  "clockS": 1500,
+  "topics": [
+    {
+      "id": "t-objective",
+      "terms": [
+        "objective",
+        "goal",
+        "aim",
+        "success"
+      ],
+      "answer": "Raise annual profit. The owner wants the set-up cost back inside twelve months."
+    },
+    {
+      "id": "t-area",
+      "terms": [
+        "east side",
+        "area",
+        "catchment",
+        "where"
+      ],
+      "answer": "The east side is a residential area with no courier depot today."
+    },
+    {
+      "id": "t-capacity",
+      "terms": [
+        "riders",
+        "capacity",
+        "staff",
+        "hire"
+      ],
+      "answer": "Riders can be hired at the current pay rate. Capacity is not the limit."
+    }
+  ],
+  "data": [
+    {
+      "id": "d-demand",
+      "keywords": [
+        "deliveries",
+        "demand",
+        "orders"
+      ],
+      "text": "The depot would expect 60 deliveries a day."
+    },
+    {
+      "id": "d-economics",
+      "keywords": [
+        "revenue",
+        "rate",
+        "rider pay"
+      ],
+      "text": "Each delivery earns £6.50. Rider pay and bike upkeep cost £4.20 a delivery."
+    },
+    {
+      "id": "d-rent",
+      "keywords": [
+        "rent",
+        "premises",
+        "set-up"
+      ],
+      "text": "Rent is £1,800 a month. One-off set-up is £9,000."
+    },
+    {
+      "id": "d-shift",
+      "keywords": [
+        "cannibal*",
+        "existing",
+        "central depot",
+        "shift"
+      ],
+      "text": "About 20% of the 60 deliveries would have gone to the central depot anyway."
+    },
+    {
+      "id": "d-days",
+      "keywords": [
+        "days",
+        "working days"
+      ],
+      "text": "There are 26 working days a month."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "per_day",
+      "value": 60,
+      "unit": "deliveries",
+      "assumption": true
+    },
+    {
+      "id": "revenue",
+      "value": 6.5,
+      "unit": "£ per delivery",
+      "assumption": true
+    },
+    {
+      "id": "unit_cost",
+      "value": 4.2,
+      "unit": "£ per delivery",
+      "assumption": true
+    },
+    {
+      "id": "rent",
+      "value": 1800,
+      "unit": "£ per month",
+      "assumption": true
+    },
+    {
+      "id": "setup",
+      "value": 9000,
+      "unit": "£",
+      "assumption": true
+    },
+    {
+      "id": "shift",
+      "value": 0.2,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "days",
+      "value": 26,
+      "unit": "days",
+      "assumption": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "contribution",
+      "label": "Contribution per delivery",
+      "formula": "revenue - unit_cost",
+      "expected": 2.3
+    },
+    {
+      "id": "new_per_day",
+      "label": "New deliveries a day",
+      "formula": "per_day * (1 - shift)",
+      "expected": 48
+    },
+    {
+      "id": "monthly_contribution",
+      "label": "Monthly contribution",
+      "formula": "new_per_day * days * contribution",
+      "expected": 2870.4
+    },
+    {
+      "id": "net_month",
+      "label": "Net monthly profit",
+      "formula": "monthly_contribution - rent",
+      "expected": 1070.4
+    },
+    {
+      "id": "payback_months",
+      "label": "Payback in months",
+      "formula": "setup / net_month",
+      "expected": 8.408,
+      "tol": 0.002
+    }
+  ],
+  "key": {
+    "Ask": "Restate: should a second depot open on the east side. Ask for the objective and the area. Profit is the goal.",
+    "Build": "Extra profit is new deliveries times contribution, minus rent, set against set-up. Hypothesis: it pays only if most deliveries are new.",
+    "Compute": "£6.50 minus £4.20 is £2.30. 48 new deliveries times 26 days times £2.30 is about £2,870. Less £1,800 rent is about £1,070 a month.",
+    "Check": "With no shift the net would be about £2,450 a month, so the shift matters. Payback is £9,000 over £1,070, about 8.4 months.",
+    "Conclude": "Recommend opening. Payback is about 8.4 months, inside twelve. Risk: the 20% shift may be higher. Next step: pilot with three riders."
+  },
+  "timing": [
+    {
+      "stage": "Ask",
+      "minutes": 2
+    },
+    {
+      "stage": "Build",
+      "minutes": 3
+    },
+    {
+      "stage": "Compute",
+      "minutes": 12
+    },
+    {
+      "stage": "Check",
+      "minutes": 3
+    },
+    {
+      "stage": "Conclude",
+      "minutes": 3
+    }
+  ],
+  "scripted": [
+    "How would you approach the decision?",
+    "Each delivery earns £6.50 and costs £4.20 to make. What is the contribution per delivery?",
+    "About 20% of the 60 daily deliveries would have gone to the central depot anyway. What does that do to the monthly contribution?",
+    "Rent is £1,800 a month and set-up is £9,000. Is it worth opening?",
+    "What is your recommendation?"
+  ],
+  "interrupt": "Before you go on: what is the biggest cost of the new depot, and how would you size it?"
+}

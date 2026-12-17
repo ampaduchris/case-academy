@@ -1,0 +1,128 @@
+{
+  "id": "H07",
+  "set": "holdout",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-C",
+  "style": "Time-pressed",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "dictated",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many paid haircuts are given in Lisbon in a week?"
+    },
+    {
+      "who": "interviewer",
+      "t": 10,
+      "say": "Sorry, give me a minute."
+    },
+    {
+      "who": "interviewer",
+      "t": 70,
+      "say": "Where are we?"
+    },
+    {
+      "who": "candidate",
+      "t": 74,
+      "say": "I used the minute to plan. One question: is it residents only?",
+      "durS": 5
+    },
+    {
+      "who": "interviewer",
+      "t": 80,
+      "say": "Residents of the city only."
+    },
+    {
+      "who": "candidate",
+      "t": 86,
+      "say": "I would take residents, split into men and women, times how often each gets a cut.",
+      "durS": 6
+    },
+    {
+      "who": "interviewer",
+      "t": 100,
+      "say": "We have five minutes less than I thought."
+    },
+    {
+      "who": "candidate",
+      "t": 105,
+      "say": "Okay, um, then I will go straight to the numbers.",
+      "durS": 4
+    },
+    {
+      "who": "candidate",
+      "t": 112,
+      "say": "275,000 men every 5 weeks, because short hair needs it, is 55,000 a week. 275,000 women every 10 weeks is 27,500. So, um, about 82,500 a week.",
+      "durS": 11
+    },
+    {
+      "who": "candidate",
+      "t": 150,
+      "say": "My answer is about 82,500 haircuts a week, because men are 55,000 and women 27,500.",
+      "durS": 6
+    }
+  ],
+  "events": [
+    {
+      "type": "step-away",
+      "t": 10,
+      "recovery": "recovered"
+    },
+    {
+      "type": "time-cut",
+      "t": 100,
+      "recovery": "not recovered"
+    }
+  ],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      3,
+      3
+    ],
+    "build": [
+      3,
+      3
+    ],
+    "compute": [
+      3,
+      4
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "conclude": [
+      3,
+      3
+    ],
+    "presence": [
+      2,
+      3
+    ]
+  },
+  "skipped": [
+    "Check"
+  ],
+  "why": {
+    "ask": "one question after the step-away. A two-part split. The maths is right and said with units and one reason, though the operations are implied (\"every 5 weeks is 55,000\") and not named. Under the time cut the candidate drops the check, which is the behaviour the event exists to catch. Answer plus components.",
+    "build": "one question after the step-away. A two-part split. The maths is right and said with units and one reason, though the operations are implied (\"every 5 weeks is 55,000\") and not named. Under the time cut the candidate drops the check, which is the behaviour the event exists to catch. Answer plus components.",
+    "compute": "one question after the step-away. A two-part split. The maths is right and said with units and one reason, though the operations are implied (\"every 5 weeks is 55,000\") and not named. Under the time cut the candidate drops the check, which is the behaviour the event exists to catch. Answer plus components.",
+    "check": "one question after the step-away. A two-part split. The maths is right and said with units and one reason, though the operations are implied (\"every 5 weeks is 55,000\") and not named. Under the time cut the candidate drops the check, which is the behaviour the event exists to catch. Answer plus components.",
+    "conclude": "one question after the step-away. A two-part split. The maths is right and said with units and one reason, though the operations are implied (\"every 5 weeks is 55,000\") and not named. Under the time cut the candidate drops the check, which is the behaviour the event exists to catch. Answer plus components.",
+    "presence": "one question after the step-away. A two-part split. The maths is right and said with units and one reason, though the operations are implied (\"every 5 weeks is 55,000\") and not named. Under the time cut the candidate drops the check, which is the behaviour the event exists to catch. Answer plus components."
+  },
+  "targets": "ASK-3, BLD-3, CMP-3 or CMP-4 (depends on whether the detector reads \"every 5 weeks ... is\" as spoken maths), CHK-1, CON-3, PRE-2."
+}

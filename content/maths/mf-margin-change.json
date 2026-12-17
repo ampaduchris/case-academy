@@ -1,0 +1,25 @@
+{
+  "id": "mf-margin-change",
+  "type": "maths",
+  "origin": "original",
+  "title": "Profit from revenue and margin",
+  "group": "margins",
+  "unit": "plain",
+  "tol": 0.01,
+  "dp": 0,
+  "method": "Multiply revenue by the margin, then divide by 100.",
+  "question": "A shop takes £{revenue} in a month at a margin of {marginPct}%. How much profit is that, in pounds?",
+  "params": {
+    "revenue": {
+      "min": 20000,
+      "max": 200000,
+      "step": 5000
+    },
+    "marginPct": {
+      "min": 5,
+      "max": 40,
+      "step": 5
+    }
+  },
+  "formula": "revenue * marginPct / 100"
+}

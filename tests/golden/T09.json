@@ -1,0 +1,158 @@
+{
+  "id": "T09",
+  "set": "tuning",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-A",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client is a regional bakery chain with 40 shops. Revenue has been flat at about £50 million for two years, but operating profit fell from £6.0 million to £4.5 million. The chief executive wants to know why, and what to do."
+    },
+    {
+      "who": "candidate",
+      "t": 15,
+      "say": "So we are trying to work out why profit fell. What is the goal here?"
+    },
+    {
+      "who": "interviewer",
+      "t": 25,
+      "say": "Restore profit to £6.0 million within a year, without closing shops."
+    },
+    {
+      "who": "candidate",
+      "t": 35,
+      "say": "I would look at three parts: revenue, costs and competition. Does that sound okay?"
+    },
+    {
+      "who": "interviewer",
+      "t": 50,
+      "say": "Sure."
+    },
+    {
+      "who": "candidate",
+      "t": 55,
+      "say": "Can I get the costs for this year and last year?"
+    },
+    {
+      "who": "interviewer",
+      "t": 65,
+      "say": "Ingredients rose from £15.0 million to £16.2 million. Delivery costs rose by £0.3 million. Labour is flat at £14.0 million. Rent and other costs are flat."
+    },
+    {
+      "who": "candidate",
+      "t": 80,
+      "say": "Ingredients went up by 16.2 minus 15.0, so £1.2 million, and delivery by £0.3 million. That adds up to the full £1.5 million, which makes sense."
+    },
+    {
+      "who": "interviewer",
+      "t": 110,
+      "say": "What would you like next?"
+    },
+    {
+      "who": "candidate",
+      "t": 115,
+      "say": "Do you have anything on waste?"
+    },
+    {
+      "who": "interviewer",
+      "t": 125,
+      "say": "Unsold goods were 9% of production last year and are 14% now."
+    },
+    {
+      "who": "candidate",
+      "t": 135,
+      "say": "Waste went from 9% to 14%. That means they are throwing away more than before, which costs money."
+    },
+    {
+      "who": "interviewer",
+      "t": 160,
+      "say": "What could the chain do to cut unsold goods?"
+    },
+    {
+      "who": "candidate",
+      "t": 170,
+      "say": "They could bake less, discount at the end of the day, cut some products, and forecast demand better."
+    },
+    {
+      "who": "interviewer",
+      "t": 200,
+      "say": "What do you recommend?"
+    },
+    {
+      "who": "candidate",
+      "t": 205,
+      "say": "I recommend reducing waste, because ingredients drove the profit fall and waste has gone up."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [
+    "D2",
+    "D3"
+  ],
+  "flags": {
+    "brainstorm": true,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      3,
+      3
+    ],
+    "build": [
+      3,
+      3
+    ],
+    "drive": [
+      2,
+      3
+    ],
+    "compute": [
+      3,
+      4
+    ],
+    "check": [
+      3,
+      3
+    ],
+    "insight": [
+      3,
+      3
+    ],
+    "create": [
+      3,
+      3
+    ],
+    "conclude": [
+      3,
+      3
+    ],
+    "presence": [
+      3,
+      3
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "one generic question with a restate. Three textbook parts with a check-in. Two requests, both acceptable, but each next step waits for the interviewer and the close is prompted. One subtraction, aloud and right. An internal add-up as the check. One correct single-point observation. Four ideas, no groups, no reasons. An answer with reasons and no figure, risk or next step.",
+    "build": "one generic question with a restate. Three textbook parts with a check-in. Two requests, both acceptable, but each next step waits for the interviewer and the close is prompted. One subtraction, aloud and right. An internal add-up as the check. One correct single-point observation. Four ideas, no groups, no reasons. An answer with reasons and no figure, risk or next step.",
+    "drive": "one generic question with a restate. Three textbook parts with a check-in. Two requests, both acceptable, but each next step waits for the interviewer and the close is prompted. One subtraction, aloud and right. An internal add-up as the check. One correct single-point observation. Four ideas, no groups, no reasons. An answer with reasons and no figure, risk or next step.",
+    "compute": "one generic question with a restate. Three textbook parts with a check-in. Two requests, both acceptable, but each next step waits for the interviewer and the close is prompted. One subtraction, aloud and right. An internal add-up as the check. One correct single-point observation. Four ideas, no groups, no reasons. An answer with reasons and no figure, risk or next step.",
+    "check": "one generic question with a restate. Three textbook parts with a check-in. Two requests, both acceptable, but each next step waits for the interviewer and the close is prompted. One subtraction, aloud and right. An internal add-up as the check. One correct single-point observation. Four ideas, no groups, no reasons. An answer with reasons and no figure, risk or next step.",
+    "insight": "one generic question with a restate. Three textbook parts with a check-in. Two requests, both acceptable, but each next step waits for the interviewer and the close is prompted. One subtraction, aloud and right. An internal add-up as the check. One correct single-point observation. Four ideas, no groups, no reasons. An answer with reasons and no figure, risk or next step.",
+    "create": "one generic question with a restate. Three textbook parts with a check-in. Two requests, both acceptable, but each next step waits for the interviewer and the close is prompted. One subtraction, aloud and right. An internal add-up as the check. One correct single-point observation. Four ideas, no groups, no reasons. An answer with reasons and no figure, risk or next step.",
+    "conclude": "one generic question with a restate. Three textbook parts with a check-in. Two requests, both acceptable, but each next step waits for the interviewer and the close is prompted. One subtraction, aloud and right. An internal add-up as the check. One correct single-point observation. Four ideas, no groups, no reasons. An answer with reasons and no figure, risk or next step.",
+    "presence": "one generic question with a restate. Three textbook parts with a check-in. Two requests, both acceptable, but each next step waits for the interviewer and the close is prompted. One subtraction, aloud and right. An internal add-up as the check. One correct single-point observation. Four ideas, no groups, no reasons. An answer with reasons and no figure, risk or next step."
+  },
+  "targets": "ASK-3, BLD-3, DRV-3, CMP-4, CHK-3, INS-3, CRE-3, CON-3 with the C3 condition met, PRE-3."
+}

@@ -1,0 +1,151 @@
+{
+  "id": "T19",
+  "set": "tuning",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-A",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client is a regional bakery chain with 40 shops. Revenue has been flat at about £50 million for two years, but operating profit fell from £6.0 million to £4.5 million. The chief executive wants to know why, and what to do."
+    },
+    {
+      "who": "candidate",
+      "t": 15,
+      "say": "What is the target, and by when?"
+    },
+    {
+      "who": "interviewer",
+      "t": 22,
+      "say": "Restore profit to £6.0 million within a year, without closing shops."
+    },
+    {
+      "who": "candidate",
+      "t": 30,
+      "say": "I would split it into revenue and costs, and within costs look at ingredients, labour and other. I would start with costs, because revenue is flat."
+    },
+    {
+      "who": "candidate",
+      "t": 50,
+      "say": "Could I see costs by line for both years?"
+    },
+    {
+      "who": "interviewer",
+      "t": 60,
+      "say": "Ingredients rose from £15.0 million to £16.2 million. Delivery costs rose by £0.3 million. Labour is flat at £14.0 million. Rent and other costs are flat."
+    },
+    {
+      "who": "candidate",
+      "t": 75,
+      "say": "Ingredients are up £1.2 million and delivery £0.3 million; labour is flat. So ingredients are 80% of the fall. Did volume go up, or price?"
+    },
+    {
+      "who": "interviewer",
+      "t": 95,
+      "say": "Units sold rose 4%. Average price per unit fell 4%."
+    },
+    {
+      "who": "candidate",
+      "t": 105,
+      "say": "Volume rose 4% but ingredients rose 8%, since 1.2 divided by 15.0 is 8%. That means ingredient use grew twice as fast as volume, which points to waste. What share of production is unsold?"
+    },
+    {
+      "who": "interviewer",
+      "t": 130,
+      "say": "Unsold goods were 9% of production last year and are 14% now."
+    },
+    {
+      "who": "candidate",
+      "t": 140,
+      "say": "9% to 14% is a big jump. Compared with last year, that is 5 points more of production thrown away, which implies the range or the ordering changed."
+    },
+    {
+      "who": "interviewer",
+      "t": 165,
+      "say": "What could the chain do to cut unsold goods?"
+    },
+    {
+      "who": "candidate",
+      "t": 175,
+      "say": "Order less, discount late in the day, and drop slow products."
+    },
+    {
+      "who": "candidate",
+      "t": 195,
+      "say": "My recommendation is to cut waste back towards 9%. Ingredients are 80% of the £1.5 million fall, and they grew 8% against 4% volume. The risk is that customers notice emptier shelves."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [
+    "D2",
+    "D1",
+    "D3"
+  ],
+  "flags": {
+    "brainstorm": true,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      3,
+      3
+    ],
+    "build": [
+      3,
+      4
+    ],
+    "drive": [
+      3,
+      4
+    ],
+    "compute": [
+      3,
+      4
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "insight": [
+      4,
+      5
+    ],
+    "create": [
+      1,
+      2
+    ],
+    "conclude": [
+      3,
+      4
+    ],
+    "presence": [
+      3,
+      3
+    ]
+  },
+  "skipped": [
+    "Check"
+  ],
+  "why": {
+    "ask": "one question. A two-level split with a reasoned start move; no hypothesis or check-in. Precise, self-started requests; no interim synthesis; unprompted close. One division aloud. No check at all. Insight is the strength: two data items combined, a comparison, an implication and the next question. Three ideas, no groups. Answer first with two figures and a risk, no next step.",
+    "build": "one question. A two-level split with a reasoned start move; no hypothesis or check-in. Precise, self-started requests; no interim synthesis; unprompted close. One division aloud. No check at all. Insight is the strength: two data items combined, a comparison, an implication and the next question. Three ideas, no groups. Answer first with two figures and a risk, no next step.",
+    "drive": "one question. A two-level split with a reasoned start move; no hypothesis or check-in. Precise, self-started requests; no interim synthesis; unprompted close. One division aloud. No check at all. Insight is the strength: two data items combined, a comparison, an implication and the next question. Three ideas, no groups. Answer first with two figures and a risk, no next step.",
+    "compute": "one question. A two-level split with a reasoned start move; no hypothesis or check-in. Precise, self-started requests; no interim synthesis; unprompted close. One division aloud. No check at all. Insight is the strength: two data items combined, a comparison, an implication and the next question. Three ideas, no groups. Answer first with two figures and a risk, no next step.",
+    "check": "one question. A two-level split with a reasoned start move; no hypothesis or check-in. Precise, self-started requests; no interim synthesis; unprompted close. One division aloud. No check at all. Insight is the strength: two data items combined, a comparison, an implication and the next question. Three ideas, no groups. Answer first with two figures and a risk, no next step.",
+    "insight": "Insight is the strength: two data items combined, a comparison, an implication and the next question.",
+    "create": "one question. A two-level split with a reasoned start move; no hypothesis or check-in. Precise, self-started requests; no interim synthesis; unprompted close. One division aloud. No check at all. Insight is the strength: two data items combined, a comparison, an implication and the next question. Three ideas, no groups. Answer first with two figures and a risk, no next step.",
+    "conclude": "one question. A two-level split with a reasoned start move; no hypothesis or check-in. Precise, self-started requests; no interim synthesis; unprompted close. One division aloud. No check at all. Insight is the strength: two data items combined, a comparison, an implication and the next question. Three ideas, no groups. Answer first with two figures and a risk, no next step.",
+    "presence": "one question. A two-level split with a reasoned start move; no hypothesis or check-in. Precise, self-started requests; no interim synthesis; unprompted close. One division aloud. No check at all. Insight is the strength: two data items combined, a comparison, an implication and the next question. Three ideas, no groups. Answer first with two figures and a risk, no next step."
+  },
+  "targets": "ASK-3, BLD-4, DRV-4, CMP-4, CHK-1, INS-5, CRE-2, CON-4, PRE-3."
+}

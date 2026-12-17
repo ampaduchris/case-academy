@@ -1,0 +1,144 @@
+{
+  "id": "T15",
+  "set": "tuning",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-C",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 120,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client sells booking software to small gyms on a monthly subscription. Monthly customer churn has risen from 2% to 3.5%. The founder wants to know why, and what to do."
+    },
+    {
+      "who": "candidate",
+      "t": 20,
+      "say": "When did churn start to rise?"
+    },
+    {
+      "who": "interviewer",
+      "t": 30,
+      "say": "The rise began about six months ago."
+    },
+    {
+      "who": "candidate",
+      "t": 90,
+      "say": "I would look at customers, product and competitors."
+    },
+    {
+      "who": "interviewer",
+      "t": 130,
+      "say": "Fine."
+    },
+    {
+      "who": "candidate",
+      "t": 240,
+      "say": "Can I have churn by customer segment?"
+    },
+    {
+      "who": "interviewer",
+      "t": 250,
+      "say": "Customers who joined through self-serve onboarding churn at 6% a month. Customers who had assisted onboarding churn at 2%."
+    },
+    {
+      "who": "candidate",
+      "t": 450,
+      "say": "Self-serve customers churn at 6% against 2% for assisted. That means onboarding type matters. How many customers are in each group?"
+    },
+    {
+      "who": "interviewer",
+      "t": 465,
+      "say": "750 of the 2,000 customers joined through self-serve."
+    },
+    {
+      "who": "candidate",
+      "t": 780,
+      "say": "750 times 6% is 45 leavers a month and 1,250 times 2% is 25, so 70 in total. 70 divided by 2,000 is 3.5%, which matches the reported churn, so the numbers make sense."
+    },
+    {
+      "who": "candidate",
+      "t": 1140,
+      "say": "What does assisted onboarding cost?"
+    },
+    {
+      "who": "interviewer",
+      "t": 1150,
+      "say": "Assisted onboarding costs £200 per new customer. About 60 new customers join each month."
+    },
+    {
+      "who": "candidate",
+      "t": 1470,
+      "say": "60 times £200 is £12,000 a month."
+    },
+    {
+      "who": "candidate",
+      "t": 1600,
+      "say": "My recommendation is to move new customers back to assisted onboarding, because self-serve customers churn at 6% against 2%, and it costs only £12,000 a month."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      3,
+      3
+    ],
+    "build": [
+      3,
+      3
+    ],
+    "drive": [
+      2,
+      3
+    ],
+    "compute": [
+      3,
+      4
+    ],
+    "check": [
+      3,
+      4
+    ],
+    "insight": [
+      3,
+      3
+    ],
+    "conclude": [
+      3,
+      3
+    ],
+    "presence": [
+      2,
+      3
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "one generic question. Textbook parts. Requests are precise and self-started, but the candidate does not manage the clock: the recommendation starts 100 seconds after time is up. Maths right and aloud. The check is a match against the reported figure. One correct observation with an implication. An answer with two figures and no risk or next step. Presence: clear when speaking, with gaps of five minutes between turns.",
+    "build": "one generic question. Textbook parts. Requests are precise and self-started, but the candidate does not manage the clock: the recommendation starts 100 seconds after time is up. Maths right and aloud. The check is a match against the reported figure. One correct observation with an implication. An answer with two figures and no risk or next step. Presence: clear when speaking, with gaps of five minutes between turns.",
+    "drive": "one generic question. Textbook parts. Requests are precise and self-started, but the candidate does not manage the clock: the recommendation starts 100 seconds after time is up. Maths right and aloud. The check is a match against the reported figure. One correct observation with an implication. An answer with two figures and no risk or next step. Presence: clear when speaking, with gaps of five minutes between turns.",
+    "compute": "one generic question. Textbook parts. Requests are precise and self-started, but the candidate does not manage the clock: the recommendation starts 100 seconds after time is up. Maths right and aloud. The check is a match against the reported figure. One correct observation with an implication. An answer with two figures and no risk or next step. Presence: clear when speaking, with gaps of five minutes between turns.",
+    "check": "one generic question. Textbook parts. Requests are precise and self-started, but the candidate does not manage the clock: the recommendation starts 100 seconds after time is up. Maths right and aloud. The check is a match against the reported figure. One correct observation with an implication. An answer with two figures and no risk or next step. Presence: clear when speaking, with gaps of five minutes between turns.",
+    "insight": "one generic question. Textbook parts. Requests are precise and self-started, but the candidate does not manage the clock: the recommendation starts 100 seconds after time is up. Maths right and aloud. The check is a match against the reported figure. One correct observation with an implication. An answer with two figures and no risk or next step. Presence: clear when speaking, with gaps of five minutes between turns.",
+    "conclude": "one generic question. Textbook parts. Requests are precise and self-started, but the candidate does not manage the clock: the recommendation starts 100 seconds after time is up. Maths right and aloud. The check is a match against the reported figure. One correct observation with an implication. An answer with two figures and no risk or next step. Presence: clear when speaking, with gaps of five minutes between turns.",
+    "presence": "Presence: clear when speaking, with gaps of five minutes between turns."
+  },
+  "targets": "ASK-3, BLD-3, DRV-4 lowered to 3 by C5, CMP-4, CHK-3 or CHK-4, INS-3, CON-3, PRE-3 (friction F6 on silences)."
+}

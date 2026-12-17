@@ -1,0 +1,28 @@
+{
+  "id": "dx-sample-b",
+  "type": "diagnostic",
+  "origin": "original",
+  "title": "Sample diagnostic B",
+  "parts": [
+    {
+      "kind": "opening",
+      "ref": "c-bike-courier"
+    },
+    {
+      "kind": "estimation",
+      "ref": "e-campus-cups"
+    },
+    {
+      "kind": "chart",
+      "ref": "ch-clinic-waiting"
+    },
+    {
+      "kind": "sprint",
+      "seed": 202
+    },
+    {
+      "kind": "conclusion",
+      "ref": "c-bike-courier"
+    }
+  ]
+}

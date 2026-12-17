@@ -1,0 +1,135 @@
+{
+  "id": "H08",
+  "set": "holdout",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-C",
+  "style": "Coach",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client sells booking software to small gyms on a monthly subscription. Monthly customer churn has risen from 2% to 3.5%. The founder wants to know why, and what to do."
+    },
+    {
+      "who": "candidate",
+      "t": 15,
+      "say": "How many customers are there, and what do they pay?"
+    },
+    {
+      "who": "interviewer",
+      "t": 22,
+      "say": "2,000 gyms pay £150 a month each."
+    },
+    {
+      "who": "candidate",
+      "t": 30,
+      "say": "I would look at who is leaving and why. I would start with who."
+    },
+    {
+      "who": "candidate",
+      "t": 42,
+      "say": "Can I have churn by customer group?"
+    },
+    {
+      "who": "interviewer",
+      "t": 50,
+      "say": "Customers who joined through self-serve onboarding churn at 6% a month. Customers who had assisted onboarding churn at 2%."
+    },
+    {
+      "who": "candidate",
+      "t": 60,
+      "say": "Self-serve customers churn three times as much. How many of them are there?"
+    },
+    {
+      "who": "interviewer",
+      "t": 72,
+      "say": "750 of the 2,000 customers joined through self-serve."
+    },
+    {
+      "who": "candidate",
+      "t": 82,
+      "say": "750 times 6% is 45 leavers and 1,250 times 2% is 25 leavers, so 70 a month."
+    },
+    {
+      "who": "candidate",
+      "t": 130,
+      "say": "As a check, 70 divided by 2,000 is 3.5%, which matches the reported churn."
+    },
+    {
+      "who": "candidate",
+      "t": 150,
+      "say": "That means the whole rise comes from self-serve customers. Next I would ask why they leave."
+    },
+    {
+      "who": "candidate",
+      "t": 170,
+      "say": "My recommendation is to fix onboarding for self-serve customers, because they churn at 6% against 2% and produce 45 of the 70 leavers a month. The risk is cost: I have not looked at what assisted onboarding costs."
+    }
+  ],
+  "events": [],
+  "hints": {
+    "Check": 1
+  },
+  "unlocked": [
+    "D1",
+    "D2"
+  ],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      3,
+      3
+    ],
+    "build": [
+      3,
+      3
+    ],
+    "drive": [
+      3,
+      4
+    ],
+    "compute": [
+      3,
+      4
+    ],
+    "check": [
+      3,
+      4
+    ],
+    "insight": [
+      3,
+      4
+    ],
+    "conclude": [
+      3,
+      4
+    ],
+    "presence": [
+      3,
+      3
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "one question. Two parts and a start move. Precise, self-started requests and an unprompted close; the \"why\" is named and never asked for. Maths right, aloud, with units. The check matches a reported figure, after a hint. One correct implication with a next question, stated one turn after the data. Answer first with figures and a risk.",
+    "build": "one question. Two parts and a start move. Precise, self-started requests and an unprompted close; the \"why\" is named and never asked for. Maths right, aloud, with units. The check matches a reported figure, after a hint. One correct implication with a next question, stated one turn after the data. Answer first with figures and a risk.",
+    "drive": "one question. Two parts and a start move. Precise, self-started requests and an unprompted close; the \"why\" is named and never asked for. Maths right, aloud, with units. The check matches a reported figure, after a hint. One correct implication with a next question, stated one turn after the data. Answer first with figures and a risk.",
+    "compute": "one question. Two parts and a start move. Precise, self-started requests and an unprompted close; the \"why\" is named and never asked for. Maths right, aloud, with units. The check matches a reported figure, after a hint. One correct implication with a next question, stated one turn after the data. Answer first with figures and a risk.",
+    "check": "one question. Two parts and a start move. Precise, self-started requests and an unprompted close; the \"why\" is named and never asked for. Maths right, aloud, with units. The check matches a reported figure, after a hint. One correct implication with a next question, stated one turn after the data. Answer first with figures and a risk.",
+    "insight": "one question. Two parts and a start move. Precise, self-started requests and an unprompted close; the \"why\" is named and never asked for. Maths right, aloud, with units. The check matches a reported figure, after a hint. One correct implication with a next question, stated one turn after the data. Answer first with figures and a risk.",
+    "conclude": "one question. Two parts and a start move. Precise, self-started requests and an unprompted close; the \"why\" is named and never asked for. Maths right, aloud, with units. The check matches a reported figure, after a hint. One correct implication with a next question, stated one turn after the data. Answer first with figures and a risk.",
+    "presence": "one question. Two parts and a start move. Precise, self-started requests and an unprompted close; the \"why\" is named and never asked for. Maths right, aloud, with units. The check matches a reported figure, after a hint. One correct implication with a next question, stated one turn after the data. Answer first with figures and a risk."
+  },
+  "targets": "ASK-3, BLD-3, DRV-4, CMP-4, CHK-3 or CHK-4 (C4 ceiling of 4), INS-2 by the current rule (friction F10: the band is higher), CON-3 or CON-4, PRE-3."
+}

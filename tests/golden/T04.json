@@ -1,0 +1,137 @@
+{
+  "id": "T04",
+  "set": "tuning",
+  "level": "strong",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-B",
+  "style": "Time-pressed",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "dictated",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many replacement bicycle inner tubes are sold in the Netherlands in a year?"
+    },
+    {
+      "who": "interviewer",
+      "t": 10,
+      "say": "Sorry, give me a minute."
+    },
+    {
+      "who": "interviewer",
+      "t": 70,
+      "say": "Where are we?"
+    },
+    {
+      "who": "candidate",
+      "t": 73,
+      "say": "In that minute I set up two quick questions. Do we count only replacement tubes, or also tubes fitted to new bicycles? And is this the whole country over one calendar year?",
+      "durS": 13
+    },
+    {
+      "who": "interviewer",
+      "t": 88,
+      "say": "Replacement tubes only, bought by consumers and repair shops. Tubes fitted to new bicycles do not count. The whole country. One calendar year."
+    },
+    {
+      "who": "candidate",
+      "t": 96,
+      "say": "My approach: bicycles in use, times how often a bicycle needs a new tube. I will split regular riders from occasional ones, because a bicycle ridden daily punctures far more often. I would start with the number of bicycles. Does that work?",
+      "durS": 17
+    },
+    {
+      "who": "interviewer",
+      "t": 115,
+      "say": "We have five minutes less than I thought."
+    },
+    {
+      "who": "candidate",
+      "t": 120,
+      "say": "Understood. I will keep the full structure and go lighter on each branch.",
+      "durS": 5
+    },
+    {
+      "who": "candidate",
+      "t": 128,
+      "say": "About 23 million bicycles. I assume 60% are ridden regularly, because most households keep a spare one, so 23 million times 0.6 is about 14 million. A regular bicycle needs a new tube every 2 years, since most punctures are patched, so 14 million divided by 2 is 7 million tubes. The other 9 million need one every 10 years, which is 0.9 million tubes. Total about 7.9 million tubes a year.",
+      "durS": 29
+    },
+    {
+      "who": "candidate",
+      "t": 170,
+      "say": "A quick check another way: about 8 million households at one tube a year each is 8 million tubes. Is that enough of a check given the time?",
+      "durS": 11
+    },
+    {
+      "who": "interviewer",
+      "t": 180,
+      "say": "Yes."
+    },
+    {
+      "who": "candidate",
+      "t": 184,
+      "say": "My answer is about 8 million tubes a year. Two reasons: 14 million regular bicycles need 7 million tubes, and a household check gives 8 million. The main risk is the replacement interval for regular riders.",
+      "durS": 14
+    }
+  ],
+  "events": [
+    {
+      "type": "step-away",
+      "t": 10,
+      "recovery": "recovered"
+    },
+    {
+      "type": "time-cut",
+      "t": 115,
+      "recovery": "recovered"
+    }
+  ],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      4,
+      5
+    ],
+    "build": [
+      4,
+      5
+    ],
+    "compute": [
+      4,
+      5
+    ],
+    "check": [
+      4,
+      5
+    ],
+    "conclude": [
+      4,
+      5
+    ],
+    "presence": [
+      4,
+      5
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "two targeted questions straight after the step-away, no restate. A reasoned split, a start move and a check-in, no hypothesis. Maths aloud with reasons and units, no rounding note. A second method with a figure; the gap and sensitivity are not stated. Answer first, two figures, a risk, no next step. Presence: both events met in one sentence each, two check-ins, no stage dropped after the time cut.",
+    "build": "two targeted questions straight after the step-away, no restate. A reasoned split, a start move and a check-in, no hypothesis. Maths aloud with reasons and units, no rounding note. A second method with a figure; the gap and sensitivity are not stated. Answer first, two figures, a risk, no next step. Presence: both events met in one sentence each, two check-ins, no stage dropped after the time cut.",
+    "compute": "two targeted questions straight after the step-away, no restate. A reasoned split, a start move and a check-in, no hypothesis. Maths aloud with reasons and units, no rounding note. A second method with a figure; the gap and sensitivity are not stated. Answer first, two figures, a risk, no next step. Presence: both events met in one sentence each, two check-ins, no stage dropped after the time cut.",
+    "check": "two targeted questions straight after the step-away, no restate. A reasoned split, a start move and a check-in, no hypothesis. Maths aloud with reasons and units, no rounding note. A second method with a figure; the gap and sensitivity are not stated. Answer first, two figures, a risk, no next step. Presence: both events met in one sentence each, two check-ins, no stage dropped after the time cut.",
+    "conclude": "two targeted questions straight after the step-away, no restate. A reasoned split, a start move and a check-in, no hypothesis. Maths aloud with reasons and units, no rounding note. A second method with a figure; the gap and sensitivity are not stated. Answer first, two figures, a risk, no next step. Presence: both events met in one sentence each, two check-ins, no stage dropped after the time cut.",
+    "presence": "Presence: both events met in one sentence each, two check-ins, no stage dropped after the time cut."
+  },
+  "targets": "ASK-4, BLD-4, CMP-4, CHK-4, CON-4, PRE-5."
+}

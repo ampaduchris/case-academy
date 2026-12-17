@@ -1,0 +1,94 @@
+{
+  "id": "H03",
+  "set": "holdout",
+  "level": "weak",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-B",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many replacement bicycle inner tubes are sold in the Netherlands in a year?"
+    },
+    {
+      "who": "candidate",
+      "t": 8,
+      "say": "Bicycles times how often tubes get replaced."
+    },
+    {
+      "who": "candidate",
+      "t": 20,
+      "say": "Does this include tubes on new bicycles?"
+    },
+    {
+      "who": "interviewer",
+      "t": 25,
+      "say": "Replacement tubes only, bought by consumers and repair shops. Tubes fitted to new bicycles do not count."
+    },
+    {
+      "who": "candidate",
+      "t": 32,
+      "say": "There are 23 million bicycles and I think one in four needs a tube each year, so about 6 million."
+    },
+    {
+      "who": "candidate",
+      "t": 60,
+      "say": "So 6 million."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      1,
+      2
+    ],
+    "build": [
+      3,
+      3
+    ],
+    "compute": [
+      1,
+      2
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "conclude": [
+      1,
+      1
+    ],
+    "presence": [
+      2,
+      3
+    ]
+  },
+  "skipped": [
+    "Ask",
+    "Check",
+    "Conclude"
+  ],
+  "why": {
+    "ask": "the one question is a good one but comes after the structure, so it changed nothing in the set-up. An equation before numbers. A share with no reason and no operation said aloud. No check. A number only at the end.",
+    "build": "the one question is a good one but comes after the structure, so it changed nothing in the set-up. An equation before numbers. A share with no reason and no operation said aloud. No check. A number only at the end.",
+    "compute": "the one question is a good one but comes after the structure, so it changed nothing in the set-up. An equation before numbers. A share with no reason and no operation said aloud. No check. A number only at the end.",
+    "check": "the one question is a good one but comes after the structure, so it changed nothing in the set-up. An equation before numbers. A share with no reason and no operation said aloud. No check. A number only at the end.",
+    "conclude": "the one question is a good one but comes after the structure, so it changed nothing in the set-up. An equation before numbers. A share with no reason and no operation said aloud. No check. A number only at the end.",
+    "presence": "the one question is a good one but comes after the structure, so it changed nothing in the set-up. An equation before numbers. A share with no reason and no operation said aloud. No check. A number only at the end."
+  },
+  "targets": "ASK-1 (spec REQ-061), BLD-3, CMP-2 with the C2 condition met, CHK-1, CON-1, PRE-3."
+}

@@ -1,0 +1,151 @@
+{
+  "id": "e-town-bread",
+  "type": "estimation",
+  "origin": "original",
+  "title": "Loaves of bread in a town",
+  "prompt": "How many loaves of bread do households in a town of 120,000 people buy in a week?",
+  "clockS": 480,
+  "topics": [
+    {
+      "id": "t-scope",
+      "terms": [
+        "loaves",
+        "sliced",
+        "rolls",
+        "what counts",
+        "include"
+      ],
+      "answer": "Whole loaves, sliced or not. Rolls and cakes do not count."
+    },
+    {
+      "id": "t-who",
+      "terms": [
+        "households",
+        "restaurants",
+        "shops",
+        "who buys"
+      ],
+      "answer": "Households only. Cafés and shops are out of scope."
+    },
+    {
+      "id": "t-week",
+      "terms": [
+        "week",
+        "holiday",
+        "ordinary",
+        "typical"
+      ],
+      "answer": "An ordinary week with no holiday."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "pop",
+      "value": 120000,
+      "unit": "people",
+      "assumption": true
+    },
+    {
+      "id": "hh_size",
+      "value": 2.4,
+      "unit": "people per household",
+      "assumption": true
+    },
+    {
+      "id": "loaves",
+      "value": 3,
+      "unit": "loaves per household per week",
+      "assumption": true
+    },
+    {
+      "id": "bake_share",
+      "value": 0.1,
+      "unit": "share",
+      "assumption": true
+    },
+    {
+      "id": "loaves_buyers",
+      "value": 3.5,
+      "unit": "loaves per buying household per week",
+      "assumption": true
+    },
+    {
+      "id": "supermarkets",
+      "value": 6,
+      "unit": "outlets",
+      "assumption": true
+    },
+    {
+      "id": "per_super",
+      "value": 15000,
+      "unit": "loaves per week",
+      "assumption": true
+    },
+    {
+      "id": "bakers",
+      "value": 40,
+      "unit": "outlets",
+      "assumption": true
+    },
+    {
+      "id": "per_baker",
+      "value": 1250,
+      "unit": "loaves per week",
+      "assumption": true
+    }
+  ],
+  "depths": {
+    "quick": {
+      "equation": "Households times loaves per household.",
+      "steps": [
+        {
+          "id": "households",
+          "label": "Households",
+          "formula": "pop / hh_size",
+          "expected": 50000
+        },
+        {
+          "id": "loaves_total",
+          "label": "Loaves a week",
+          "formula": "households * loaves",
+          "expected": 150000
+        }
+      ]
+    },
+    "full": {
+      "equation": "Households that buy bread times loaves per buying household.",
+      "steps": [
+        {
+          "id": "households_f",
+          "label": "Households",
+          "formula": "pop / hh_size",
+          "expected": 50000
+        },
+        {
+          "id": "buyers",
+          "label": "Households that buy",
+          "formula": "households_f * (1 - bake_share)",
+          "expected": 45000
+        },
+        {
+          "id": "loaves_full",
+          "label": "Loaves a week",
+          "formula": "buyers * loaves_buyers",
+          "expected": 157500
+        }
+      ]
+    }
+  },
+  "reference": {
+    "formula": "households * loaves",
+    "expected": 150000
+  },
+  "tolerance": 1.5,
+  "check": {
+    "method": "Supply side: what the shops and bakers sell in a week.",
+    "formula": "supermarkets * per_super + bakers * per_baker",
+    "expected": 140000
+  },
+  "sensitive": "Loaves per household per week.",
+  "interrupt": "Before you go on: which households buy the most bread, and why?"
+}

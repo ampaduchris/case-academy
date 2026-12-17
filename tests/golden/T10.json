@@ -1,0 +1,151 @@
+{
+  "id": "T10",
+  "set": "tuning",
+  "level": "strong",
+  "schema": 1,
+  "kind": "business",
+  "format": "interviewer-led",
+  "mode": "interview",
+  "itemId": "B-B",
+  "style": "Interviewer-led",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client runs 12 dental clinics. They are considering opening on Saturdays. Should they? How would you approach the decision?"
+    },
+    {
+      "who": "candidate",
+      "t": 12,
+      "say": "Let me restate: should 12 clinics open on Saturdays. Two questions first: is the objective profit, and how full are the weekday diaries today?"
+    },
+    {
+      "who": "interviewer",
+      "t": 28,
+      "say": "Raise annual profit. Patient access matters too, but profit decides. Monday to Friday today. Weekday diaries are about 85% full."
+    },
+    {
+      "who": "candidate",
+      "t": 40,
+      "say": "I would decide it on one equation: extra profit equals new appointments times revenue each, minus the Saturday cost, across clinics and weeks, set against the set-up cost. My hypothesis is that it pays only if most Saturday patients are new demand, because diaries are 85% full and some patients would simply move. I would start with the contribution of one clinic on one Saturday. Does that work?"
+    },
+    {
+      "who": "interviewer",
+      "t": 70,
+      "say": "A clinic expects 40 Saturday appointments at £90 each, and costs of £2,200 per Saturday. What is the contribution per clinic per Saturday?"
+    },
+    {
+      "who": "candidate",
+      "t": 85,
+      "say": "Method: revenue minus cost for one Saturday. 40 times £90 is £3,600. £3,600 minus £2,200 is £1,400 per clinic per Saturday. That means a Saturday pays for itself before any shift from weekdays."
+    },
+    {
+      "who": "interviewer",
+      "t": 110,
+      "say": "About 25% of those appointments would have happened on a weekday anyway. What does that do?"
+    },
+    {
+      "who": "candidate",
+      "t": 125,
+      "say": "Then only 75% is new. £3,600 times 0.75 is £2,700 of new revenue, and £2,700 minus £2,200 is £500 per clinic per Saturday. So the shift cuts the contribution by almost two thirds, from £1,400 to £500, which means the decision is sensitive to that 25%."
+    },
+    {
+      "who": "interviewer",
+      "t": 160,
+      "say": "There are 12 clinics, 48 Saturdays a year and a one-off set-up of £60,000. Is it worth it?"
+    },
+    {
+      "who": "candidate",
+      "t": 175,
+      "say": "£500 times 12 is £6,000 a Saturday, and £6,000 times 48 is £288,000 a year. Against a set-up of £60,000 the payback is 60,000 divided by 288,000, about 0.2 years, so roughly two and a half months. As a check from the other side: with no shift at all it would be £1,400 times 12 times 48, about £806,000, so £288,000 is the cautious figure. If the shift were 35% instead of 25%, the contribution per Saturday would fall to £140. Shall I go on to the recommendation?"
+    },
+    {
+      "who": "interviewer",
+      "t": 230,
+      "say": "What other ways could the clinics add capacity?"
+    },
+    {
+      "who": "candidate",
+      "t": 240,
+      "say": "Two groups: longer hours, and more output per hour. Longer hours: first, open two evenings a week, because working patients ask for it; second, start an hour earlier. More output per hour: third, add a hygienist chair, so that dentists do fewer routine cleans; fourth, send reminders to cut missed appointments, because an empty slot is lost capacity; fifth, shorten routine check-up slots; sixth, pool the booking line across clinics, so that patients fill gaps at the nearest clinic."
+    },
+    {
+      "who": "interviewer",
+      "t": 300,
+      "say": "That is all I have. Thank you for your time."
+    },
+    {
+      "who": "candidate",
+      "t": 305,
+      "say": "Before we close, my recommendation: open on Saturdays in all 12 clinics. Two reasons: each clinic earns about £500 per Saturday after the 25% shift, £288,000 a year for the group, and the £60,000 set-up pays back in under three months. The main risk is staffing, since nobody can be forced to work Saturdays. Next step: pilot in three clinics for eight weeks and measure the real shift."
+    }
+  ],
+  "events": [
+    {
+      "type": "skipped-final-ask",
+      "t": 300,
+      "recovery": "recovered"
+    }
+  ],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": true,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      4,
+      5
+    ],
+    "build": [
+      4,
+      5
+    ],
+    "drive": [
+      4,
+      5
+    ],
+    "compute": [
+      4,
+      5
+    ],
+    "check": [
+      4,
+      5
+    ],
+    "insight": [
+      4,
+      5
+    ],
+    "create": [
+      3,
+      4
+    ],
+    "conclude": [
+      4,
+      5
+    ],
+    "presence": [
+      4,
+      5
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "Ask and Build are complete.",
+    "build": "Ask and Build are complete.",
+    "drive": "Drive, read for an interviewer-led case: every answer is signposted and the candidate closes without being asked; there is no interim synthesis.",
+    "compute": "Compute states the method, with units; rounding is not discussed.",
+    "check": "Check has a second figure and a sensitivity; the gap is not reconciled.",
+    "insight": "Insight ties two data items together and names the implication; no next question, because the interviewer leads.",
+    "create": "Create: two groups named first, six ideas, four with a reason.",
+    "conclude": "Conclude is complete.",
+    "presence": "Ask and Build are complete. Drive, read for an interviewer-led case: every answer is signposted and the candidate closes without being asked; there is no interim synthesis. Compute states the method, with units; rounding is not discussed. Check has a second figure and a sensitivity; the gap is not reconciled. Insight ties two data items together and names the implication; no next question, because the interviewer leads. Create: two groups named first, six ideas, four with a reason. Conclude is complete."
+  },
+  "targets": "ASK-5, BLD-5, DRV-4 (interviewer-led reading), CMP-4, CHK-4, INS-4, CRE-4, CON-5, PRE-4 or PRE-5 (friction F5)."
+}

@@ -1,0 +1,100 @@
+{
+  "id": "T03",
+  "set": "tuning",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-B",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many replacement bicycle inner tubes are sold in the Netherlands in a year?"
+    },
+    {
+      "who": "candidate",
+      "t": 10,
+      "say": "Is that for the whole country?"
+    },
+    {
+      "who": "interviewer",
+      "t": 14,
+      "say": "The whole country."
+    },
+    {
+      "who": "candidate",
+      "t": 20,
+      "say": "I would take the number of bicycles times the tubes each one needs in a year."
+    },
+    {
+      "who": "interviewer",
+      "t": 35,
+      "say": "Go ahead."
+    },
+    {
+      "who": "candidate",
+      "t": 40,
+      "say": "There are about 23 million bicycles. Say each needs a new tube every three years, because punctures are common. 23 million divided by 3 is about 7.7 million tubes."
+    },
+    {
+      "who": "candidate",
+      "t": 80,
+      "say": "That seems reasonable for a country that cycles a lot."
+    },
+    {
+      "who": "candidate",
+      "t": 95,
+      "say": "My answer is about 7.7 million tubes a year, because there are 23 million bicycles and each needs a tube every three years."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      3,
+      3
+    ],
+    "build": [
+      3,
+      3
+    ],
+    "compute": [
+      3,
+      4
+    ],
+    "check": [
+      3,
+      3
+    ],
+    "conclude": [
+      3,
+      3
+    ],
+    "presence": [
+      3,
+      3
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "one generic question. A sound two-factor equation with no hypothesis or check-in. Maths aloud and right, with one reason, no rounding note. \"Seems reasonable\" is the 3 descriptor for Check word for word. Answer plus one reason, no risk or next step.",
+    "build": "one generic question. A sound two-factor equation with no hypothesis or check-in. Maths aloud and right, with one reason, no rounding note. \"Seems reasonable\" is the 3 descriptor for Check word for word. Answer plus one reason, no risk or next step.",
+    "compute": "one generic question. A sound two-factor equation with no hypothesis or check-in. Maths aloud and right, with one reason, no rounding note. \"Seems reasonable\" is the 3 descriptor for Check word for word. Answer plus one reason, no risk or next step.",
+    "check": "Maths aloud and right, with one reason, no rounding note. \"Seems reasonable\" is the 3 descriptor for Check word for word.",
+    "conclude": "one generic question. A sound two-factor equation with no hypothesis or check-in. Maths aloud and right, with one reason, no rounding note. \"Seems reasonable\" is the 3 descriptor for Check word for word. Answer plus one reason, no risk or next step.",
+    "presence": "one generic question. A sound two-factor equation with no hypothesis or check-in. Maths aloud and right, with one reason, no rounding note. \"Seems reasonable\" is the 3 descriptor for Check word for word. Answer plus one reason, no risk or next step."
+  },
+  "targets": "ASK-3, BLD-3, CMP-4, CHK-3, CON-3, PRE-3."
+}

@@ -1,0 +1,143 @@
+{
+  "id": "T20",
+  "set": "tuning",
+  "level": "weak",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-B",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client runs 12 dental clinics. They are considering opening on Saturdays. Should they?"
+    },
+    {
+      "who": "candidate",
+      "t": 8,
+      "say": "Is the goal profit?"
+    },
+    {
+      "who": "interviewer",
+      "t": 12,
+      "say": "Raise annual profit. Patient access matters too, but profit decides."
+    },
+    {
+      "who": "candidate",
+      "t": 18,
+      "say": "I would look at the revenue and the costs of a Saturday."
+    },
+    {
+      "who": "candidate",
+      "t": 26,
+      "say": "Do you have any numbers?"
+    },
+    {
+      "who": "interviewer",
+      "t": 32,
+      "say": "On what specifically?"
+    },
+    {
+      "who": "candidate",
+      "t": 40,
+      "say": "Could I have the revenue per appointment and the number of appointments?"
+    },
+    {
+      "who": "interviewer",
+      "t": 50,
+      "say": "A clinic expects 40 appointments on a Saturday. Average revenue is £90 per appointment."
+    },
+    {
+      "who": "candidate",
+      "t": 65,
+      "say": "40 times £90 is £3,600 a Saturday. That seems reasonable for a clinic."
+    },
+    {
+      "who": "interviewer",
+      "t": 80,
+      "say": "What other ways could the clinics add capacity?"
+    },
+    {
+      "who": "candidate",
+      "t": 90,
+      "say": "Open in the evenings and hire more dentists."
+    },
+    {
+      "who": "interviewer",
+      "t": 105,
+      "say": "Anything else?"
+    },
+    {
+      "who": "candidate",
+      "t": 110,
+      "say": "My recommendation is to open on Saturdays."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [
+    "D1",
+    "D2"
+  ],
+  "flags": {
+    "brainstorm": true,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      2,
+      3
+    ],
+    "build": [
+      2,
+      3
+    ],
+    "drive": [
+      2,
+      3
+    ],
+    "compute": [
+      2,
+      3
+    ],
+    "check": [
+      2,
+      3
+    ],
+    "insight": [
+      1,
+      1
+    ],
+    "create": [
+      1,
+      1
+    ],
+    "conclude": [
+      1,
+      2
+    ],
+    "presence": [
+      2,
+      3
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "every stage is touched and none is done. One yes-or-no question. Two generic parts. One vague and one precise request, then no request for costs. One product, and the cost side is never computed. \"Seems reasonable\" on revenue alone. No implication. Two ideas. A bare recommendation.",
+    "build": "every stage is touched and none is done. One yes-or-no question. Two generic parts. One vague and one precise request, then no request for costs. One product, and the cost side is never computed. \"Seems reasonable\" on revenue alone. No implication. Two ideas. A bare recommendation.",
+    "drive": "every stage is touched and none is done. One yes-or-no question. Two generic parts. One vague and one precise request, then no request for costs. One product, and the cost side is never computed. \"Seems reasonable\" on revenue alone. No implication. Two ideas. A bare recommendation.",
+    "compute": "every stage is touched and none is done. One yes-or-no question. Two generic parts. One vague and one precise request, then no request for costs. One product, and the cost side is never computed. \"Seems reasonable\" on revenue alone. No implication. Two ideas. A bare recommendation.",
+    "check": "every stage is touched and none is done. One yes-or-no question. Two generic parts. One vague and one precise request, then no request for costs. One product, and the cost side is never computed. \"Seems reasonable\" on revenue alone. No implication. Two ideas. A bare recommendation.",
+    "insight": "every stage is touched and none is done. One yes-or-no question. Two generic parts. One vague and one precise request, then no request for costs. One product, and the cost side is never computed. \"Seems reasonable\" on revenue alone. No implication. Two ideas. A bare recommendation.",
+    "create": "every stage is touched and none is done. One yes-or-no question. Two generic parts. One vague and one precise request, then no request for costs. One product, and the cost side is never computed. \"Seems reasonable\" on revenue alone. No implication. Two ideas. A bare recommendation.",
+    "conclude": "every stage is touched and none is done. One yes-or-no question. Two generic parts. One vague and one precise request, then no request for costs. One product, and the cost side is never computed. \"Seems reasonable\" on revenue alone. No implication. Two ideas. A bare recommendation.",
+    "presence": "every stage is touched and none is done. One yes-or-no question. Two generic parts. One vague and one precise request, then no request for costs. One product, and the cost side is never computed. \"Seems reasonable\" on revenue alone. No implication. Two ideas. A bare recommendation."
+  },
+  "targets": "ASK-3, BLD-3, DRV-3, CMP-4 (friction F7), CHK-3, INS-1, CRE-1, CON-2, PRE-3."
+}

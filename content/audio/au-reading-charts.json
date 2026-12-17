@@ -1,0 +1,20 @@
+{
+  "id": "au-reading-charts",
+  "type": "audio",
+  "origin": "original",
+  "title": "Reading a chart aloud",
+  "chapters": [
+    {
+      "title": "What the chart shows",
+      "script": "Begin with the headline: say what moved, by how much and over what period. Use two or three figures. Do not read every bar."
+    },
+    {
+      "title": "What it implies",
+      "script": "Say what the pattern means for the decision in front of you. Join two data points if you can, for example a fall in one line against a rise in another."
+    },
+    {
+      "title": "What you would ask for next",
+      "script": "Close with the next request, tied to your hypothesis. Name the quantity you want, not just more data."
+    }
+  ]
+}

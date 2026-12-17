@@ -1,0 +1,133 @@
+{
+  "id": "B-B",
+  "title": "Dental clinics",
+  "kind": "business",
+  "prompt": "Our client runs 12 dental clinics. They are considering opening on Saturdays. Should they?",
+  "clockS": 1500,
+  "topics": [
+    {
+      "id": "K1",
+      "label": "objective",
+      "terms": [
+        "objective",
+        "goal",
+        "aim",
+        "profit",
+        "success"
+      ],
+      "answer": "Raise annual profit. Patient access matters too, but profit decides."
+    },
+    {
+      "id": "K2",
+      "label": "hours",
+      "terms": [
+        "hours",
+        "open",
+        "today",
+        "full",
+        "capacity",
+        "utilisation"
+      ],
+      "answer": "Monday to Friday today. Weekday diaries are about 85% full."
+    },
+    {
+      "id": "K3",
+      "label": "scope",
+      "terms": [
+        "all clinics",
+        "every clinic",
+        "scope",
+        "pilot"
+      ],
+      "answer": "All 12 clinics, the same hours in each."
+    },
+    {
+      "id": "K4",
+      "label": "staff",
+      "terms": [
+        "staff",
+        "dentists",
+        "willing",
+        "constraint*"
+      ],
+      "answer": "Staff would be paid a Saturday premium. Nobody can be forced to work."
+    }
+  ],
+  "data": [
+    {
+      "id": "D1",
+      "label": "demand",
+      "keywords": [
+        "appointments",
+        "demand",
+        "patients",
+        "bookings"
+      ],
+      "need": 1,
+      "text": "A clinic expects 40 appointments on a Saturday."
+    },
+    {
+      "id": "D2",
+      "label": "revenue",
+      "keywords": [
+        "revenue",
+        "price",
+        "fee",
+        "per appointment"
+      ],
+      "need": 1,
+      "text": "Average revenue is £90 per appointment."
+    },
+    {
+      "id": "D3",
+      "label": "costs",
+      "keywords": [
+        "cost",
+        "costs",
+        "wages",
+        "pay",
+        "set-up"
+      ],
+      "need": 1,
+      "text": "Staff and running costs are £2,200 per clinic per Saturday. One-off set-up is £60,000 for the group."
+    },
+    {
+      "id": "D4",
+      "label": "shift",
+      "keywords": [
+        "shift",
+        "move",
+        "weekday anyway",
+        "cannibal*",
+        "existing patients"
+      ],
+      "need": 1,
+      "text": "About 25% of Saturday appointments would have happened on a weekday anyway."
+    },
+    {
+      "id": "D5",
+      "label": "weeks",
+      "keywords": [
+        "weeks",
+        "Saturdays a year",
+        "how often"
+      ],
+      "need": 1,
+      "text": "48 Saturdays a year."
+    }
+  ],
+  "steps": [],
+  "reference": null,
+  "tolerance": null,
+  "brainstorm": "What other ways could the clinics add capacity?",
+  "interrupt": "Before you go on: what is the biggest cost of a Saturday, and how would you size it?",
+  "scripted": [
+    "How would you approach the decision?",
+    "A clinic expects 40 Saturday appointments at £90 each, and costs of £2,200 per Saturday. What is the contribution per clinic per Saturday?",
+    "About 25% of those appointments would have happened on a weekday anyway. What does that do?",
+    "There are 12 clinics, 48 Saturdays a year and a one-off set-up of £60,000. Is it worth it?",
+    "What other ways could the clinics add capacity?",
+    "What is your recommendation?"
+  ],
+  "fixture": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "dr-ask-two-questions",
+  "type": "drill",
+  "origin": "original",
+  "title": "Two questions that change the analysis",
+  "skill": "ask",
+  "instruction": "Write two clarifying questions for this case: a hotel is deciding whether to add a rooftop bar. Then restate the question in one line.",
+  "model": "Restate: should the hotel add a rooftop bar. Which result decides it: profit or guest satisfaction? Is the bar open to the public or to guests only?",
+  "ticks": [
+    "One question about the objective",
+    "One question that changes scope or the unit",
+    "A restate in one line",
+    "Under 60 seconds"
+  ]
+}

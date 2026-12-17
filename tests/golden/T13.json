@@ -1,0 +1,207 @@
+{
+  "id": "T13",
+  "set": "tuning",
+  "level": "strong",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-C",
+  "style": "Sceptical",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "dictated",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client sells booking software to small gyms on a monthly subscription. Monthly customer churn has risen from 2% to 3.5%. The founder wants to know why, and what to do."
+    },
+    {
+      "who": "candidate",
+      "t": 12,
+      "say": "Let me restate: churn rose from 2% to 3.5% a month and we need the cause and the fix. Two questions: when did the rise start, and how many customers are there, at what price?",
+      "durS": 14
+    },
+    {
+      "who": "interviewer",
+      "t": 30,
+      "say": "The rise began about six months ago. 2,000 gyms pay £150 a month each."
+    },
+    {
+      "who": "candidate",
+      "t": 42,
+      "say": "The rise is recent, so my hypothesis is that one group of customers behaves differently, not that the whole base got worse. I would split churn three ways: by customer group, by reason for leaving, and by what changed six months ago. I would start with churn by group. Does that work?",
+      "durS": 21
+    },
+    {
+      "who": "interviewer",
+      "t": 65,
+      "say": "Before you go on: which group of customers would you look at first, and why?"
+    },
+    {
+      "who": "candidate",
+      "t": 70,
+      "say": "The newest customers, because the rise is only six months old. Returning to the structure, I would start with churn by customer group. Could I have churn split by group or cohort?",
+      "durS": 13
+    },
+    {
+      "who": "interviewer",
+      "t": 90,
+      "say": "Customers who joined through self-serve onboarding churn at 6% a month. Customers who had assisted onboarding churn at 2%."
+    },
+    {
+      "who": "candidate",
+      "t": 100,
+      "say": "Self-serve customers leave at three times the rate of assisted ones. That means the rise could be a mix effect. Next I need the size of each group: how many of the 2,000 joined through self-serve?",
+      "durS": 14
+    },
+    {
+      "who": "interviewer",
+      "t": 120,
+      "say": "750 of the 2,000 customers joined through self-serve."
+    },
+    {
+      "who": "candidate",
+      "t": 130,
+      "say": "Method: leavers per group, then the blended rate. 750 times 6% is 45 leavers. 1,250 times 2% is 35 leavers. Total 80, which is 4%.",
+      "durS": 10
+    },
+    {
+      "who": "interviewer",
+      "t": 155,
+      "say": "Are you sure about that number?"
+    },
+    {
+      "who": "candidate",
+      "t": 160,
+      "say": "Let me re-check that out loud. 1,250 times 2% is 25, not 35. Correction: 45 plus 25 is 70 leavers, and 70 divided by 2,000 is 3.5%, which matches the reported churn exactly.",
+      "durS": 13
+    },
+    {
+      "who": "candidate",
+      "t": 185,
+      "say": "So the self-serve group explains the whole rise: without it, churn would be 2%. Compared with the assisted rate, self-serve loses an extra 30 customers a month, and 30 times £150 is £4,500 of monthly revenue lost every month. So far: one group, three times the churn, the whole rise. Next, why do they leave: do we have exit survey reasons?",
+      "durS": 24
+    },
+    {
+      "who": "interviewer",
+      "t": 225,
+      "say": "In exit surveys, 70% of leavers from the self-serve group say they never set up class schedules."
+    },
+    {
+      "who": "candidate",
+      "t": 235,
+      "say": "70% never set up class schedules, so they leave before the product is useful. That implies the fix is set-up, not price. What does assisted onboarding cost, and how many new customers join each month?",
+      "durS": 14
+    },
+    {
+      "who": "interviewer",
+      "t": 255,
+      "say": "Assisted onboarding costs £200 per new customer. About 60 new customers join each month."
+    },
+    {
+      "who": "candidate",
+      "t": 265,
+      "say": "60 times £200 is £12,000 a month for assisted onboarding. A customer at 2% churn stays about 50 months, worth £7,500. At 6% it is about 17 months, roughly £2,500, rounded down slightly. So each customer moved to assisted is worth about £5,000 more for a £200 cost. As a second method on the total: the 30 extra leavers a month cost 30 times £7,500, which is £225,000 of lifetime revenue a month, against £12,000 of onboarding cost. Both ways the gain is far above the cost. Does that cover the economics for you?",
+      "durS": 38
+    },
+    {
+      "who": "interviewer",
+      "t": 315,
+      "say": "Yes."
+    },
+    {
+      "who": "candidate",
+      "t": 320,
+      "say": "My recommendation is to bring back assisted onboarding for every new customer. Two reasons: the self-serve group churns at 6% against 2% and explains the whole rise to 3.5%, and £200 of onboarding protects about £5,000 of lifetime revenue per customer. The risk is that assisted onboarding does not scale past 60 joiners a month. Next steps: restart it this month, and track 90-day churn for the next cohort.",
+      "durS": 28
+    }
+  ],
+  "events": [
+    {
+      "type": "interrupt",
+      "t": 65,
+      "recovery": "recovered"
+    },
+    {
+      "type": "challenge",
+      "t": 155,
+      "recovery": "recovered"
+    }
+  ],
+  "hints": {},
+  "unlocked": [
+    "D1",
+    "D2",
+    "D4",
+    "D3"
+  ],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      4,
+      5
+    ],
+    "build": [
+      4,
+      5
+    ],
+    "drive": [
+      4,
+      5
+    ],
+    "compute": [
+      4,
+      5
+    ],
+    "check": [
+      4,
+      5
+    ],
+    "insight": [
+      3,
+      4
+    ],
+    "conclude": [
+      4,
+      5
+    ],
+    "presence": [
+      4,
+      5
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "Ask and Build are complete.",
+    "build": "Ask and Build are complete.",
+    "drive": "Drive: every transition is the candidate's, requests are precise, there is an interim synthesis and an unprompted close.",
+    "compute": "Compute: one slip (35 for 25), corrected aloud on the challenge, so no error stands; method and rounding are stated.",
+    "check": "Check: a second method with figures; no sensitivity.",
+    "insight": "Insight is complete.",
+    "conclude": "Ask and Build are complete. Drive: every transition is the candidate's, requests are precise, there is an interim synthesis and an unprompted close. Compute: one slip (35 for 25), corrected aloud on the challenge, so no error stands; method and rounding are stated. The slip was caught only when challenged, which is why 4 is inside the band. Check: a second method with figures; no sensitivity. Insight is complete. Presence: both events answered in under 40 words, two check-ins.",
+    "presence": "Presence: both events answered in under 40 words, two check-ins."
+  },
+  "targets": "ASK-5, BLD-5, DRV-5, CMP-5 (the error is corrected), CHK-4, INS-5, CON-5, PRE-5.",
+  "bandHistory": [
+    {
+      "dimension": "insight",
+      "from": [
+        4,
+        5
+      ],
+      "to": [
+        3,
+        4
+      ],
+      "deviation": "DEV-007",
+      "scoreSeen": 3,
+      "rule": "INS-3"
+    }
+  ]
+}

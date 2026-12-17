@@ -9,10 +9,12 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && node scripts/lint-content.ts && vite build",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "trace": "node scripts/trace.ts"
+    "trace": "node scripts/trace.ts",
+    "content": "node scripts/lint-content.ts",
+    "baseline": "WRITE_BASELINE=1 vitest run tests/baseline.test.ts"
   },
   "dependencies": {
     "preact": "^11.3.0"
@@ -20,6 +22,8 @@
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "fast-check": "^5.0.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"

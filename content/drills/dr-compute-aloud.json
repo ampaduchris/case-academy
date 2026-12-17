@@ -1,0 +1,15 @@
+{
+  "id": "dr-compute-aloud",
+  "type": "drill",
+  "origin": "original",
+  "title": "Say the method, then the sum",
+  "skill": "compute",
+  "instruction": "Say aloud how you would work out 18% of £240,000. State the method first, then each step with units, then note which way you rounded.",
+  "model": "Method: ten per cent, then eight per cent. Ten per cent of £240,000 is £24,000. Eight per cent is £19,200. The total is £43,200. I did not round.",
+  "ticks": [
+    "Method stated before the first figure",
+    "Units on every figure",
+    "Each step said aloud",
+    "A note on rounding, or that none was needed"
+  ]
+}

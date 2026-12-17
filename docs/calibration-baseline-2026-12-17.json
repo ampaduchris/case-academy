@@ -1,0 +1,2907 @@
+{
+ "format": 1,
+ "scorerVersion": "1.0.2",
+ "lexiconVersion": "1.1.0",
+ "holdoutSeen": true,
+ "summary": {
+  "tuning": {
+   "cells": 148,
+   "inBand": 148,
+   "meanSignedError": 0,
+   "largestMiss": 0
+  },
+  "holdout": {
+   "cells": 73,
+   "inBand": 69,
+   "meanSignedError": -0.0548,
+   "largestMiss": 1
+  }
+ },
+ "cells": [
+  {
+   "id": "T01",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "ASK-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T01",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "BLD-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T01",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CMP-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T01",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CHK-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T01",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CON-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T01",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "PRE-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T02",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "ASK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T02",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "BLD-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T02",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "CMP-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T02",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T02",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "CON-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T02",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T03",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T03",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T03",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "CMP-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T03",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CHK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T03",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T03",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T04",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "ASK-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T04",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "BLD-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T04",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "CMP-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T04",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "CHK-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T04",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "CON-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T04",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "PRE-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T05",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "ASK-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T05",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "BLD-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T05",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    2,
+    3
+   ],
+   "score": 2,
+   "rule": "CMP-3",
+   "caps": [
+    "C2"
+   ],
+   "error": 0
+  },
+  {
+   "id": "T05",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T05",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "CON-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T05",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "PRE-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T06",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T06",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "BLD-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T06",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "CMP-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T06",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    2,
+    3
+   ],
+   "score": 2,
+   "rule": "CHK-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T06",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T06",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "PRE-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T07",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "ASK-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T07",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "BLD-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T07",
+   "set": "tuning",
+   "dimension": "drive",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "DRV-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T07",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CMP-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T07",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "CHK-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T07",
+   "set": "tuning",
+   "dimension": "insight",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "INS-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T07",
+   "set": "tuning",
+   "dimension": "create",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "CRE-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T07",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CON-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T07",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "PRE-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T08",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "ASK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T08",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "BLD-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T08",
+   "set": "tuning",
+   "dimension": "drive",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "DRV-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T08",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CMP-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T08",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T08",
+   "set": "tuning",
+   "dimension": "insight",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "INS-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T08",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "CON-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T08",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T09",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T09",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T09",
+   "set": "tuning",
+   "dimension": "drive",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "DRV-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T09",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "CMP-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T09",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CHK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T09",
+   "set": "tuning",
+   "dimension": "insight",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "INS-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T09",
+   "set": "tuning",
+   "dimension": "create",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T09",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T09",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T10",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "ASK-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T10",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "BLD-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T10",
+   "set": "tuning",
+   "dimension": "drive",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "DRV-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T10",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "CMP-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T10",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "CHK-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T10",
+   "set": "tuning",
+   "dimension": "insight",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "INS-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T10",
+   "set": "tuning",
+   "dimension": "create",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "CRE-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T10",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CON-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T10",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "PRE-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T11",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "ASK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T11",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "BLD-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T11",
+   "set": "tuning",
+   "dimension": "drive",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "DRV-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T11",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "CMP-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T11",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T11",
+   "set": "tuning",
+   "dimension": "insight",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "INS-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T11",
+   "set": "tuning",
+   "dimension": "create",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CRE-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T11",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CON-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T11",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "PRE-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T12",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "ASK-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T12",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-5",
+   "caps": [
+    "C4"
+   ],
+   "error": 0
+  },
+  {
+   "id": "T12",
+   "set": "tuning",
+   "dimension": "drive",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "DRV-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T12",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "CMP-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T12",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CHK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T12",
+   "set": "tuning",
+   "dimension": "insight",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "INS-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T12",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T12",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T13",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "ASK-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T13",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "BLD-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T13",
+   "set": "tuning",
+   "dimension": "drive",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "DRV-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T13",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CMP-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T13",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "CHK-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T13",
+   "set": "tuning",
+   "dimension": "insight",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "INS-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T13",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CON-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T13",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "PRE-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T14",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "ASK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T14",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "BLD-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T14",
+   "set": "tuning",
+   "dimension": "drive",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "DRV-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T14",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "CMP-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T14",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T14",
+   "set": "tuning",
+   "dimension": "insight",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "INS-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T14",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "CON-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T14",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    2,
+    3
+   ],
+   "score": 2,
+   "rule": "PRE-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T15",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T15",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T15",
+   "set": "tuning",
+   "dimension": "drive",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "DRV-4",
+   "caps": [
+    "C5"
+   ],
+   "error": 0
+  },
+  {
+   "id": "T15",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "CMP-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T15",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "CHK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T15",
+   "set": "tuning",
+   "dimension": "insight",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "INS-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T15",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T15",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    2,
+    3
+   ],
+   "score": 2,
+   "rule": "PRE-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T16",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T16",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T16",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "CMP-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T16",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T16",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "CON-3",
+   "caps": [
+    "C7"
+   ],
+   "error": 0
+  },
+  {
+   "id": "T16",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T17",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T17",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T17",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "CMP-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T17",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "CHK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T17",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T17",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T18",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "ASK-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T18",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T18",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    2,
+    3
+   ],
+   "score": 2,
+   "rule": "CMP-4",
+   "caps": [
+    "C2"
+   ],
+   "error": 0
+  },
+  {
+   "id": "T18",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "CHK-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T18",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T18",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T19",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T19",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "BLD-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T19",
+   "set": "tuning",
+   "dimension": "drive",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "DRV-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T19",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "CMP-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T19",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T19",
+   "set": "tuning",
+   "dimension": "insight",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "INS-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T19",
+   "set": "tuning",
+   "dimension": "create",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "CRE-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T19",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "CON-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T19",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T20",
+   "set": "tuning",
+   "dimension": "ask",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T20",
+   "set": "tuning",
+   "dimension": "build",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T20",
+   "set": "tuning",
+   "dimension": "drive",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "DRV-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T20",
+   "set": "tuning",
+   "dimension": "compute",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "CMP-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T20",
+   "set": "tuning",
+   "dimension": "check",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "CHK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T20",
+   "set": "tuning",
+   "dimension": "insight",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "INS-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T20",
+   "set": "tuning",
+   "dimension": "create",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CRE-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T20",
+   "set": "tuning",
+   "dimension": "conclude",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "CON-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "T20",
+   "set": "tuning",
+   "dimension": "presence",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H01",
+   "set": "holdout",
+   "dimension": "ask",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "ASK-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H01",
+   "set": "holdout",
+   "dimension": "build",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "BLD-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H01",
+   "set": "holdout",
+   "dimension": "compute",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CMP-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H01",
+   "set": "holdout",
+   "dimension": "check",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CHK-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H01",
+   "set": "holdout",
+   "dimension": "conclude",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CON-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H01",
+   "set": "holdout",
+   "dimension": "presence",
+   "band": [
+    4,
+    5
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": -1
+  },
+  {
+   "id": "H02",
+   "set": "holdout",
+   "dimension": "ask",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H02",
+   "set": "holdout",
+   "dimension": "build",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H02",
+   "set": "holdout",
+   "dimension": "compute",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "CMP-4",
+   "caps": [
+    "C8"
+   ],
+   "error": 0
+  },
+  {
+   "id": "H02",
+   "set": "holdout",
+   "dimension": "check",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CHK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H02",
+   "set": "holdout",
+   "dimension": "conclude",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H02",
+   "set": "holdout",
+   "dimension": "presence",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H03",
+   "set": "holdout",
+   "dimension": "ask",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "ASK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H03",
+   "set": "holdout",
+   "dimension": "build",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H03",
+   "set": "holdout",
+   "dimension": "compute",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "CMP-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H03",
+   "set": "holdout",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H03",
+   "set": "holdout",
+   "dimension": "conclude",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CON-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H03",
+   "set": "holdout",
+   "dimension": "presence",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H04",
+   "set": "holdout",
+   "dimension": "ask",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "ASK-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H04",
+   "set": "holdout",
+   "dimension": "build",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "BLD-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H04",
+   "set": "holdout",
+   "dimension": "drive",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "DRV-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H04",
+   "set": "holdout",
+   "dimension": "compute",
+   "band": [
+    4,
+    5
+   ],
+   "score": 4,
+   "rule": "CMP-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H04",
+   "set": "holdout",
+   "dimension": "check",
+   "band": [
+    4,
+    5
+   ],
+   "score": 3,
+   "rule": "CHK-3",
+   "caps": [],
+   "error": -1
+  },
+  {
+   "id": "H04",
+   "set": "holdout",
+   "dimension": "insight",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "INS-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H04",
+   "set": "holdout",
+   "dimension": "create",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CRE-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H04",
+   "set": "holdout",
+   "dimension": "conclude",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CON-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H04",
+   "set": "holdout",
+   "dimension": "presence",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "PRE-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H05",
+   "set": "holdout",
+   "dimension": "ask",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H05",
+   "set": "holdout",
+   "dimension": "build",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H05",
+   "set": "holdout",
+   "dimension": "drive",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "DRV-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H05",
+   "set": "holdout",
+   "dimension": "compute",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "CMP-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H05",
+   "set": "holdout",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H05",
+   "set": "holdout",
+   "dimension": "insight",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "INS-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H05",
+   "set": "holdout",
+   "dimension": "create",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "CRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H05",
+   "set": "holdout",
+   "dimension": "conclude",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H05",
+   "set": "holdout",
+   "dimension": "presence",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H06",
+   "set": "holdout",
+   "dimension": "ask",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "ASK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H06",
+   "set": "holdout",
+   "dimension": "build",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "BLD-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H06",
+   "set": "holdout",
+   "dimension": "drive",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "DRV-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H06",
+   "set": "holdout",
+   "dimension": "compute",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "CMP-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H06",
+   "set": "holdout",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H06",
+   "set": "holdout",
+   "dimension": "insight",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "INS-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H06",
+   "set": "holdout",
+   "dimension": "create",
+   "band": [
+    1,
+    2
+   ],
+   "score": 2,
+   "rule": "CRE-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H06",
+   "set": "holdout",
+   "dimension": "conclude",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H06",
+   "set": "holdout",
+   "dimension": "presence",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H07",
+   "set": "holdout",
+   "dimension": "ask",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H07",
+   "set": "holdout",
+   "dimension": "build",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H07",
+   "set": "holdout",
+   "dimension": "compute",
+   "band": [
+    3,
+    4
+   ],
+   "score": 2,
+   "rule": "CMP-2",
+   "caps": [],
+   "error": -1
+  },
+  {
+   "id": "H07",
+   "set": "holdout",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H07",
+   "set": "holdout",
+   "dimension": "conclude",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H07",
+   "set": "holdout",
+   "dimension": "presence",
+   "band": [
+    2,
+    3
+   ],
+   "score": 2,
+   "rule": "PRE-2",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H08",
+   "set": "holdout",
+   "dimension": "ask",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H08",
+   "set": "holdout",
+   "dimension": "build",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "BLD-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H08",
+   "set": "holdout",
+   "dimension": "drive",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "DRV-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H08",
+   "set": "holdout",
+   "dimension": "compute",
+   "band": [
+    3,
+    4
+   ],
+   "score": 4,
+   "rule": "CMP-4",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H08",
+   "set": "holdout",
+   "dimension": "check",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "CHK-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H08",
+   "set": "holdout",
+   "dimension": "insight",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "INS-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H08",
+   "set": "holdout",
+   "dimension": "conclude",
+   "band": [
+    3,
+    4
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H08",
+   "set": "holdout",
+   "dimension": "presence",
+   "band": [
+    3,
+    3
+   ],
+   "score": 3,
+   "rule": "PRE-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H09",
+   "set": "holdout",
+   "dimension": "ask",
+   "band": [
+    4,
+    5
+   ],
+   "score": 3,
+   "rule": "ASK-3",
+   "caps": [],
+   "error": -1
+  },
+  {
+   "id": "H09",
+   "set": "holdout",
+   "dimension": "build",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "BLD-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H09",
+   "set": "holdout",
+   "dimension": "compute",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CMP-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H09",
+   "set": "holdout",
+   "dimension": "check",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CHK-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H09",
+   "set": "holdout",
+   "dimension": "conclude",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "CON-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H09",
+   "set": "holdout",
+   "dimension": "presence",
+   "band": [
+    4,
+    5
+   ],
+   "score": 5,
+   "rule": "PRE-5",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H10",
+   "set": "holdout",
+   "dimension": "ask",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "ASK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H10",
+   "set": "holdout",
+   "dimension": "build",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "BLD-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H10",
+   "set": "holdout",
+   "dimension": "drive",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "DRV-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H10",
+   "set": "holdout",
+   "dimension": "compute",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "CMP-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H10",
+   "set": "holdout",
+   "dimension": "check",
+   "band": [
+    1,
+    1
+   ],
+   "score": 1,
+   "rule": "CHK-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H10",
+   "set": "holdout",
+   "dimension": "insight",
+   "band": [
+    1,
+    2
+   ],
+   "score": 1,
+   "rule": "INS-1",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H10",
+   "set": "holdout",
+   "dimension": "conclude",
+   "band": [
+    2,
+    3
+   ],
+   "score": 3,
+   "rule": "CON-3",
+   "caps": [],
+   "error": 0
+  },
+  {
+   "id": "H10",
+   "set": "holdout",
+   "dimension": "presence",
+   "band": [
+    2,
+    3
+   ],
+   "score": 2,
+   "rule": "PRE-2",
+   "caps": [],
+   "error": 0
+  }
+ ]
+}

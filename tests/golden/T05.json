@@ -1,0 +1,96 @@
+{
+  "id": "T05",
+  "set": "tuning",
+  "level": "weak",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-C",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "dictated",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many paid haircuts are given in Lisbon in a week?"
+    },
+    {
+      "who": "candidate",
+      "t": 7,
+      "say": "Um, so if I understand, uh, we want, like, haircuts in Lisbon in, um, one week, basically.",
+      "durS": 7
+    },
+    {
+      "who": "candidate",
+      "t": 20,
+      "say": "Um, Lisbon is, like, 550,000 people, and, uh, I mean maybe 100,000 get a haircut, you know, so, um, 100,000.",
+      "durS": 8
+    },
+    {
+      "who": "interviewer",
+      "t": 45,
+      "say": "How did you get there?"
+    },
+    {
+      "who": "candidate",
+      "t": 50,
+      "say": "Uh, basically I would, um, look at it as people times, like, how often they get a cut, you know. So, um, 550,000 divided by, uh, 5 is, like, 110,000.",
+      "durS": 12
+    },
+    {
+      "who": "candidate",
+      "t": 75,
+      "say": "Um, so, yeah, I would go with, like, 110,000, basically.",
+      "durS": 4
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      1,
+      2
+    ],
+    "build": [
+      1,
+      2
+    ],
+    "compute": [
+      2,
+      3
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "conclude": [
+      1,
+      2
+    ],
+    "presence": [
+      1,
+      2
+    ]
+  },
+  "skipped": [
+    "Check"
+  ],
+  "why": {
+    "ask": "a restate and no question. The structure arrives only after a number and only when asked. One operation is spoken and right, with no reason for the 5. No check. A number only as the conclusion. More than 20 fillers in about 90 words.",
+    "build": "a restate and no question. The structure arrives only after a number and only when asked. One operation is spoken and right, with no reason for the 5. No check. A number only as the conclusion. More than 20 fillers in about 90 words.",
+    "compute": "a restate and no question. The structure arrives only after a number and only when asked. One operation is spoken and right, with no reason for the 5. No check. A number only as the conclusion. More than 20 fillers in about 90 words.",
+    "check": "a restate and no question. The structure arrives only after a number and only when asked. One operation is spoken and right, with no reason for the 5. No check. A number only as the conclusion. More than 20 fillers in about 90 words.",
+    "conclude": "a restate and no question. The structure arrives only after a number and only when asked. One operation is spoken and right, with no reason for the 5. No check. A number only as the conclusion. More than 20 fillers in about 90 words.",
+    "presence": "a restate and no question. The structure arrives only after a number and only when asked. One operation is spoken and right, with no reason for the 5. No check. A number only as the conclusion. More than 20 fillers in about 90 words."
+  },
+  "targets": "ASK-2, BLD-2, CMP-3 lowered by C2, CHK-1, CON-1, PRE-1."
+}

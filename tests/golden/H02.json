@@ -1,0 +1,95 @@
+{
+  "id": "H02",
+  "set": "holdout",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-A",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many cups of coffee do cafés in Leeds sell on a weekday?"
+    },
+    {
+      "who": "candidate",
+      "t": 9,
+      "say": "Do you mean cafés only?"
+    },
+    {
+      "who": "interviewer",
+      "t": 13,
+      "say": "Cafés and coffee chains only."
+    },
+    {
+      "who": "candidate",
+      "t": 20,
+      "say": "I would estimate the number of cafés and multiply by cups per café."
+    },
+    {
+      "who": "candidate",
+      "t": 32,
+      "say": "I think Leeds has around 400 cafés. A café sells maybe 300 cups a day, because it is open about ten hours. 400 times 300 is 120,000 cups."
+    },
+    {
+      "who": "candidate",
+      "t": 70,
+      "say": "That is 0.15 cups per person for 800,000 people, which looks plausible."
+    },
+    {
+      "who": "candidate",
+      "t": 90,
+      "say": "My answer is about 120,000 cups a day. That comes from 400 cafés at 300 cups each."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      3,
+      3
+    ],
+    "build": [
+      3,
+      3
+    ],
+    "compute": [
+      3,
+      4
+    ],
+    "check": [
+      3,
+      3
+    ],
+    "conclude": [
+      3,
+      3
+    ],
+    "presence": [
+      3,
+      3
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "one generic question. A two-factor structure and nothing more. One product aloud and right; one of two inputs has a reason. One internal ratio as the check, which is the 3 descriptor. An answer with its components and no risk or next step.",
+    "build": "one generic question. A two-factor structure and nothing more. One product aloud and right; one of two inputs has a reason. One internal ratio as the check, which is the 3 descriptor. An answer with its components and no risk or next step.",
+    "compute": "one generic question. A two-factor structure and nothing more. One product aloud and right; one of two inputs has a reason. One internal ratio as the check, which is the 3 descriptor. An answer with its components and no risk or next step.",
+    "check": "one generic question. A two-factor structure and nothing more. One product aloud and right; one of two inputs has a reason. One internal ratio as the check, which is the 3 descriptor. An answer with its components and no risk or next step.",
+    "conclude": "one generic question. A two-factor structure and nothing more. One product aloud and right; one of two inputs has a reason. One internal ratio as the check, which is the 3 descriptor. An answer with its components and no risk or next step.",
+    "presence": "one generic question. A two-factor structure and nothing more. One product aloud and right; one of two inputs has a reason. One internal ratio as the check, which is the 3 descriptor. An answer with its components and no risk or next step."
+  },
+  "targets": "ASK-3, BLD-3, CMP-4, CHK-3, CON-3, PRE-3."
+}

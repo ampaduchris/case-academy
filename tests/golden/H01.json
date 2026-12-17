@@ -1,0 +1,110 @@
+{
+  "id": "H01",
+  "set": "holdout",
+  "level": "strong",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-C",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many paid haircuts are given in Lisbon in a week?"
+    },
+    {
+      "who": "candidate",
+      "t": 7,
+      "say": "To restate: paid haircuts in Lisbon in one week. Two questions: do visitors count, or residents only? And does a cut at home count, or only salons and barber shops?"
+    },
+    {
+      "who": "interviewer",
+      "t": 25,
+      "say": "Residents of the city only. Paid haircuts in salons and barber shops. Cuts at home do not count."
+    },
+    {
+      "who": "candidate",
+      "t": 32,
+      "say": "Equation: residents divided by the weeks between cuts, times the share who pay. I will split men and women, because men with short hair go about twice as often. My hypothesis is that men are about two thirds of the cuts. I would start with men. Does that approach work?"
+    },
+    {
+      "who": "interviewer",
+      "t": 58,
+      "say": "Yes."
+    },
+    {
+      "who": "candidate",
+      "t": 62,
+      "say": "Method: people divided by the interval gives cuts per week. Lisbon has about 550,000 residents, so about 275,000 men and 275,000 women. Men go every 5 weeks, because short styles lose shape in about a month: 275,000 divided by 5 is 55,000 a week. Women go every 10 weeks, since longer hair needs fewer cuts: 275,000 divided by 10 is 27,500 a week. 55,000 plus 27,500 is 82,500."
+    },
+    {
+      "who": "candidate",
+      "t": 110,
+      "say": "Not everyone pays: children and some adults get cuts at home. I assume 80% are paid, because home cuts are a minority. 82,500 times 0.8 is 66,000 paid cuts a week. I rounded the population up slightly, so this is a little high."
+    },
+    {
+      "who": "candidate",
+      "t": 145,
+      "say": "As a check from the supply side: about 1,000 salons and barber shops, 3 chairs each, 20 cuts per chair a week. 1,000 times 3 times 20 is 60,000. The gap is 10%, and the 80% paid share is my weakest assumption. The most sensitive input is the men's interval: at 6 weeks instead of 5, men fall to about 46,000 a week. Is that check sufficient?"
+    },
+    {
+      "who": "interviewer",
+      "t": 185,
+      "say": "Yes."
+    },
+    {
+      "who": "candidate",
+      "t": 188,
+      "say": "My answer is about 63,000 paid haircuts a week. Two reasons: demand gives 66,000 and supply gives 60,000, and men account for 55,000 of the 82,500 before the paid share. The main risk is the paid share of 80%. Next step: get the number of licensed salons to firm up the supply side."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      4,
+      5
+    ],
+    "build": [
+      4,
+      5
+    ],
+    "compute": [
+      4,
+      5
+    ],
+    "check": [
+      4,
+      5
+    ],
+    "conclude": [
+      4,
+      5
+    ],
+    "presence": [
+      4,
+      5
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "every element of every 5 descriptor is present: targeted questions and a restate; equation, reasoned split, hypothesis, start move, check-in; method, reasons, units, rounding bias; second method, gap, sensitivity; answer first with figures, risk and next step.",
+    "build": "every element of every 5 descriptor is present: targeted questions and a restate; equation, reasoned split, hypothesis, start move, check-in; method, reasons, units, rounding bias; second method, gap, sensitivity; answer first with figures, risk and next step.",
+    "compute": "every element of every 5 descriptor is present: targeted questions and a restate; equation, reasoned split, hypothesis, start move, check-in; method, reasons, units, rounding bias; second method, gap, sensitivity; answer first with figures, risk and next step.",
+    "check": "every element of every 5 descriptor is present: targeted questions and a restate; equation, reasoned split, hypothesis, start move, check-in; method, reasons, units, rounding bias; second method, gap, sensitivity; answer first with figures, risk and next step.",
+    "conclude": "every element of every 5 descriptor is present: targeted questions and a restate; equation, reasoned split, hypothesis, start move, check-in; method, reasons, units, rounding bias; second method, gap, sensitivity; answer first with figures, risk and next step.",
+    "presence": "every element of every 5 descriptor is present: targeted questions and a restate; equation, reasoned split, hypothesis, start move, check-in; method, reasons, units, rounding bias; second method, gap, sensitivity; answer first with figures, risk and next step."
+  },
+  "targets": "ASK-5, BLD-5, CMP-5, CHK-5, CON-5, PRE-5."
+}
