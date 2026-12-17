@@ -14,12 +14,14 @@
     "test": "vitest run",
     "trace": "node scripts/trace.ts",
     "content": "node scripts/lint-content.ts",
-    "baseline": "WRITE_BASELINE=1 vitest run tests/baseline.test.ts"
+    "baseline": "WRITE_BASELINE=1 vitest run tests/baseline.test.ts",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "preact": "^11.3.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26.6.12",
     "ajv": "^8.20.0",

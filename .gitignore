@@ -3,3 +3,5 @@ dist
 coverage
 test-results
 .DS_Store
+.playwright-cache
+playwright-report
