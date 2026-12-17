@@ -1,0 +1,9 @@
+name: case-academy
+pitch: Interviewer-led case interview practice with inspectable rubric scoring, maths sprints and a sprint planner.
+stack: [typescript, vite, preact, vitest]
+tests: 2
+release: none
+released_on: none
+demo_url: none
+repo_url: https://github.com/ampaduchris/case-academy
+example_pr_url: none
