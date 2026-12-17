@@ -1,0 +1,146 @@
+{
+  "id": "T11",
+  "set": "tuning",
+  "level": "weak",
+  "schema": 1,
+  "kind": "business",
+  "format": "interviewer-led",
+  "mode": "interview",
+  "itemId": "B-B",
+  "style": "Interviewer-led",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client runs 12 dental clinics. They are considering opening on Saturdays. Should they? How would you approach the decision?"
+    },
+    {
+      "who": "candidate",
+      "t": 10,
+      "say": "I would see whether it makes money."
+    },
+    {
+      "who": "interviewer",
+      "t": 20,
+      "say": "A clinic expects 40 Saturday appointments at £90 each, and costs of £2,200 per Saturday. What is the contribution per clinic per Saturday?"
+    },
+    {
+      "who": "candidate",
+      "t": 35,
+      "say": "40 times 90 is 3,200, minus 2,200 is 1,000."
+    },
+    {
+      "who": "interviewer",
+      "t": 55,
+      "say": "About 25% of those appointments would have happened on a weekday anyway. What does that do?"
+    },
+    {
+      "who": "candidate",
+      "t": 70,
+      "say": "Then it is less. Maybe 750."
+    },
+    {
+      "who": "interviewer",
+      "t": 85,
+      "say": "There are 12 clinics, 48 Saturdays a year and a one-off set-up of £60,000. Is it worth it?"
+    },
+    {
+      "who": "candidate",
+      "t": 100,
+      "say": "750 times 12 is 9,000 and times 48 is 432,000. That is more than 60,000."
+    },
+    {
+      "who": "interviewer",
+      "t": 120,
+      "say": "What other ways could the clinics add capacity?"
+    },
+    {
+      "who": "candidate",
+      "t": 130,
+      "say": "Open in the evenings, and hire more dentists."
+    },
+    {
+      "who": "interviewer",
+      "t": 145,
+      "say": "That is all I have. Thank you for your time."
+    },
+    {
+      "who": "candidate",
+      "t": 150,
+      "say": "Thank you."
+    }
+  ],
+  "events": [
+    {
+      "type": "skipped-final-ask",
+      "t": 145,
+      "recovery": "not recovered"
+    }
+  ],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": true,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      1,
+      1
+    ],
+    "build": [
+      1,
+      1
+    ],
+    "drive": [
+      1,
+      2
+    ],
+    "compute": [
+      2,
+      3
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "insight": [
+      1,
+      2
+    ],
+    "create": [
+      1,
+      1
+    ],
+    "conclude": [
+      1,
+      1
+    ],
+    "presence": [
+      1,
+      2
+    ]
+  },
+  "skipped": [
+    "Ask",
+    "Build",
+    "Check",
+    "Conclude"
+  ],
+  "why": {
+    "ask": "no question and no structure. Answers are not signposted. Planted error: 40 times 90 is 3,600, not 3,200 (11% low), never corrected; the later products are right on the wrong base, and units are dropped. No check. Numbers with no implication. Two ideas. No recommendation when the interviewer ends without asking.",
+    "build": "no question and no structure. Answers are not signposted. Planted error: 40 times 90 is 3,600, not 3,200 (11% low), never corrected; the later products are right on the wrong base, and units are dropped. No check. Numbers with no implication. Two ideas. No recommendation when the interviewer ends without asking.",
+    "drive": "no question and no structure. Answers are not signposted. Planted error: 40 times 90 is 3,600, not 3,200 (11% low), never corrected; the later products are right on the wrong base, and units are dropped. No check. Numbers with no implication. Two ideas. No recommendation when the interviewer ends without asking.",
+    "compute": "no question and no structure. Answers are not signposted. Planted error: 40 times 90 is 3,600, not 3,200 (11% low), never corrected; the later products are right on the wrong base, and units are dropped. No check. Numbers with no implication. Two ideas. No recommendation when the interviewer ends without asking.",
+    "check": "no question and no structure. Answers are not signposted. Planted error: 40 times 90 is 3,600, not 3,200 (11% low), never corrected; the later products are right on the wrong base, and units are dropped. No check. Numbers with no implication. Two ideas. No recommendation when the interviewer ends without asking.",
+    "insight": "no question and no structure. Answers are not signposted. Planted error: 40 times 90 is 3,600, not 3,200 (11% low), never corrected; the later products are right on the wrong base, and units are dropped. No check. Numbers with no implication. Two ideas. No recommendation when the interviewer ends without asking.",
+    "create": "no question and no structure. Answers are not signposted. Planted error: 40 times 90 is 3,600, not 3,200 (11% low), never corrected; the later products are right on the wrong base, and units are dropped. No check. Numbers with no implication. Two ideas. No recommendation when the interviewer ends without asking.",
+    "conclude": "no question and no structure. Answers are not signposted. Planted error: 40 times 90 is 3,600, not 3,200 (11% low), never corrected; the later products are right on the wrong base, and units are dropped. No check. Numbers with no implication. Two ideas. No recommendation when the interviewer ends without asking.",
+    "presence": "no question and no structure. Answers are not signposted. Planted error: 40 times 90 is 3,600, not 3,200 (11% low), never corrected; the later products are right on the wrong base, and units are dropped. No check. Numbers with no implication. Two ideas. No recommendation when the interviewer ends without asking."
+  },
+  "targets": "ASK-1, BLD-1, DRV-1, CMP-3 (one uncorrected error), CHK-1, INS-1, CRE-1, CON-1, PRE-2."
+}

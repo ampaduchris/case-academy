@@ -1,0 +1,98 @@
+{
+  "id": "T18",
+  "set": "tuning",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-C",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many paid haircuts are given in Lisbon in a week?"
+    },
+    {
+      "who": "candidate",
+      "t": 8,
+      "say": "Residents only? And only paid cuts in salons and barber shops?"
+    },
+    {
+      "who": "interviewer",
+      "t": 14,
+      "say": "Residents of the city only. Paid haircuts in salons and barber shops. Cuts at home do not count."
+    },
+    {
+      "who": "candidate",
+      "t": 22,
+      "say": "Equation: men times cuts per week, plus women times cuts per week."
+    },
+    {
+      "who": "candidate",
+      "t": 35,
+      "say": "275,000 men divided by 5 is 55,000 cuts a week. 275,000 women divided by 10 is 27,500 cuts a week. 55,000 plus 27,500 is 82,500 cuts a week."
+    },
+    {
+      "who": "candidate",
+      "t": 70,
+      "say": "Compared with another way: 1,000 salons times 3 chairs times 20 cuts a week is 60,000."
+    },
+    {
+      "who": "candidate",
+      "t": 90,
+      "say": "My answer is about 70,000 haircuts a week. Two reasons: the demand side gives 82,500 and the supply side gives 60,000."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      3,
+      4
+    ],
+    "build": [
+      3,
+      3
+    ],
+    "compute": [
+      2,
+      3
+    ],
+    "check": [
+      3,
+      4
+    ],
+    "conclude": [
+      3,
+      4
+    ],
+    "presence": [
+      3,
+      3
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "two targeted questions, put tersely. An equation and nothing more. Every operation is right and has units, but no figure has a reason: the 5, the 10, the 1,000, the 3 and the 20 are all bare. A second method with a figure, no gap stated. Answer first with two figures; no risk or next step.",
+    "build": "two targeted questions, put tersely. An equation and nothing more. Every operation is right and has units, but no figure has a reason: the 5, the 10, the 1,000, the 3 and the 20 are all bare. A second method with a figure, no gap stated. Answer first with two figures; no risk or next step.",
+    "drive": "two targeted questions, put tersely. An equation and nothing more. Every operation is right and has units, but no figure has a reason: the 5, the 10, the 1,000, the 3 and the 20 are all bare. A second method with a figure, no gap stated. Answer first with two figures; no risk or next step.",
+    "compute": "two targeted questions, put tersely. An equation and nothing more. Every operation is right and has units, but no figure has a reason: the 5, the 10, the 1,000, the 3 and the 20 are all bare. A second method with a figure, no gap stated. Answer first with two figures; no risk or next step.",
+    "check": "two targeted questions, put tersely. An equation and nothing more. Every operation is right and has units, but no figure has a reason: the 5, the 10, the 1,000, the 3 and the 20 are all bare. A second method with a figure, no gap stated. Answer first with two figures; no risk or next step.",
+    "insight": "two targeted questions, put tersely. An equation and nothing more. Every operation is right and has units, but no figure has a reason: the 5, the 10, the 1,000, the 3 and the 20 are all bare. A second method with a figure, no gap stated. Answer first with two figures; no risk or next step.",
+    "create": "two targeted questions, put tersely. An equation and nothing more. Every operation is right and has units, but no figure has a reason: the 5, the 10, the 1,000, the 3 and the 20 are all bare. A second method with a figure, no gap stated. Answer first with two figures; no risk or next step.",
+    "conclude": "two targeted questions, put tersely. An equation and nothing more. Every operation is right and has units, but no figure has a reason: the 5, the 10, the 1,000, the 3 and the 20 are all bare. A second method with a figure, no gap stated. Answer first with two figures; no risk or next step.",
+    "presence": "two targeted questions, put tersely. An equation and nothing more. Every operation is right and has units, but no figure has a reason: the 5, the 10, the 1,000, the 3 and the 20 are all bare. A second method with a figure, no gap stated. Answer first with two figures; no risk or next step."
+  },
+  "targets": "ASK-4, BLD-3, CMP-4 lowered to 2 by C2, CHK-4, CON-3, PRE-3."
+}

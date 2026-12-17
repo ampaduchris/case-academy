@@ -1,0 +1,158 @@
+{
+  "id": "H06",
+  "set": "holdout",
+  "level": "weak",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-B",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client runs 12 dental clinics. They are considering opening on Saturdays. Should they?"
+    },
+    {
+      "who": "candidate",
+      "t": 10,
+      "say": "Can I get some information?"
+    },
+    {
+      "who": "interviewer",
+      "t": 16,
+      "say": "On what specifically?"
+    },
+    {
+      "who": "candidate",
+      "t": 22,
+      "say": "Do you have any figures?"
+    },
+    {
+      "who": "interviewer",
+      "t": 28,
+      "say": "On what specifically?"
+    },
+    {
+      "who": "candidate",
+      "t": 34,
+      "say": "How many appointments would there be, and what is the fee?"
+    },
+    {
+      "who": "interviewer",
+      "t": 44,
+      "say": "A clinic expects 40 appointments on a Saturday. Average revenue is £90 per appointment."
+    },
+    {
+      "who": "candidate",
+      "t": 55,
+      "say": "40 times 90 is 4,000."
+    },
+    {
+      "who": "interviewer",
+      "t": 70,
+      "say": "What other ways could the clinics add capacity?"
+    },
+    {
+      "who": "candidate",
+      "t": 80,
+      "say": "They could open longer. They could add staff. They could add rooms."
+    },
+    {
+      "who": "interviewer",
+      "t": 100,
+      "say": "Anything else you want to look at?"
+    },
+    {
+      "who": "candidate",
+      "t": 105,
+      "say": "What are the costs?"
+    },
+    {
+      "who": "interviewer",
+      "t": 110,
+      "say": "Staff and running costs are £2,200 per clinic per Saturday. One-off set-up is £60,000 for the group."
+    },
+    {
+      "who": "candidate",
+      "t": 120,
+      "say": "4,000 minus 2,200 is 1,800 a Saturday."
+    },
+    {
+      "who": "candidate",
+      "t": 140,
+      "say": "I would go with opening on Saturdays, because it makes 1,800 per clinic."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "flags": {
+    "brainstorm": true,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      1,
+      1
+    ],
+    "build": [
+      1,
+      1
+    ],
+    "drive": [
+      2,
+      3
+    ],
+    "compute": [
+      2,
+      3
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "insight": [
+      1,
+      1
+    ],
+    "create": [
+      1,
+      2
+    ],
+    "conclude": [
+      2,
+      3
+    ],
+    "presence": [
+      2,
+      3
+    ]
+  },
+  "skipped": [
+    "Ask",
+    "Build",
+    "Check"
+  ],
+  "why": {
+    "ask": "no clarifying question, no structure. Two vague requests, then one precise; the cost request comes only when prompted. Planted error: 40 times 90 is 3,600, not 4,000 (11% high), never corrected. No check, no implication. Three ideas. An answer with one reason, built on the wrong figure.",
+    "build": "no clarifying question, no structure. Two vague requests, then one precise; the cost request comes only when prompted. Planted error: 40 times 90 is 3,600, not 4,000 (11% high), never corrected. No check, no implication. Three ideas. An answer with one reason, built on the wrong figure.",
+    "drive": "no clarifying question, no structure. Two vague requests, then one precise; the cost request comes only when prompted. Planted error: 40 times 90 is 3,600, not 4,000 (11% high), never corrected. No check, no implication. Three ideas. An answer with one reason, built on the wrong figure.",
+    "compute": "no clarifying question, no structure. Two vague requests, then one precise; the cost request comes only when prompted. Planted error: 40 times 90 is 3,600, not 4,000 (11% high), never corrected. No check, no implication. Three ideas. An answer with one reason, built on the wrong figure.",
+    "check": "no clarifying question, no structure. Two vague requests, then one precise; the cost request comes only when prompted. Planted error: 40 times 90 is 3,600, not 4,000 (11% high), never corrected. No check, no implication. Three ideas. An answer with one reason, built on the wrong figure.",
+    "insight": "no clarifying question, no structure. Two vague requests, then one precise; the cost request comes only when prompted. Planted error: 40 times 90 is 3,600, not 4,000 (11% high), never corrected. No check, no implication. Three ideas. An answer with one reason, built on the wrong figure.",
+    "create": "no clarifying question, no structure. Two vague requests, then one precise; the cost request comes only when prompted. Planted error: 40 times 90 is 3,600, not 4,000 (11% high), never corrected. No check, no implication. Three ideas. An answer with one reason, built on the wrong figure.",
+    "conclude": "no clarifying question, no structure. Two vague requests, then one precise; the cost request comes only when prompted. Planted error: 40 times 90 is 3,600, not 4,000 (11% high), never corrected. No check, no implication. Three ideas. An answer with one reason, built on the wrong figure.",
+    "presence": "no clarifying question, no structure. Two vague requests, then one precise; the cost request comes only when prompted. Planted error: 40 times 90 is 3,600, not 4,000 (11% high), never corrected. No check, no implication. Three ideas. An answer with one reason, built on the wrong figure."
+  },
+  "targets": "ASK-1, BLD-1, DRV-3, CMP-3 (one uncorrected error), CHK-1, INS-1, CRE-2, CON-3, PRE-3."
+}

@@ -1,0 +1,70 @@
+{
+  "id": "E-A",
+  "title": "Coffee",
+  "kind": "estimation",
+  "prompt": "How many cups of coffee do cafés in Leeds sell on a weekday?",
+  "clockS": 480,
+  "topics": [
+    {
+      "id": "K1",
+      "label": "scope",
+      "terms": [
+        "cafés",
+        "chains",
+        "restaurants",
+        "offices",
+        "outlets",
+        "count",
+        "include",
+        "scope"
+      ],
+      "answer": "Cafés and coffee chains only."
+    },
+    {
+      "id": "K2",
+      "label": "day",
+      "terms": [
+        "weekday",
+        "working day",
+        "which day",
+        "ordinary",
+        "typical",
+        "event"
+      ],
+      "answer": "An ordinary working day."
+    },
+    {
+      "id": "K3",
+      "label": "unit",
+      "terms": [
+        "cup",
+        "size",
+        "litres",
+        "tea",
+        "unit",
+        "what counts"
+      ],
+      "answer": "Count cups of coffee of any size. Tea does not count."
+    },
+    {
+      "id": "K4",
+      "label": "purpose",
+      "terms": [
+        "purpose",
+        "why",
+        "decision",
+        "who is asking",
+        "used for"
+      ],
+      "answer": "A milk supplier wants to size the market."
+    }
+  ],
+  "data": [],
+  "steps": [],
+  "reference": 125000.0,
+  "tolerance": 1.5,
+  "brainstorm": null,
+  "interrupt": null,
+  "scripted": [],
+  "fixture": true
+}

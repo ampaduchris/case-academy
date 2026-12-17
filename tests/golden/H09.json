@@ -1,0 +1,136 @@
+{
+  "id": "H09",
+  "set": "holdout",
+  "level": "strong",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-B",
+  "style": "Sceptical",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "dictated",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many replacement bicycle inner tubes are sold in the Netherlands in a year?"
+    },
+    {
+      "who": "candidate",
+      "t": 9,
+      "say": "Let me restate: replacement inner tubes sold in the Netherlands in one year. Two questions: are tubes fitted to new bicycles excluded, and is it the whole country?",
+      "durS": 11
+    },
+    {
+      "who": "interviewer",
+      "t": 26,
+      "say": "Replacement tubes only, bought by consumers and repair shops. Tubes fitted to new bicycles do not count. The whole country."
+    },
+    {
+      "who": "candidate",
+      "t": 34,
+      "say": "Equation: bicycles in use times tubes per bicycle per year. I split daily riders from occasional riders, because wear drives punctures. My hypothesis is that daily riders buy nearly all the tubes. I would start with the bicycle count. Does that approach work?",
+      "durS": 17
+    },
+    {
+      "who": "interviewer",
+      "t": 58,
+      "say": "Yes."
+    },
+    {
+      "who": "candidate",
+      "t": 62,
+      "say": "Method: count, then frequency. About 23 million bicycles. I assume 60% are in regular use, because the country has more bicycles than people and many sit unused: 23 million times 0.6 is 13.8 million, which I round up to 14 million, so the answer runs slightly high. A regular bicycle needs a new tube every 2 years, because most punctures are patched: 14 million divided by 2 is 7 million tubes.",
+      "durS": 28
+    },
+    {
+      "who": "interviewer",
+      "t": 105,
+      "say": "Are you sure about that number?"
+    },
+    {
+      "who": "candidate",
+      "t": 109,
+      "say": "Let me re-check that out loud. 23 million times 0.6 is 13.8 million, rounded to 14 million, and 14 million divided by 2 is 7 million. I keep it.",
+      "durS": 12
+    },
+    {
+      "who": "candidate",
+      "t": 125,
+      "say": "The other 9 million bicycles need a tube about every 10 years, since they are rarely ridden: 9 million divided by 10 is 0.9 million. 7 million plus 0.9 million is 7.9 million tubes.",
+      "durS": 14
+    },
+    {
+      "who": "candidate",
+      "t": 155,
+      "say": "As a second method: about 8 million households, and I assume one tube a year per household, because a typical household has two or three bicycles. That gives 8 million. The two results are within about 1% of each other. The most sensitive input is the replacement interval: at 3 years instead of 2, regular bicycles need about 4.7 million. Is that enough on the check?",
+      "durS": 26
+    },
+    {
+      "who": "interviewer",
+      "t": 190,
+      "say": "Yes."
+    },
+    {
+      "who": "candidate",
+      "t": 193,
+      "say": "My answer is about 8 million tubes a year. Two reasons: 14 million regular bicycles at one tube every 2 years give 7 million, and the household method gives 8 million. The main risk is the patch-or-replace habit, which moves the interval. Next step: ask two repair chains what share of punctures end in a new tube.",
+      "durS": 23
+    }
+  ],
+  "events": [
+    {
+      "type": "challenge",
+      "t": 105,
+      "recovery": "recovered"
+    }
+  ],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      4,
+      5
+    ],
+    "build": [
+      4,
+      5
+    ],
+    "compute": [
+      4,
+      5
+    ],
+    "check": [
+      4,
+      5
+    ],
+    "conclude": [
+      4,
+      5
+    ],
+    "presence": [
+      4,
+      5
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
+    "build": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
+    "drive": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
+    "compute": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
+    "check": "The unprompted second method comes later, so Check is not only a reply to the challenge.",
+    "insight": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
+    "create": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
+    "conclude": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge.",
+    "presence": "complete on every dimension. The challenge lands on a correct figure; the candidate recomputes aloud in one turn and keeps it, which is the right outcome. The unprompted second method comes later, so Check is not only a reply to the challenge."
+  },
+  "targets": "ASK-5, BLD-5, CMP-5, CHK-5, CON-5, PRE-5."
+}

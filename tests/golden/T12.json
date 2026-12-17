@@ -1,0 +1,138 @@
+{
+  "id": "T12",
+  "set": "tuning",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-B",
+  "style": "Coach",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client runs 12 dental clinics. They are considering opening on Saturdays. Should they?"
+    },
+    {
+      "who": "candidate",
+      "t": 12,
+      "say": "What is the objective, profit or access? And would all 12 clinics open?"
+    },
+    {
+      "who": "interviewer",
+      "t": 22,
+      "say": "Raise annual profit. Patient access matters too, but profit decides. All 12 clinics, the same hours in each."
+    },
+    {
+      "who": "candidate",
+      "t": 70,
+      "say": "My hypothesis is that Saturdays pay if the demand is new. I would look at revenue per Saturday, cost per Saturday, and how much demand just moves from weekdays. I would start with revenue. Does that work?"
+    },
+    {
+      "who": "interviewer",
+      "t": 90,
+      "say": "Yes."
+    },
+    {
+      "who": "candidate",
+      "t": 95,
+      "say": "How many appointments would a clinic get on a Saturday, and what is the revenue per appointment?"
+    },
+    {
+      "who": "interviewer",
+      "t": 105,
+      "say": "A clinic expects 40 appointments on a Saturday. Average revenue is £90 per appointment."
+    },
+    {
+      "who": "candidate",
+      "t": 130,
+      "say": "40 times £90 is £3,600 per clinic per Saturday. What does a Saturday cost?"
+    },
+    {
+      "who": "interviewer",
+      "t": 140,
+      "say": "Staff and running costs are £2,200 per clinic per Saturday. One-off set-up is £60,000 for the group."
+    },
+    {
+      "who": "candidate",
+      "t": 150,
+      "say": "£3,600 minus £2,200 is £1,400 per clinic per Saturday. That looks reasonable for a day's work."
+    },
+    {
+      "who": "candidate",
+      "t": 175,
+      "say": "£1,400 times 12 is £16,800 a Saturday. I never asked how many patients only move from weekdays, so this is an upper figure."
+    },
+    {
+      "who": "candidate",
+      "t": 200,
+      "say": "My recommendation is to open on Saturdays, because each clinic earns about £1,400 per Saturday against a set-up of £60,000 for the group. The risk is that some patients only move from weekdays."
+    }
+  ],
+  "events": [],
+  "hints": {
+    "Build": 2,
+    "Compute": 1
+  },
+  "unlocked": [
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      4,
+      5
+    ],
+    "build": [
+      2,
+      3
+    ],
+    "drive": [
+      3,
+      4
+    ],
+    "compute": [
+      3,
+      4
+    ],
+    "check": [
+      3,
+      3
+    ],
+    "insight": [
+      1,
+      2
+    ],
+    "conclude": [
+      3,
+      4
+    ],
+    "presence": [
+      3,
+      3
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "two targeted questions, no restate. The structure is good but came after two hints, so it is not the candidate's own. Requests are precise and self-started; no interim synthesis; the candidate names the shift and then does not ask for it. Maths right and aloud after one hint. \"Looks reasonable\" as the check. No implication is drawn from any data. Answer first with one figure and a risk.",
+    "build": "two targeted questions, no restate. The structure is good but came after two hints, so it is not the candidate's own. Requests are precise and self-started; no interim synthesis; the candidate names the shift and then does not ask for it. Maths right and aloud after one hint. \"Looks reasonable\" as the check. No implication is drawn from any data. Answer first with one figure and a risk.",
+    "drive": "two targeted questions, no restate. The structure is good but came after two hints, so it is not the candidate's own. Requests are precise and self-started; no interim synthesis; the candidate names the shift and then does not ask for it. Maths right and aloud after one hint. \"Looks reasonable\" as the check. No implication is drawn from any data. Answer first with one figure and a risk.",
+    "compute": "two targeted questions, no restate. The structure is good but came after two hints, so it is not the candidate's own. Requests are precise and self-started; no interim synthesis; the candidate names the shift and then does not ask for it. Maths right and aloud after one hint. \"Looks reasonable\" as the check. No implication is drawn from any data. Answer first with one figure and a risk.",
+    "check": "two targeted questions, no restate. The structure is good but came after two hints, so it is not the candidate's own. Requests are precise and self-started; no interim synthesis; the candidate names the shift and then does not ask for it. Maths right and aloud after one hint. \"Looks reasonable\" as the check. No implication is drawn from any data. Answer first with one figure and a risk.",
+    "insight": "two targeted questions, no restate. The structure is good but came after two hints, so it is not the candidate's own. Requests are precise and self-started; no interim synthesis; the candidate names the shift and then does not ask for it. Maths right and aloud after one hint. \"Looks reasonable\" as the check. No implication is drawn from any data. Answer first with one figure and a risk.",
+    "create": "two targeted questions, no restate. The structure is good but came after two hints, so it is not the candidate's own. Requests are precise and self-started; no interim synthesis; the candidate names the shift and then does not ask for it. Maths right and aloud after one hint. \"Looks reasonable\" as the check. No implication is drawn from any data. Answer first with one figure and a risk.",
+    "conclude": "two targeted questions, no restate. The structure is good but came after two hints, so it is not the candidate's own. Requests are precise and self-started; no interim synthesis; the candidate names the shift and then does not ask for it. Maths right and aloud after one hint. \"Looks reasonable\" as the check. No implication is drawn from any data. Answer first with one figure and a risk.",
+    "presence": "two targeted questions, no restate. The structure is good but came after two hints, so it is not the candidate's own. Requests are precise and self-started; no interim synthesis; the candidate names the shift and then does not ask for it. Maths right and aloud after one hint. \"Looks reasonable\" as the check. No implication is drawn from any data. Answer first with one figure and a risk."
+  },
+  "targets": "ASK-4, BLD-5 lowered to 3 by C4, DRV-4, CMP-4 (C4 ceiling of 4 does not bind), CHK-3, INS-1, CON-3, PRE-3."
+}

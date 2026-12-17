@@ -1,0 +1,154 @@
+{
+  "id": "T07",
+  "set": "tuning",
+  "level": "strong",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-A",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client is a regional bakery chain with 40 shops. Revenue has been flat at about £50 million for two years, but operating profit fell from £6.0 million to £4.5 million. The chief executive wants to know why, and what to do."
+    },
+    {
+      "who": "candidate",
+      "t": 15,
+      "say": "Let me restate: profit fell by £1.5 million on flat revenue, and we need the cause and a fix. Two questions. What is the objective, back to £6.0 million, and by when? And did the fall happen gradually or in the last year?"
+    },
+    {
+      "who": "interviewer",
+      "t": 40,
+      "say": "Restore profit to £6.0 million within a year, without closing shops. The fall happened over the last 12 months."
+    },
+    {
+      "who": "candidate",
+      "t": 50,
+      "say": "Revenue is flat, so my hypothesis is that the problem sits in costs, most likely a cost that moves with production. I would look at three areas: first the revenue mix, price against volume, because flat revenue can hide a price cut; second variable costs, ingredients and waste; third fixed costs, labour, rent and delivery. I would start with the cost lines, because that is where the hypothesis points. Does that approach work?"
+    },
+    {
+      "who": "interviewer",
+      "t": 85,
+      "say": "Yes."
+    },
+    {
+      "who": "candidate",
+      "t": 90,
+      "say": "Could I have the main cost lines for this year and last year?"
+    },
+    {
+      "who": "interviewer",
+      "t": 98,
+      "say": "Ingredients rose from £15.0 million to £16.2 million. Delivery costs rose by £0.3 million. Labour is flat at £14.0 million. Rent and other costs are flat."
+    },
+    {
+      "who": "candidate",
+      "t": 110,
+      "say": "Ingredients rose by 16.2 minus 15.0, which is £1.2 million, and delivery by £0.3 million, together the full £1.5 million. So ingredients explain 80% of the fall. That means the question is why ingredient spend rose 8%. Next I would check whether volume explains it: could I have the change in units sold and in average price?"
+    },
+    {
+      "who": "interviewer",
+      "t": 145,
+      "say": "Units sold rose 4%. Average price per unit fell 4%."
+    },
+    {
+      "who": "candidate",
+      "t": 155,
+      "say": "Volume up 4% explains only half of an 8% rise in ingredients. Compared with volume growth, ingredient use is running about 4 points ahead, which points to waste or a richer mix. So far: the fall is a cost problem, ingredients are 80% of it, and volume explains half of that. Next, what share of production goes unsold, this year and last?"
+    },
+    {
+      "who": "interviewer",
+      "t": 190,
+      "say": "Unsold goods were 9% of production last year and are 14% now."
+    },
+    {
+      "who": "candidate",
+      "t": 200,
+      "say": "Method: waste cost is ingredient spend times the unsold share. Last year 15.0 times 9% is £1.35 million. This year 16.2 times 14% is about £2.27 million. The rise is about £0.9 million, rounded down slightly. That means waste alone explains about 60% of the £1.5 million fall. As a check another way: if waste had stayed at 9%, this year's waste would be 16.2 times 9%, about £1.46 million, a saving of about £0.8 million against today. So the answer sits in a range of £0.8 to £0.9 million. Does that logic hold for you before I go on?"
+    },
+    {
+      "who": "interviewer",
+      "t": 260,
+      "say": "It does. What could the chain do to cut unsold goods?"
+    },
+    {
+      "who": "candidate",
+      "t": 270,
+      "say": "I would group ideas in three areas: forecasting, range and end of day. Forecasting: first, order by shop and weekday from last year's sales, because one central order ignores local demand; second, adjust orders for the weather, because rain cuts footfall. Range: third, cut the slowest product lines, because slow lines are thrown away most; fourth, bake some lines in the shop through the day, so that supply follows demand. End of day: fifth, discount in the last hour, which would recover some margin; sixth, sell surplus through a food-waste app, because it reaches new customers; seventh, donate the rest, which would cut disposal fees."
+    },
+    {
+      "who": "candidate",
+      "t": 330,
+      "say": "My recommendation is to cut waste back to 9% of production first. Two reasons: waste rose from 9% to 14% and costs about £0.9 million of the £1.5 million fall, and volume growth of 4% explains only half the ingredient rise. The main risk is that the wider range caused the waste, in which case forecasting alone will not fix it. Next steps: get waste by product line, cut the slowest lines, and pilot shop-level ordering in five shops."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [
+    "D2",
+    "D1",
+    "D3"
+  ],
+  "flags": {
+    "brainstorm": true,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      4,
+      5
+    ],
+    "build": [
+      4,
+      5
+    ],
+    "drive": [
+      4,
+      5
+    ],
+    "compute": [
+      4,
+      5
+    ],
+    "check": [
+      4,
+      5
+    ],
+    "insight": [
+      4,
+      5
+    ],
+    "create": [
+      4,
+      5
+    ],
+    "conclude": [
+      4,
+      5
+    ],
+    "presence": [
+      4,
+      5
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "Ask has two targeted questions and a restate.",
+    "build": "Build has a hypothesis, case-specific parts, a start move and a check-in.",
+    "drive": "Drive: every request is precise and comes with the reason for it, there is an interim synthesis, and the close is unprompted.",
+    "compute": "Compute states the method and the rounding.",
+    "check": "Check uses a second route and gives the range; no sensitivity.",
+    "insight": "Insight combines two data items, compares against volume, and ends each data turn with the implication and the next request.",
+    "create": "Create: three groups named first, seven ideas, each with a reason.",
+    "conclude": "Conclude: answer first, two figures, a risk, next steps.",
+    "presence": "Ask has two targeted questions and a restate. Build has a hypothesis, case-specific parts, a start move and a check-in. Drive: every request is precise and comes with the reason for it, there is an interim synthesis, and the close is unprompted. Compute states the method and the rounding. Check uses a second route and gives the range; no sensitivity. Insight combines two data items, compares against volume, and ends each data turn with the implication and the next request. Create: three groups named first, seven ideas, each with a reason. Conclude: answer first, two figures, a risk, next steps."
+  },
+  "targets": "ASK-5, BLD-5, DRV-5, CMP-5, CHK-4, INS-5, CRE-5, CON-5, PRE-5."
+}

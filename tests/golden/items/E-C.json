@@ -1,0 +1,67 @@
+{
+  "id": "E-C",
+  "title": "Haircuts",
+  "kind": "estimation",
+  "prompt": "How many paid haircuts are given in Lisbon in a week?",
+  "clockS": 480,
+  "topics": [
+    {
+      "id": "K1",
+      "label": "who",
+      "terms": [
+        "residents",
+        "visitors",
+        "tourists",
+        "who counts",
+        "scope",
+        "city"
+      ],
+      "answer": "Residents of the city only."
+    },
+    {
+      "id": "K2",
+      "label": "what",
+      "terms": [
+        "salon",
+        "barber",
+        "home",
+        "colour",
+        "what counts",
+        "paid",
+        "include"
+      ],
+      "answer": "Paid haircuts in salons and barber shops. Cuts at home do not count."
+    },
+    {
+      "id": "K3",
+      "label": "time",
+      "terms": [
+        "week",
+        "holiday",
+        "ordinary",
+        "typical",
+        "season"
+      ],
+      "answer": "An ordinary week with no holiday."
+    },
+    {
+      "id": "K4",
+      "label": "purpose",
+      "terms": [
+        "purpose",
+        "why",
+        "decision",
+        "who is asking"
+      ],
+      "answer": "A booking app wants to size weekly demand."
+    }
+  ],
+  "data": [],
+  "steps": [],
+  "reference": 63000.0,
+  "tolerance": 1.5,
+  "brainstorm": null,
+  "interrupt": "Before you go on: which group has more haircuts per week, and why?",
+  "scripted": [],
+  "fixture": true
+}

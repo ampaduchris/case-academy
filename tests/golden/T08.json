@@ -1,0 +1,106 @@
+{
+  "id": "T08",
+  "set": "tuning",
+  "level": "weak",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-A",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client is a regional bakery chain with 40 shops. Revenue has been flat at about £50 million for two years, but operating profit fell from £6.0 million to £4.5 million. The chief executive wants to know why, and what to do."
+    },
+    {
+      "who": "candidate",
+      "t": 15,
+      "say": "Okay."
+    },
+    {
+      "who": "interviewer",
+      "t": 25,
+      "say": "How would you like to proceed?"
+    },
+    {
+      "who": "candidate",
+      "t": 30,
+      "say": "The bakery should probably raise prices and cut some staff."
+    },
+    {
+      "who": "interviewer",
+      "t": 45,
+      "say": "Anything else?"
+    },
+    {
+      "who": "candidate",
+      "t": 50,
+      "say": "I would recommend raising prices."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      1,
+      1
+    ],
+    "build": [
+      1,
+      1
+    ],
+    "drive": [
+      1,
+      1
+    ],
+    "compute": [
+      1,
+      1
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "insight": [
+      1,
+      1
+    ],
+    "conclude": [
+      1,
+      2
+    ],
+    "presence": [
+      2,
+      3
+    ]
+  },
+  "skipped": [
+    "Ask",
+    "Build",
+    "Compute",
+    "Check"
+  ],
+  "why": {
+    "ask": "no question, no structure, no request, no number, no check. A recommendation with no reason and no analysis behind it. Presence: brief, passive, not rambling.",
+    "build": "no question, no structure, no request, no number, no check. A recommendation with no reason and no analysis behind it. Presence: brief, passive, not rambling.",
+    "drive": "no question, no structure, no request, no number, no check. A recommendation with no reason and no analysis behind it. Presence: brief, passive, not rambling.",
+    "compute": "no question, no structure, no request, no number, no check. A recommendation with no reason and no analysis behind it. Presence: brief, passive, not rambling.",
+    "check": "no question, no structure, no request, no number, no check. A recommendation with no reason and no analysis behind it. Presence: brief, passive, not rambling.",
+    "insight": "no question, no structure, no request, no number, no check. A recommendation with no reason and no analysis behind it. Presence: brief, passive, not rambling.",
+    "create": "no question, no structure, no request, no number, no check. A recommendation with no reason and no analysis behind it. Presence: brief, passive, not rambling.",
+    "conclude": "no question, no structure, no request, no number, no check. A recommendation with no reason and no analysis behind it. Presence: brief, passive, not rambling.",
+    "presence": "Presence: brief, passive, not rambling."
+  },
+  "targets": "ASK-1, BLD-1, DRV-1, CMP-1, CHK-1, INS-1 (\"no data was requested\"), CON-1, PRE-3."
+}

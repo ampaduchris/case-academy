@@ -1,0 +1,137 @@
+{
+  "id": "H05",
+  "set": "holdout",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "business",
+  "format": "interviewer-led",
+  "mode": "interview",
+  "itemId": "B-A",
+  "style": "Interviewer-led",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client is a regional bakery chain with 40 shops. Revenue has been flat at about £50 million for two years, but operating profit fell from £6.0 million to £4.5 million. The chief executive wants to know why, and what to do. How would you approach this?"
+    },
+    {
+      "who": "candidate",
+      "t": 14,
+      "say": "What is the objective?"
+    },
+    {
+      "who": "interviewer",
+      "t": 18,
+      "say": "Restore profit to £6.0 million within a year, without closing shops."
+    },
+    {
+      "who": "candidate",
+      "t": 26,
+      "say": "I would look at revenue and at costs, and since revenue is flat I expect the answer is in costs."
+    },
+    {
+      "who": "interviewer",
+      "t": 45,
+      "say": "Ingredients rose from £15.0 million to £16.2 million. Delivery costs rose by £0.3 million. Labour is flat at £14.0 million. Rent and other costs are flat. What do you see?"
+    },
+    {
+      "who": "candidate",
+      "t": 60,
+      "say": "Ingredients rose £1.2 million and delivery £0.3 million. Labour did not move. So ingredients are most of the fall."
+    },
+    {
+      "who": "interviewer",
+      "t": 85,
+      "say": "Unsold goods were 9% of production last year and are 14% now. What does that cost?"
+    },
+    {
+      "who": "candidate",
+      "t": 100,
+      "say": "16.2 times 14% is about £2.3 million of ingredients wasted this year. Last year 15.0 times 9% is £1.35 million. So waste costs roughly £0.9 million more, which means it explains most of the ingredient rise."
+    },
+    {
+      "who": "interviewer",
+      "t": 140,
+      "say": "What could the chain do to cut unsold goods?"
+    },
+    {
+      "who": "candidate",
+      "t": 150,
+      "say": "On ordering, they could forecast by shop and order less on quiet days. On the range, they could drop slow lines. At the end of the day, they could discount and donate."
+    },
+    {
+      "who": "interviewer",
+      "t": 190,
+      "say": "What do you recommend?"
+    },
+    {
+      "who": "candidate",
+      "t": 195,
+      "say": "I recommend cutting waste, because it rose from 9% to 14% and costs about £0.9 million more a year."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": true,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      3,
+      3
+    ],
+    "build": [
+      3,
+      4
+    ],
+    "drive": [
+      2,
+      3
+    ],
+    "compute": [
+      3,
+      4
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "insight": [
+      3,
+      4
+    ],
+    "create": [
+      3,
+      4
+    ],
+    "conclude": [
+      3,
+      3
+    ],
+    "presence": [
+      3,
+      3
+    ]
+  },
+  "skipped": [
+    "Check"
+  ],
+  "why": {
+    "ask": "one generic question. Two parts with an expectation that works as a light hypothesis. Each answer is direct but not signposted, and nothing is offered beyond the question asked. Two products aloud with units, right. No check. The waste figure is tied back to the ingredient rise, one implication. Five ideas in three loose groups, no reasons. An answer with one figure.",
+    "build": "one generic question. Two parts with an expectation that works as a light hypothesis. Each answer is direct but not signposted, and nothing is offered beyond the question asked. Two products aloud with units, right. No check. The waste figure is tied back to the ingredient rise, one implication. Five ideas in three loose groups, no reasons. An answer with one figure.",
+    "drive": "one generic question. Two parts with an expectation that works as a light hypothesis. Each answer is direct but not signposted, and nothing is offered beyond the question asked. Two products aloud with units, right. No check. The waste figure is tied back to the ingredient rise, one implication. Five ideas in three loose groups, no reasons. An answer with one figure.",
+    "compute": "one generic question. Two parts with an expectation that works as a light hypothesis. Each answer is direct but not signposted, and nothing is offered beyond the question asked. Two products aloud with units, right. No check. The waste figure is tied back to the ingredient rise, one implication. Five ideas in three loose groups, no reasons. An answer with one figure.",
+    "check": "one generic question. Two parts with an expectation that works as a light hypothesis. Each answer is direct but not signposted, and nothing is offered beyond the question asked. Two products aloud with units, right. No check. The waste figure is tied back to the ingredient rise, one implication. Five ideas in three loose groups, no reasons. An answer with one figure.",
+    "insight": "one generic question. Two parts with an expectation that works as a light hypothesis. Each answer is direct but not signposted, and nothing is offered beyond the question asked. Two products aloud with units, right. No check. The waste figure is tied back to the ingredient rise, one implication. Five ideas in three loose groups, no reasons. An answer with one figure.",
+    "create": "one generic question. Two parts with an expectation that works as a light hypothesis. Each answer is direct but not signposted, and nothing is offered beyond the question asked. Two products aloud with units, right. No check. The waste figure is tied back to the ingredient rise, one implication. Five ideas in three loose groups, no reasons. An answer with one figure.",
+    "conclude": "one generic question. Two parts with an expectation that works as a light hypothesis. Each answer is direct but not signposted, and nothing is offered beyond the question asked. Two products aloud with units, right. No check. The waste figure is tied back to the ingredient rise, one implication. Five ideas in three loose groups, no reasons. An answer with one figure.",
+    "presence": "one generic question. Two parts with an expectation that works as a light hypothesis. Each answer is direct but not signposted, and nothing is offered beyond the question asked. Two products aloud with units, right. No check. The waste figure is tied back to the ingredient rise, one implication. Five ideas in three loose groups, no reasons. An answer with one figure."
+  },
+  "targets": "ASK-3, BLD-3, DRV-3, CMP-4, CHK-1, INS-4, CRE-3, CON-3, PRE-3."
+}

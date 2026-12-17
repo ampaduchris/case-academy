@@ -1,0 +1,100 @@
+{
+  "id": "T16",
+  "set": "tuning",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-A",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many cups of coffee do cafés in Leeds sell on a weekday?"
+    },
+    {
+      "who": "candidate",
+      "t": 10,
+      "say": "Do we count only cafés, or offices and restaurants too?"
+    },
+    {
+      "who": "interviewer",
+      "t": 15,
+      "say": "Cafés and coffee chains only."
+    },
+    {
+      "who": "candidate",
+      "t": 25,
+      "say": "I would take the number of cafés times the cups each sells a day."
+    },
+    {
+      "who": "candidate",
+      "t": 40,
+      "say": "Leeds has about 800,000 people. If there is one café per 2,000 people, because each needs a few thousand people nearby, 800,000 divided by 2,000 is 400 cafés."
+    },
+    {
+      "who": "candidate",
+      "t": 80,
+      "say": "I do not know how many cups a café sells. Maybe 100, maybe 500."
+    },
+    {
+      "who": "candidate",
+      "t": 120,
+      "say": "I cannot pin it down. If I had to say, I would go with around 100,000, because 400 cafés at about 250 cups each gives that, but I give up on defending the 250."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": true
+  },
+  "expected": {
+    "ask": [
+      3,
+      3
+    ],
+    "build": [
+      3,
+      3
+    ],
+    "compute": [
+      2,
+      3
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "conclude": [
+      1,
+      2
+    ],
+    "presence": [
+      2,
+      3
+    ]
+  },
+  "skipped": [
+    "Check"
+  ],
+  "why": {
+    "ask": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
+    "build": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
+    "drive": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
+    "compute": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
+    "check": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
+    "insight": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
+    "create": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
+    "conclude": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure.",
+    "presence": "one question. A sound two-factor equation. Half the computation is done aloud with a reason; the second factor is never settled. No check. The candidate gives up on the figure."
+  },
+  "targets": "ASK-3, BLD-3, CMP-4 (friction F7: the band is lower), CHK-1, CON-3 lowered to 2 by C7, PRE-3."
+}

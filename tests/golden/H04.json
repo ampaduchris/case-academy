@@ -1,0 +1,165 @@
+{
+  "id": "H04",
+  "set": "holdout",
+  "level": "strong",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-C",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client sells booking software to small gyms on a monthly subscription. Monthly customer churn has risen from 2% to 3.5%. The founder wants to know why, and what to do."
+    },
+    {
+      "who": "candidate",
+      "t": 14,
+      "say": "To confirm, so the task is to explain the rise in churn from 2% to 3.5% and propose a fix. Two questions: what is the target and by when, and did anything change in price or competition?"
+    },
+    {
+      "who": "interviewer",
+      "t": 32,
+      "say": "Bring churn back to 2% within two quarters. No new competitor and no price change in the period."
+    },
+    {
+      "who": "candidate",
+      "t": 45,
+      "say": "No price or competitor change, so my hypothesis is that the cause is internal: something in how recent customers are brought on or served. I would look at three things: which customers leave, why they say they leave, and what the fix costs against what it saves. I would start with who leaves. Does that work?"
+    },
+    {
+      "who": "interviewer",
+      "t": 70,
+      "say": "Yes."
+    },
+    {
+      "who": "candidate",
+      "t": 74,
+      "say": "Could I have churn broken down by customer segment or cohort?"
+    },
+    {
+      "who": "interviewer",
+      "t": 82,
+      "say": "Customers who joined through self-serve onboarding churn at 6% a month. Customers who had assisted onboarding churn at 2%."
+    },
+    {
+      "who": "candidate",
+      "t": 92,
+      "say": "6% against 2% is a threefold gap. That means the onboarding route is the dividing line. Next I would size it: what share of customers came through self-serve?"
+    },
+    {
+      "who": "interviewer",
+      "t": 110,
+      "say": "750 of the 2,000 customers joined through self-serve."
+    },
+    {
+      "who": "candidate",
+      "t": 120,
+      "say": "Method: leavers by group, then compare with the total. 750 times 6% is 45 a month. 1,250 times 2% is 25 a month. 45 plus 25 is 70, and 70 divided by 2,000 is 3.5%. Compared with the reported 3.5%, the split explains the whole figure, which implies nothing else is going on. So far: the entire rise sits in the self-serve group. Next: do we have exit survey reasons?"
+    },
+    {
+      "who": "interviewer",
+      "t": 160,
+      "say": "In exit surveys, 70% of leavers from the self-serve group say they never set up class schedules."
+    },
+    {
+      "who": "candidate",
+      "t": 170,
+      "say": "70% never set up schedules, which means they churn before getting any value. What does assisted onboarding cost per customer, and how many new customers join a month?"
+    },
+    {
+      "who": "interviewer",
+      "t": 185,
+      "say": "Assisted onboarding costs £200 per new customer. About 60 new customers join each month."
+    },
+    {
+      "who": "candidate",
+      "t": 195,
+      "say": "60 times £200 is £12,000 a month. If self-serve churn fell from 6% to 2%, leavers would drop from 45 to 15, saving 30 customers a month. 30 times £150 is £4,500 of monthly revenue kept each month, and it builds: after 3 months the retained revenue is £13,500 a month, above the £12,000 cost. As a check a second way: a customer kept for 50 months instead of 17 is worth about £5,000 more, against £200. The most sensitive input is whether assisted onboarding really brings churn to 2%: at 4% instead, the saving halves to 15 customers a month. Does that hold together?"
+    },
+    {
+      "who": "interviewer",
+      "t": 260,
+      "say": "It does. Apart from assisted onboarding, how else could the firm get self-serve customers set up?"
+    },
+    {
+      "who": "candidate",
+      "t": 270,
+      "say": "Three groups: in the product, by people, and by incentive. In the product: first, a set-up checklist on the first screen, because the survey says schedules are the blocker; second, import class schedules from a spreadsheet, so that set-up takes minutes; third, template schedules by gym type, because most small gyms run similar timetables. By people: fourth, one group webinar a week, which would cost far less than one-to-one calls; fifth, a call only for accounts with no schedule after 7 days, because that targets the risk. By incentive: sixth, a free second month once schedules are live, so that owners have a reason to finish; seventh, a set-up fee refunded on completion."
+    },
+    {
+      "who": "candidate",
+      "t": 330,
+      "say": "My recommendation is to restore assisted onboarding now and build the in-product checklist behind it. Two reasons: self-serve customers churn at 6% against 2% and account for the whole rise, and £12,000 a month of onboarding is recovered within about three months of retained revenue. The risk is that onboarding quality drops as volume grows. Next steps: restart assisted onboarding for this month's 60 joiners and measure 30-day set-up rates."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [
+    "D1",
+    "D2",
+    "D4",
+    "D3"
+  ],
+  "flags": {
+    "brainstorm": true,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      4,
+      5
+    ],
+    "build": [
+      4,
+      5
+    ],
+    "drive": [
+      4,
+      5
+    ],
+    "compute": [
+      4,
+      5
+    ],
+    "check": [
+      4,
+      5
+    ],
+    "insight": [
+      4,
+      5
+    ],
+    "create": [
+      4,
+      5
+    ],
+    "conclude": [
+      4,
+      5
+    ],
+    "presence": [
+      4,
+      5
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "complete on every dimension. The two places short of a full 5: Compute has no rounding note, and Check does not reconcile the gap between its two methods.",
+    "build": "complete on every dimension. The two places short of a full 5: Compute has no rounding note, and Check does not reconcile the gap between its two methods.",
+    "drive": "complete on every dimension. The two places short of a full 5: Compute has no rounding note, and Check does not reconcile the gap between its two methods.",
+    "compute": "Compute has no rounding note, and Check does not reconcile the gap between its two methods.",
+    "check": "Compute has no rounding note, and Check does not reconcile the gap between its two methods.",
+    "insight": "complete on every dimension. The two places short of a full 5: Compute has no rounding note, and Check does not reconcile the gap between its two methods.",
+    "create": "complete on every dimension. The two places short of a full 5: Compute has no rounding note, and Check does not reconcile the gap between its two methods.",
+    "conclude": "complete on every dimension. The two places short of a full 5: Compute has no rounding note, and Check does not reconcile the gap between its two methods.",
+    "presence": "complete on every dimension. The two places short of a full 5: Compute has no rounding note, and Check does not reconcile the gap between its two methods."
+  },
+  "targets": "ASK-5, BLD-5, DRV-5, CMP-4, CHK-4, INS-5, CRE-5, CON-5, PRE-5."
+}

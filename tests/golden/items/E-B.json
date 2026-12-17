@@ -1,0 +1,64 @@
+{
+  "id": "E-B",
+  "title": "Inner tubes",
+  "kind": "estimation",
+  "prompt": "How many replacement bicycle inner tubes are sold in the Netherlands in a year?",
+  "clockS": 480,
+  "topics": [
+    {
+      "id": "K1",
+      "label": "scope",
+      "terms": [
+        "new bikes",
+        "replacement",
+        "consumers",
+        "shops",
+        "who buys",
+        "include",
+        "scope"
+      ],
+      "answer": "Replacement tubes only, bought by consumers and repair shops. Tubes fitted to new bicycles do not count."
+    },
+    {
+      "id": "K2",
+      "label": "time",
+      "terms": [
+        "year",
+        "calendar",
+        "time window",
+        "period"
+      ],
+      "answer": "One calendar year."
+    },
+    {
+      "id": "K3",
+      "label": "geography",
+      "terms": [
+        "country",
+        "region",
+        "geograph*",
+        "whole"
+      ],
+      "answer": "The whole country."
+    },
+    {
+      "id": "K4",
+      "label": "purpose",
+      "terms": [
+        "purpose",
+        "why",
+        "decision",
+        "who is asking"
+      ],
+      "answer": "A manufacturer is deciding whether to enter."
+    }
+  ],
+  "data": [],
+  "steps": [],
+  "reference": 8000000.0,
+  "tolerance": 1.5,
+  "brainstorm": null,
+  "interrupt": null,
+  "scripted": [],
+  "fixture": true
+}

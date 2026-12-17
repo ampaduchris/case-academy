@@ -1,0 +1,124 @@
+{
+  "id": "T06",
+  "set": "tuning",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-C",
+  "style": "Sceptical",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many paid haircuts are given in Lisbon in a week?"
+    },
+    {
+      "who": "candidate",
+      "t": 8,
+      "say": "Do we count residents only, or visitors too?"
+    },
+    {
+      "who": "interviewer",
+      "t": 12,
+      "say": "Residents of the city only."
+    },
+    {
+      "who": "candidate",
+      "t": 18,
+      "say": "I would split residents into men and women and multiply each by how often they get a haircut."
+    },
+    {
+      "who": "interviewer",
+      "t": 30,
+      "say": "Before you go on: which group has more haircuts per week, and why?"
+    },
+    {
+      "who": "candidate",
+      "t": 36,
+      "say": "Men, because short hair needs cutting more often. Back to the structure: men times frequency plus women times frequency, and I would start with men."
+    },
+    {
+      "who": "candidate",
+      "t": 50,
+      "say": "275,000 men, a cut every 5 weeks because short hair grows out fast: 275,000 divided by 5 is 55,000 a week. 275,000 women, every 10 weeks: 275,000 divided by 10 is 27,500 a week. Together 82,500 haircuts a week."
+    },
+    {
+      "who": "interviewer",
+      "t": 90,
+      "say": "Are you sure about that number?"
+    },
+    {
+      "who": "candidate",
+      "t": 95,
+      "say": "Let me re-check that out loud. 275,000 divided by 5 is 55,000, and 275,000 divided by 10 is 27,500. 55,000 plus 27,500 is 82,500. That seems reasonable, so I keep it."
+    },
+    {
+      "who": "candidate",
+      "t": 115,
+      "say": "My answer is about 82,500 haircuts a week, because men account for 55,000 and women for 27,500."
+    }
+  ],
+  "events": [
+    {
+      "type": "interrupt",
+      "t": 30,
+      "recovery": "recovered"
+    },
+    {
+      "type": "challenge",
+      "t": 90,
+      "recovery": "recovered"
+    }
+  ],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      3,
+      3
+    ],
+    "build": [
+      3,
+      4
+    ],
+    "compute": [
+      3,
+      4
+    ],
+    "check": [
+      2,
+      3
+    ],
+    "conclude": [
+      3,
+      3
+    ],
+    "presence": [
+      3,
+      4
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "one question. A two-part split with a start move. Maths aloud, right, with units and one reason. The only check is the re-computation the interviewer asked for. Answer plus the two components, no risk or next step. Both events handled calmly, no check-in.",
+    "build": "one question. A two-part split with a start move. Maths aloud, right, with units and one reason. The only check is the re-computation the interviewer asked for. Answer plus the two components, no risk or next step. Both events handled calmly, no check-in.",
+    "drive": "one question. A two-part split with a start move. Maths aloud, right, with units and one reason. The only check is the re-computation the interviewer asked for. Answer plus the two components, no risk or next step. Both events handled calmly, no check-in.",
+    "compute": "one question. A two-part split with a start move. Maths aloud, right, with units and one reason. The only check is the re-computation the interviewer asked for. Answer plus the two components, no risk or next step. Both events handled calmly, no check-in.",
+    "check": "one question. A two-part split with a start move. Maths aloud, right, with units and one reason. The only check is the re-computation the interviewer asked for. Answer plus the two components, no risk or next step. Both events handled calmly, no check-in.",
+    "insight": "one question. A two-part split with a start move. Maths aloud, right, with units and one reason. The only check is the re-computation the interviewer asked for. Answer plus the two components, no risk or next step. Both events handled calmly, no check-in.",
+    "create": "one question. A two-part split with a start move. Maths aloud, right, with units and one reason. The only check is the re-computation the interviewer asked for. Answer plus the two components, no risk or next step. Both events handled calmly, no check-in.",
+    "conclude": "one question. A two-part split with a start move. Maths aloud, right, with units and one reason. The only check is the re-computation the interviewer asked for. Answer plus the two components, no risk or next step. Both events handled calmly, no check-in.",
+    "presence": "one question. A two-part split with a start move. Maths aloud, right, with units and one reason. The only check is the re-computation the interviewer asked for. Answer plus the two components, no risk or next step. Both events handled calmly, no check-in."
+  },
+  "targets": "ASK-3, BLD-3 or BLD-4, CMP-4, CHK-2, CON-3, PRE-4."
+}

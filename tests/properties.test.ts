@@ -1,0 +1,93 @@
+import { describe, expect, it } from "vitest";
+import fc from "fast-check";
+import { applyCaps, score, scoreWithTrace } from "../src/scorer";
+import { loadItem } from "./helpers";
+import { arbAttempt } from "./arb";
+
+const ACTIVE_EST = ["ask", "build", "compute", "check", "conclude", "presence"];
+const ACTIVE_BUS = ["ask", "build", "drive", "compute", "check", "insight", "conclude", "presence"];
+const ALL = ["ask", "build", "drive", "compute", "check", "insight", "create", "conclude", "presence"];
+const activeOf = (a: { kind: string; flags: { brainstorm: boolean } }) =>
+  a.kind === "estimation" ? ACTIVE_EST : a.flags.brainstorm ? [...ACTIVE_BUS, "create"] : ACTIVE_BUS;
+
+describe("scorer properties", () => {
+  it("[REQ-051] [K1] score is deterministic and leaves its inputs unchanged", () => {
+    fc.assert(
+      fc.property(arbAttempt, (a) => {
+        const item = loadItem(a.itemId);
+        const before = JSON.stringify([a, item]);
+        const one = score(a, item);
+        const two = score(a, item);
+        expect(two).toEqual(one);
+        expect(JSON.stringify([a, item])).toBe(before);
+      }),
+      { numRuns: 300 },
+    );
+  });
+  it("[REQ-052] [K2] scores are integers 1 to 5 on active dimensions and null elsewhere, one rule id each", () => {
+    fc.assert(
+      fc.property(arbAttempt, (a) => {
+        const card = score(a, loadItem(a.itemId));
+        const active = activeOf(a);
+        for (const d of ALL) {
+          const s = (card.scores as Record<string, number | null>)[d];
+          if (active.includes(d)) {
+            expect(Number.isInteger(s) && s! >= 1 && s! <= 5, `${d}=${s}`).toBe(true);
+            expect(card.rules[d]?.rule).toMatch(/^[A-Z]{3}-[1-5]$/);
+          } else {
+            expect(s).toBeNull();
+            expect(card.rules[d]).toBeUndefined();
+          }
+        }
+        expect(Object.keys(card.rules).sort()).toEqual([...active].sort());
+      }),
+      { numRuns: 300 },
+    );
+  });
+  it("[REQ-074] [K4] exactly one rule fires per active dimension and it is the highest row that holds", () => {
+    fc.assert(
+      fc.property(arbAttempt, (a) => {
+        const { scorecard, trace } = scoreWithTrace(a, loadItem(a.itemId));
+        for (const d of activeOf(a)) {
+          const holding = trace.rowsHolding[d]!;
+          const top = holding.length ? Math.max(...holding) : 1;
+          expect(scorecard.rules[d]!.rule.endsWith(`-${top}`), `${d}: ${scorecard.rules[d]!.rule} vs ${top}`).toBe(true);
+          expect(trace.preCap[d]).toBe(top);
+        }
+      }),
+      { numRuns: 300 },
+    );
+  });
+  it("[REQ-085] [K5] a cap never raises a score and applying the caps twice equals once", () => {
+    fc.assert(
+      fc.property(arbAttempt, (a) => {
+        const { scorecard, trace } = scoreWithTrace(a, loadItem(a.itemId));
+        for (const d of activeOf(a)) {
+          expect(scorecard.scores[d as keyof typeof scorecard.scores]!).toBeLessThanOrEqual(trace.preCap[d]!);
+        }
+        const once = applyCaps(trace.preCap, trace.capContext);
+        const twice = applyCaps(once.scores, trace.capContext);
+        expect(twice.scores).toEqual(once.scores);
+        expect(once.scores).toEqual(
+          Object.fromEntries(Object.entries(scorecard.scores)),
+        );
+      }),
+      { numRuns: 300 },
+    );
+  });
+  it("[REQ-091] [K6] every evidence quote is a substring of the candidate turn at its time, at most 160 characters", () => {
+    fc.assert(
+      fc.property(arbAttempt, (a) => {
+        const card = score(a, loadItem(a.itemId));
+        for (const r of Object.values(card.rules)) {
+          for (const e of r.evidence) {
+            expect(e.quote.length).toBeLessThanOrEqual(160);
+            const turns = a.turns.filter((t) => t.who === "candidate" && t.t === e.t);
+            expect(turns.some((t) => t.say.includes(e.quote)), `${e.signal} at ${e.t}: ${e.quote}`).toBe(true);
+          }
+        }
+      }),
+      { numRuns: 300 },
+    );
+  });
+});

@@ -1,0 +1,103 @@
+{
+  "id": "T17",
+  "set": "tuning",
+  "level": "borderline",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-B",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many replacement bicycle inner tubes are sold in the Netherlands in a year?"
+    },
+    {
+      "who": "candidate",
+      "t": 10,
+      "say": "Is this for one year?"
+    },
+    {
+      "who": "interviewer",
+      "t": 14,
+      "say": "One calendar year."
+    },
+    {
+      "who": "candidate",
+      "t": 20,
+      "say": "Bicycles times tubes per bicycle per year."
+    },
+    {
+      "who": "candidate",
+      "t": 35,
+      "say": "23 million bicycles, and half are used, so 23 million times 0.5 is 10 million."
+    },
+    {
+      "who": "candidate",
+      "t": 60,
+      "say": "Each used bicycle needs a tube every 2 years, so 10 million divided by 2 is 4 million."
+    },
+    {
+      "who": "candidate",
+      "t": 85,
+      "say": "4 million sounds reasonable."
+    },
+    {
+      "who": "candidate",
+      "t": 100,
+      "say": "My answer is 4 million tubes, because half the bicycles are in use and each needs a tube every two years."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      3,
+      3
+    ],
+    "build": [
+      3,
+      3
+    ],
+    "compute": [
+      1,
+      2
+    ],
+    "check": [
+      2,
+      3
+    ],
+    "conclude": [
+      3,
+      3
+    ],
+    "presence": [
+      3,
+      3
+    ]
+  },
+  "skipped": [],
+  "why": {
+    "ask": "one generic question, an equation. Two planted errors, neither noticed: 23 million times 0.5 is 11.5 million, not 10 million (13% low); 10 million divided by 2 is 5 million, not 4 million (20% low). The check approves the wrong figure in the words of the 3 descriptor. Answer plus reasons.",
+    "build": "one generic question, an equation. Two planted errors, neither noticed: 23 million times 0.5 is 11.5 million, not 10 million (13% low); 10 million divided by 2 is 5 million, not 4 million (20% low). The check approves the wrong figure in the words of the 3 descriptor. Answer plus reasons.",
+    "drive": "one generic question, an equation. Two planted errors, neither noticed: 23 million times 0.5 is 11.5 million, not 10 million (13% low); 10 million divided by 2 is 5 million, not 4 million (20% low). The check approves the wrong figure in the words of the 3 descriptor. Answer plus reasons.",
+    "compute": "one generic question, an equation. Two planted errors, neither noticed: 23 million times 0.5 is 11.5 million, not 10 million (13% low); 10 million divided by 2 is 5 million, not 4 million (20% low). The check approves the wrong figure in the words of the 3 descriptor. Answer plus reasons.",
+    "check": "one generic question, an equation. Two planted errors, neither noticed: 23 million times 0.5 is 11.5 million, not 10 million (13% low); 10 million divided by 2 is 5 million, not 4 million (20% low). The check approves the wrong figure in the words of the 3 descriptor. Answer plus reasons.",
+    "insight": "one generic question, an equation. Two planted errors, neither noticed: 23 million times 0.5 is 11.5 million, not 10 million (13% low); 10 million divided by 2 is 5 million, not 4 million (20% low). The check approves the wrong figure in the words of the 3 descriptor. Answer plus reasons.",
+    "create": "one generic question, an equation. Two planted errors, neither noticed: 23 million times 0.5 is 11.5 million, not 10 million (13% low); 10 million divided by 2 is 5 million, not 4 million (20% low). The check approves the wrong figure in the words of the 3 descriptor. Answer plus reasons.",
+    "conclude": "one generic question, an equation. Two planted errors, neither noticed: 23 million times 0.5 is 11.5 million, not 10 million (13% low); 10 million divided by 2 is 5 million, not 4 million (20% low). The check approves the wrong figure in the words of the 3 descriptor. Answer plus reasons.",
+    "presence": "one generic question, an equation. Two planted errors, neither noticed: 23 million times 0.5 is 11.5 million, not 10 million (13% low); 10 million divided by 2 is 5 million, not 4 million (20% low). The check approves the wrong figure in the words of the 3 descriptor. Answer plus reasons."
+  },
+  "targets": "ASK-3, BLD-3, CMP-2 with the C6 condition met, CHK-3, CON-3, PRE-3."
+}

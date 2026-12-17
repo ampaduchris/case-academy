@@ -1,0 +1,87 @@
+{
+  "id": "T02",
+  "set": "tuning",
+  "level": "weak",
+  "schema": 1,
+  "kind": "estimation",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "E-A",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 480,
+  "overrunS": 0,
+  "input": "typed",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "How many cups of coffee do cafés in Leeds sell on a weekday?"
+    },
+    {
+      "who": "candidate",
+      "t": 6,
+      "say": "Leeds has about 800,000 people and maybe a quarter of them buy a coffee, so 200,000 cups."
+    },
+    {
+      "who": "interviewer",
+      "t": 20,
+      "say": "Anything else?"
+    },
+    {
+      "who": "candidate",
+      "t": 24,
+      "say": "No, I would go with 200,000."
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      1,
+      1
+    ],
+    "build": [
+      1,
+      1
+    ],
+    "compute": [
+      1,
+      2
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "conclude": [
+      1,
+      2
+    ],
+    "presence": [
+      2,
+      3
+    ]
+  },
+  "skipped": [
+    "Ask",
+    "Build",
+    "Check"
+  ],
+  "why": {
+    "ask": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
+    "build": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
+    "drive": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
+    "compute": "Compute is one unexplained share with no spoken operation.",
+    "check": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
+    "insight": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
+    "create": "no question, no structure, no check. Compute is one unexplained share with no spoken operation. Conclude is a number only. Presence is brief and flat, with no check-in, but not rambling.",
+    "conclude": "Conclude is a number only.",
+    "presence": "Presence is brief and flat, with no check-in, but not rambling."
+  },
+  "targets": "ASK-1, BLD-1, CMP-2 with the C2 condition met, CHK-1, CON-1, PRE-3. C1 condition met on three stages."
+}

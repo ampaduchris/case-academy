@@ -1,0 +1,122 @@
+{
+  "id": "B-A",
+  "title": "Bakery",
+  "kind": "business",
+  "prompt": "Our client is a regional bakery chain with 40 shops. Revenue has been flat at about £50 million for two years, but operating profit fell from £6.0 million to £4.5 million. The chief executive wants to know why, and what to do.",
+  "clockS": 1500,
+  "topics": [
+    {
+      "id": "K1",
+      "label": "objective",
+      "terms": [
+        "objective",
+        "goal",
+        "target",
+        "aim",
+        "success",
+        "by when"
+      ],
+      "answer": "Restore profit to £6.0 million within a year, without closing shops."
+    },
+    {
+      "id": "K2",
+      "label": "time",
+      "terms": [
+        "since",
+        "when",
+        "gradual*",
+        "trend",
+        "last year",
+        "period"
+      ],
+      "answer": "The fall happened over the last 12 months."
+    },
+    {
+      "id": "K3",
+      "label": "products",
+      "terms": [
+        "products",
+        "sell",
+        "range",
+        "what do they",
+        "business model"
+      ],
+      "answer": "Bread, pastries and sandwiches, baked centrally and delivered each morning."
+    },
+    {
+      "id": "K4",
+      "label": "market",
+      "terms": [
+        "competit*",
+        "market",
+        "rivals",
+        "supermarkets"
+      ],
+      "answer": "Two discount supermarkets opened in-store bakeries in the region last year."
+    }
+  ],
+  "data": [
+    {
+      "id": "D1",
+      "label": "revenue",
+      "keywords": [
+        "price",
+        "volume",
+        "units",
+        "sales mix"
+      ],
+      "need": 1,
+      "text": "Units sold rose 4%. Average price per unit fell 4%."
+    },
+    {
+      "id": "D2",
+      "label": "costs",
+      "keywords": [
+        "cost",
+        "costs",
+        "ingredients",
+        "labour",
+        "rent"
+      ],
+      "need": 1,
+      "text": "Ingredients rose from £15.0 million to £16.2 million. Delivery costs rose by £0.3 million. Labour is flat at £14.0 million. Rent and other costs are flat."
+    },
+    {
+      "id": "D3",
+      "label": "waste",
+      "keywords": [
+        "waste",
+        "unsold",
+        "leftover",
+        "thrown"
+      ],
+      "need": 1,
+      "text": "Unsold goods were 9% of production last year and are 14% now."
+    },
+    {
+      "id": "D4",
+      "label": "range",
+      "keywords": [
+        "lines",
+        "assortment",
+        "product lines",
+        "range size"
+      ],
+      "need": 1,
+      "text": "The range grew from 60 to 95 product lines in the year."
+    }
+  ],
+  "steps": [],
+  "reference": null,
+  "tolerance": null,
+  "brainstorm": "What could the chain do to cut unsold goods?",
+  "interrupt": "Before you go on: which cost line would you look at first, and why?",
+  "scripted": [
+    "How would you approach this?",
+    "D2, then \"What do you see?",
+    "D3, then \"What does that cost?",
+    "What could the chain do to cut unsold goods?",
+    "What do you recommend?"
+  ],
+  "fixture": true
+}

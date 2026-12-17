@@ -1,0 +1,115 @@
+{
+  "id": "B-C",
+  "title": "Gym software",
+  "kind": "business",
+  "prompt": "Our client sells booking software to small gyms on a monthly subscription. Monthly customer churn has risen from 2% to 3.5%. The founder wants to know why, and what to do.",
+  "clockS": 1500,
+  "topics": [
+    {
+      "id": "K1",
+      "label": "objective",
+      "terms": [
+        "objective",
+        "goal",
+        "target",
+        "aim",
+        "by when"
+      ],
+      "answer": "Bring churn back to 2% within two quarters."
+    },
+    {
+      "id": "K2",
+      "label": "time",
+      "terms": [
+        "since",
+        "when",
+        "started",
+        "trend",
+        "gradual*"
+      ],
+      "answer": "The rise began about six months ago."
+    },
+    {
+      "id": "K3",
+      "label": "customers",
+      "terms": [
+        "customers",
+        "how many",
+        "price",
+        "subscription",
+        "pay"
+      ],
+      "answer": "2,000 gyms pay £150 a month each."
+    },
+    {
+      "id": "K4",
+      "label": "market",
+      "terms": [
+        "competit*",
+        "market",
+        "price change",
+        "rivals"
+      ],
+      "answer": "No new competitor and no price change in the period."
+    }
+  ],
+  "data": [
+    {
+      "id": "D1",
+      "label": "groups",
+      "keywords": [
+        "cohort",
+        "segment",
+        "group",
+        "split",
+        "breakdown"
+      ],
+      "need": 1,
+      "text": "Customers who joined through self-serve onboarding churn at 6% a month. Customers who had assisted onboarding churn at 2%."
+    },
+    {
+      "id": "D2",
+      "label": "mix",
+      "keywords": [
+        "share",
+        "how many self-serve",
+        "number of each",
+        "mix"
+      ],
+      "need": 1,
+      "text": "750 of the 2,000 customers joined through self-serve."
+    },
+    {
+      "id": "D3",
+      "label": "onboarding",
+      "keywords": [
+        "onboarding cost",
+        "assisted cost",
+        "new customers",
+        "joiners"
+      ],
+      "need": 1,
+      "text": "Assisted onboarding costs £200 per new customer. About 60 new customers join each month."
+    },
+    {
+      "id": "D4",
+      "label": "reasons",
+      "keywords": [
+        "reason",
+        "exit",
+        "survey",
+        "feedback",
+        "why they leave"
+      ],
+      "need": 1,
+      "text": "In exit surveys, 70% of leavers from the self-serve group say they never set up class schedules."
+    }
+  ],
+  "steps": [],
+  "reference": null,
+  "tolerance": null,
+  "brainstorm": "Apart from assisted onboarding, how else could the firm get self-serve customers set up?",
+  "interrupt": "Before you go on: which group of customers would you look at first, and why?",
+  "scripted": [],
+  "fixture": true
+}

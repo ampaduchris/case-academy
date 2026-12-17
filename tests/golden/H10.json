@@ -1,0 +1,142 @@
+{
+  "id": "H10",
+  "set": "holdout",
+  "level": "weak",
+  "schema": 1,
+  "kind": "business",
+  "format": "candidate-led",
+  "mode": "interview",
+  "itemId": "B-A",
+  "style": "Standard",
+  "seed": null,
+  "clockS": 1500,
+  "overrunS": 0,
+  "input": "dictated",
+  "turns": [
+    {
+      "who": "interviewer",
+      "t": 0,
+      "say": "Our client is a regional bakery chain with 40 shops. Revenue has been flat at about £50 million for two years, but operating profit fell from £6.0 million to £4.5 million. The chief executive wants to know why, and what to do."
+    },
+    {
+      "who": "candidate",
+      "t": 15,
+      "say": "Um, can I get the costs?",
+      "durS": 2
+    },
+    {
+      "who": "interviewer",
+      "t": 22,
+      "say": "Ingredients rose from £15.0 million to £16.2 million. Delivery costs rose by £0.3 million. Labour is flat at £14.0 million. Rent and other costs are flat."
+    },
+    {
+      "who": "candidate",
+      "t": 32,
+      "say": "So, um, ingredients went from 15.0 to 16.2 and delivery is up 0.3. Labour is flat.",
+      "durS": 6
+    },
+    {
+      "who": "interviewer",
+      "t": 50,
+      "say": "What does that tell you?"
+    },
+    {
+      "who": "candidate",
+      "t": 55,
+      "say": "Basically costs went up.",
+      "durS": 2
+    },
+    {
+      "who": "interviewer",
+      "t": 65,
+      "say": "How are you structuring this?"
+    },
+    {
+      "who": "candidate",
+      "t": 70,
+      "say": "I would, like, look at revenue and costs, I guess, and then competition.",
+      "durS": 5
+    },
+    {
+      "who": "candidate",
+      "t": 85,
+      "say": "Do you have anything else?",
+      "durS": 2
+    },
+    {
+      "who": "interviewer",
+      "t": 90,
+      "say": "On what specifically?"
+    },
+    {
+      "who": "interviewer",
+      "t": 110,
+      "say": "What do you recommend?"
+    },
+    {
+      "who": "candidate",
+      "t": 115,
+      "say": "I would recommend cutting ingredient costs, you know, because they went up the most.",
+      "durS": 6
+    }
+  ],
+  "events": [],
+  "hints": {},
+  "unlocked": [
+    "D2"
+  ],
+  "flags": {
+    "brainstorm": false,
+    "gaveUp": false
+  },
+  "expected": {
+    "ask": [
+      1,
+      1
+    ],
+    "build": [
+      1,
+      2
+    ],
+    "drive": [
+      2,
+      3
+    ],
+    "compute": [
+      1,
+      2
+    ],
+    "check": [
+      1,
+      1
+    ],
+    "insight": [
+      1,
+      2
+    ],
+    "conclude": [
+      2,
+      3
+    ],
+    "presence": [
+      2,
+      3
+    ]
+  },
+  "skipped": [
+    "Ask",
+    "Check"
+  ],
+  "why": {
+    "ask": "no clarifying question. The structure comes only when asked, after the numbers. One precise request at the start, then one vague one, then waiting. Figures are read back, nothing is computed. No check. \"Costs went up\" restates the data. An answer with one reason and no figure, given when asked. Five fillers in about 75 words.",
+    "build": "no clarifying question. The structure comes only when asked, after the numbers. One precise request at the start, then one vague one, then waiting. Figures are read back, nothing is computed. No check. \"Costs went up\" restates the data. An answer with one reason and no figure, given when asked. Five fillers in about 75 words.",
+    "drive": "no clarifying question. The structure comes only when asked, after the numbers. One precise request at the start, then one vague one, then waiting. Figures are read back, nothing is computed. No check. \"Costs went up\" restates the data. An answer with one reason and no figure, given when asked. Five fillers in about 75 words.",
+    "compute": "no clarifying question. The structure comes only when asked, after the numbers. One precise request at the start, then one vague one, then waiting. Figures are read back, nothing is computed. No check. \"Costs went up\" restates the data. An answer with one reason and no figure, given when asked. Five fillers in about 75 words.",
+    "check": "no clarifying question. The structure comes only when asked, after the numbers. One precise request at the start, then one vague one, then waiting. Figures are read back, nothing is computed. No check. \"Costs went up\" restates the data. An answer with one reason and no figure, given when asked. Five fillers in about 75 words.",
+    "insight": "no clarifying question. The structure comes only when asked, after the numbers. One precise request at the start, then one vague one, then waiting. Figures are read back, nothing is computed. No check. \"Costs went up\" restates the data. An answer with one reason and no figure, given when asked. Five fillers in about 75 words.",
+    "create": "no clarifying question. The structure comes only when asked, after the numbers. One precise request at the start, then one vague one, then waiting. Figures are read back, nothing is computed. No check. \"Costs went up\" restates the data. An answer with one reason and no figure, given when asked. Five fillers in about 75 words.",
+    "conclude": "no clarifying question. The structure comes only when asked, after the numbers. One precise request at the start, then one vague one, then waiting. Figures are read back, nothing is computed. No check. \"Costs went up\" restates the data. An answer with one reason and no figure, given when asked. Five fillers in about 75 words.",
+    "presence": "no clarifying question. The structure comes only when asked, after the numbers. One precise request at the start, then one vague one, then waiting. Figures are read back, nothing is computed. No check. \"Costs went up\" restates the data. An answer with one reason and no figure, given when asked. Five fillers in about 75 words."
+  },
+  "targets": "ASK-1, BLD-2, DRV-3, CMP-2 (friction F4), CHK-1, INS-1, CON-3, PRE-2."
+}
