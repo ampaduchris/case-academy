@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { formatProblem } from "../scripts/lint-content";
-import { imperativeProblem, loadStyle, misspelt, sourceTextProblems, stringLiterals, styleProblems, textProblems, userStrings } from "../scripts/lint-style";
+import { imperativeProblem, loadStyle, misspelt, sourceProblemsFor, sourceTextProblems, stringLiterals, styleProblems, textProblems, userStrings } from "../scripts/lint-style";
 import { CAP_FIXES, CONDITION_FIXES, SPARE_FIXES, STAGE_FIXES } from "../src/scorer/fixes";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -78,9 +78,20 @@ describe("style rules fail on a fixture each", () => {
     const j = { id: "colour-fail", formula: "a * 2", keywords: ["fail"], prompt: "Fine." };
     expect(userStrings(j).map((s) => s.field)).toEqual(["prompt"]);
   });
-  it("[REQ-093] the source scan reads string literals with a space only", () => {
-    expect(stringLiterals('const a = "pass"; const b = "You did great"; const c = `ok ${1}`;')).toEqual(["You did great", "ok ${1}"]);
+  it("[REQ-093] the spelling scan reads string literals with a space; single quotes and JSX text count", () => {
+    expect(stringLiterals('const a = "pass"; const b = "You did great"; const c = `ok ${1}`; const d = \'two words\';')).toEqual(["You did great", "ok ${1}", "two words"]);
     const bad = textProblems("s.ts", stringLiterals('const m = "You did great";').map((t, i) => ({ field: `string ${i + 1}`, text: t })), style).map(formatProblem);
     expect(bad).toEqual(["s.ts: string 1: praise or verdict word \"great\""]);
+  });
+  it("[REQ-093] [REQ-187] praise planted as JSX text, a single-quoted string or one word fails the source scan", () => {
+    const plant = (src: string) => sourceProblemsFor("v.tsx", src, style).map(formatProblem);
+    expect(plant("const v = () => <p>Well done, this is an estimate.</p>;")).not.toEqual([]);
+    expect(plant("const m = 'Well done, this is an estimate';")).not.toEqual([]);
+    expect(plant('const m = "great";')).not.toEqual([]);
+    expect(plant("const v = () => <p>A plain estimate from text rules.</p>;")).toEqual([]);
+    expect(plant('const m = "Well done, this is an estimate";')).not.toEqual([]);
+  });
+  it("[REQ-093] code in JSX braces and attribute values is not read as praise", () => {
+    expect(sourceProblemsFor("v.tsx", "const v = () => <p class=\"great\">{a > b ? 1 : 2}</p>;", style).map(formatProblem)).toEqual([]);
   });
 });
