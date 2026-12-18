@@ -47,6 +47,15 @@ export function resetMemory(): void {
   remembered = false;
 }
 
+/** REQ-144 (GATE 3.8-B): Delete all data removes the remembered key and the review setting, and empties page memory. */
+export function forgetAll(): void {
+  resetMemory();
+  const s = store();
+  if (!s) return;
+  s.removeItem(KEY_STORAGE);
+  s.removeItem(SETTINGS_STORAGE);
+}
+
 export interface ReviewSettings {
   provider: ProviderId;
   model: string;

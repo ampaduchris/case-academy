@@ -569,7 +569,7 @@ Scorer and scheduler properties:
 | REQ-141 | MUST | Import rejects a file that is not JSON, has a missing or unknown `schema`, fails validation, or is larger than 5 megabytes. On rejection the current state is unchanged and the message names the reason. | U `import.test`, six cases; E flow 12. |
 | REQ-142 | MUST | Imported text is rendered as text. No field of an imported file is ever inserted as markup. | U `import.test`: a turn containing `<img src=x onerror=...>` renders as literal text; E flow 12 asserts no dialog and no new element. |
 | REQ-143 | MUST | Export then import gives a state deeply equal to the exported one. | P property over generated states. |
-| REQ-144 | MUST | "Delete all data" removes the stored state after one confirmation. | E flow 12. |
+| REQ-144 | MUST | "Delete all data" removes the stored state after one confirmation. Note (GATE 3.8-B, DEV-045): the same confirmation also removes a remembered review key (`case-academy:review-key`), the review provider and model setting (`case-academy:review-settings`), and empties the key held in page memory. | E flow 12; U `key.test.ts`. |
 
 ## 12. Model review (optional, the visitor's own key)
 

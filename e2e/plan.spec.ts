@@ -179,9 +179,16 @@ test("[REQ-141] [REQ-142] [REQ-144] flow 12: rejected import, hostile import tex
   await page.getByRole("button", { name: "Delete all data" }).click();
   await page.getByRole("button", { name: "Cancel" }).click();
   await expect(list).toContainText(hostile);
+  // REQ-144, GATE 3.8-B: a remembered review key and the review setting go too.
+  await page.evaluate(() => {
+    localStorage.setItem("case-academy:review-key", "sk-flow12-canary");
+    localStorage.setItem("case-academy:review-settings", JSON.stringify({ provider: "gemini", model: "m" }));
+  });
   await page.getByRole("button", { name: "Delete all data" }).click();
   await page.getByRole("button", { name: "Confirm delete" }).click();
   await expect(list).toHaveText("No attempts stored.");
   expect(await page.evaluate((k) => localStorage.getItem(k), KEY)).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem("case-academy:review-key"))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem("case-academy:review-settings"))).toBeNull();
   expect(dialogs).toEqual([]);
 });

@@ -102,3 +102,17 @@ test("[REQ-151] with the tick the key survives a reload, and clearing the tick r
   await page.getByLabel("remember this key on this device").uncheck();
   expect(await page.evaluate(() => localStorage.getItem("case-academy:review-key"))).toBeNull();
 });
+
+test("[REQ-144] [REQ-151] delete all data empties a remembered key, in storage and in the field", async ({ page }) => {
+  await toScorecard(page);
+  await page.getByLabel("Your key").fill(KEY);
+  await page.getByLabel("remember this key on this device").check();
+  await page.goto("/#/settings");
+  await page.getByRole("button", { name: "Delete all data" }).click();
+  await page.getByRole("button", { name: "Confirm delete" }).click();
+  expect(await page.evaluate(() => localStorage.getItem("case-academy:review-key"))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem("case-academy:review-settings"))).toBeNull();
+  await page.goto("/");
+  await toScorecard(page);
+  await expect(page.getByLabel("Your key")).toHaveValue("");
+});
