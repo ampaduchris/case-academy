@@ -6,7 +6,7 @@ Use GitHub private vulnerability reporting: the "Report a vulnerability" button 
 
 ## Scope
 
-This is a static web app with no server code. A visitor's optional model key is held in the browser only. A way to send that key, or any session data, to an origin the visitor did not choose is a vulnerability.
+This is a static web app with no server code. A visitor's optional model key is held in the browser only. A way to send that key, or any session data, to an origin the visitor did not choose is a vulnerability. The key goes only to the provider the visitor picks, and the built page sets a content security policy that blocks other origins.
 
 ## Supported versions
 
