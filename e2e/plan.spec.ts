@@ -132,7 +132,7 @@ test("[REQ-139] [REQ-140] [REQ-143] flow 11: export, clear, import, the attempt 
   await expect(page.getByRole("heading", { name: "Settings", level: 1 })).toBeVisible();
   const list = page.getByTestId("attempt-list");
   const before = (await list.textContent())!;
-  expect(before).toContain("c-bike-courier");
+  expect(before).toContain("Bicycle couriers");
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export data" }).click()]);
   expect(download.suggestedFilename()).toMatch(/^case-academy-export-\d{4}-\d{2}-\d{2}\.json$/);
   const path = await download.path();

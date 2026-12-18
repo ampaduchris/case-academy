@@ -23,6 +23,7 @@ const policy = (): Plugin => ({
 
 export default defineConfig({
   base: "./",
+  build: { assetsInlineLimit: 0 },
   plugins: [preact(), policy()],
   test: { include: ["tests/**/*.test.ts"] },
 });

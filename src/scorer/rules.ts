@@ -70,7 +70,7 @@ const CMP = {
   rounding: c("CMP-5/rounding", "a rounding bias is named", (a) => a.roundingBias),
 };
 const CHK = {
-  after: c("CHK-2/check-after-challenge", "Check evidence exists, but only after a challenge", (a) => a.checkAfterChallengeOnly),
+  after: c("CHK-2/check-after-challenge", "Check evidence, but no unprompted sanity check or second method", (a) => a.checkAfterChallengeOnly),
   unprompted: c("CHK-3/unprompted-check", "an unprompted sanity check or second method", (a) => a.unpromptedCheck),
   second: c("CHK-4/second-method-with-figure", "an unprompted second method or outside figure, with a figure", (a) => a.unpromptedSecondWithFigure),
   gap: c("CHK-5/gap", "the gap between two results is stated", (a) => a.gap),
@@ -142,7 +142,7 @@ export const RULE_TABLE: Record<Dimension, Row[]> = {
     row("ask", 5, "two topics, a restate, and the last Ask turn within 60 seconds of the prompt", [ASK.topics, ASK.restate5, ASK.fast]),
   ],
   build: [
-    row("build", 1, "no Build evidence", []),
+    row("build", 1, "no structure", []),
     row("build", 2, "a structure, but only after the first Compute evidence", [BLD.structure]),
     row("build", 3, "a structure before the first Compute evidence", [BLD.before]),
     row("build", 4, "BLD-3 and at least two extras", [BLD.before, BLD.extras]),
@@ -164,7 +164,7 @@ export const RULE_TABLE: Record<Dimension, Row[]> = {
   ],
   check: [
     row("check", 1, "no Check evidence", []),
-    row("check", 2, "Check evidence exists only on the turn after a challenge", [CHK.after]),
+    row("check", 2, "Check evidence, but no unprompted sanity check or second method", [CHK.after]),
     row("check", 3, "an unprompted sanity check or second method", [CHK.unprompted]),
     row("check", 4, "an unprompted second method or outside figure, with a figure", [CHK.second]),
     row("check", 5, "CHK-4, the gap between the results, and the most sensitive input", [CHK.second, CHK.gap, CHK.sens]),

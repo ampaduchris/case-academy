@@ -47,31 +47,37 @@ export function SprintRun({ seed, groups, id, done: renderDone }: { seed: number
   const item = sprint.items[index];
   const left = Math.max(0, SPRINT_ITEM_S - Math.floor((now - startedAt) / 1000));
   const sum = summarise(sprint);
+  const result = last ? (
+    <section class="notice" data-testid="last-result" aria-live="polite">
+      <p class={last.outcome === "right" ? "good" : "flag"}>{last.outcome === "right" ? "Right" : last.outcome === "wrong" ? "Wrong" : "Time"}</p>
+      <p>{last.question}</p>
+      <p>Reference value: <strong class="num">{last.reference}</strong></p>
+      <p class="quiet">{last.method}</p>
+    </section>
+  ) : null;
   return (
-    <div>
+    <div class="split">
+      <div class="side stack">{result}</div>
       {!done && item ? (
-        <form onSubmit={(e) => { e.preventDefault(); finish(answer); }}>
-          <p data-testid="item-count">Item {index + 1} of {sprint.items.length}</p>
-          <p data-testid="question">{item.question}</p>
-          <p>Seconds left: <span data-testid="countdown">{left}</span></p>
-          <p>
-            <label>
-              Answer <input type="text" autoFocus value={answer} onInput={(e) => setAnswer((e.target as HTMLInputElement).value)} />
-            </label>
-          </p>
+        <form class="work form" onSubmit={(e) => { e.preventDefault(); finish(answer); }}>
+          <div class="stack">
+            <p class="small quiet" data-testid="item-count">Item {index + 1} of {sprint.items.length}</p>
+            <p class="question" data-testid="question">{item.question}</p>
+          </div>
+          <div>
+            <p class="clock" data-testid="countdown">{left}</p>
+            <p class="state">seconds left</p>
+          </div>
+          <div class="field short">
+            <label for="sprint-answer">Answer</label>
+            <input id="sprint-answer" type="text" autocomplete="off" autoFocus value={answer} onInput={(e) => setAnswer((e.target as HTMLInputElement).value)} />
+          </div>
+          <p class="small quiet">Press Enter to submit.</p>
         </form>
       ) : null}
-      {last ? (
-        <div data-testid="last-result" aria-live="polite">
-          <p><strong>{last.outcome === "right" ? "Right" : last.outcome === "wrong" ? "Wrong" : "Time"}</strong></p>
-          <p>{last.question}</p>
-          <p>Reference value: {last.reference}</p>
-          <p>{last.method}</p>
-        </div>
-      ) : null}
       {done ? (
-        <div data-testid="sprint-summary">
-          <p>Right: {sum.right} of {sprint.items.length}</p>
+        <div class="work stack" data-testid="sprint-summary">
+          <p class="question">Right: {sum.right} of {sprint.items.length}</p>
           <p>Median time of answered items: {sum.medianMs === null ? "none answered" : `${(sum.medianMs / 1000).toFixed(1)} s`}</p>
           {renderDone(sprint)}
         </div>
