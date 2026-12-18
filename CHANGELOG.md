@@ -9,3 +9,4 @@
 - Property tests await every fast-check assertion, so a failing property fails its test. Property M2 stops just short of the tolerance edge, so floating-point rounding no longer gives a false failure (DEV-016).
 - Sprint plan: diagnostic form, skill estimates and map, spaced drills and queue; export, import and delete-all of the stored state on `#/settings` (session 3.6).
 - British spelling is checked against the en-GB dictionary, offline, in place of the list of American spellings (DEV-046, session 3.8b).
+- Review 3.9 findings fixed: cap C5 after a time cut, the data window across events, vague requests that name something, storage that fills up, the praise scan over JSX and single-quoted text, and INS-4 on given data items (session 3.9b, DEV-047 to DEV-051).
