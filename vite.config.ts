@@ -1,7 +1,7 @@
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import preact from "@preact/preset-vite";
-import { PROVIDERS } from "./src/review/providers";
+import { PROVIDERS } from "./src/review/providers.ts";
 
 // REQ-005. A meta element cannot set frame-ancestors, report-uri or sandbox (spec note N5), so it names only
 // the directives it can. Build only: the dev server needs inline script for hot reload.

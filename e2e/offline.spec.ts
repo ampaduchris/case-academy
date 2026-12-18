@@ -18,9 +18,10 @@ async function watch(page: Page) {
   });
   return { other, violations };
 }
-async function loadThenOffline(page: Page) {
+// The route is loaded while online. Once the page has loaded the browser goes offline and nothing navigates again.
+async function loadThenOffline(page: Page, route: string) {
   const log = await watch(page);
-  await page.goto("/");
+  await page.goto(`/#/${route}`);
   await page.waitForLoadState("load");
   await page.context().setOffline(true);
   return log;
@@ -28,8 +29,7 @@ async function loadThenOffline(page: Page) {
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../content/${p}`, import.meta.url), "utf8"));
 
 test("[REQ-003] [REQ-004] flow 1 offline: a practice case to its scorecard", async ({ page }) => {
-  const log = await loadThenOffline(page);
-  await page.goto("/#/practice");
+  const log = await loadThenOffline(page, "practice");
   await page.getByRole("link", { name: /Bicycle couriers/ }).click();
   for (const stage of ["Ask", "Build", "Compute", "Check", "Conclude"]) {
     await expect(page.getByRole("heading", { name: stage, exact: true })).toBeVisible();
@@ -42,8 +42,7 @@ test("[REQ-003] [REQ-004] flow 1 offline: a practice case to its scorecard", asy
 });
 
 test("[REQ-003] [REQ-004] flow 5 offline: a timed interviewer case to its scorecard", async ({ page }) => {
-  const log = await loadThenOffline(page);
-  await page.goto("/#/interview");
+  const log = await loadThenOffline(page, "interview");
   await page.getByLabel("Item").selectOption({ label: "Bicycle couriers: a second depot" });
   await page.getByRole("radio", { name: "Standard" }).check();
   await page.getByRole("checkbox", { name: "Pressure events" }).uncheck();
@@ -64,10 +63,9 @@ test("[REQ-003] [REQ-004] flow 9 offline: the diagnostic to the skill map, with 
   const dir = new URL("../content/maths/", import.meta.url);
   const families = readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")) as MathsFamily);
   const items = generateSprint(families, read("diagnostic/dx-sample-a.json").parts[3].seed);
-  const log = await loadThenOffline(page);
+  const log = await loadThenOffline(page, "plan");
   const part = (n: number) => expect(page.getByRole("heading", { name: new RegExp(`^Part ${n} of 5`) })).toBeVisible();
   const finish = () => page.getByRole("button", { name: "Finish part" }).click();
-  await page.goto("/#/plan");
   await page.getByRole("button", { name: "Start diagnostic" }).click();
   await part(1);
   await page.getByRole("textbox", { name: "Ask answer" }).fill("What is the objective, and by when?");
