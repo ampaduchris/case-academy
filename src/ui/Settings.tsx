@@ -2,6 +2,7 @@
 // Imported text is only ever rendered as text by Preact; no markup API is used (REQ-142).
 import { useState } from "preact/hooks";
 import { MAX_IMPORT_BYTES, exportFilename, exportState, parseImport, type ImportResult } from "../plan/portable";
+import { forgetAll } from "../review/key";
 import { clearAll, loadState, replaceState, storageNotice } from "./store";
 
 type Ok = Extract<ImportResult, { ok: true }>;
@@ -77,7 +78,7 @@ export function Settings() {
           {confirming ? (
             <span>
               Delete everything stored in this browser? This cannot be undone.{" "}
-              <button type="button" onClick={() => { clearAll(); setConfirming(false); bump((x) => x + 1); }}>Confirm delete</button>{" "}
+              <button type="button" onClick={() => { clearAll(); forgetAll(); setConfirming(false); bump((x) => x + 1); }}>Confirm delete</button>{" "}
               <button type="button" onClick={() => setConfirming(false)}>Cancel</button>
             </span>
           ) : (

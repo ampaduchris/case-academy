@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { KEY_STORAGE, getKey, isRemembered, loadRemembered, resetMemory, setKey, setRemember } from "../src/review/key";
+import { KEY_STORAGE, getKey, isRemembered, loadRemembered, forgetAll, SETTINGS_STORAGE, saveSettings, resetMemory, setKey, setRemember } from "../src/review/key";
 import { CANARY } from "./review-helpers";
 
 const store = new Map<string, string>();
@@ -47,6 +47,20 @@ describe("key", () => {
     setRemember(false);
     expect(store.has(KEY_STORAGE)).toBe(false);
     expect(getKey()).toBe(CANARY);
+  });
+  it("[REQ-144] [REQ-151] forgetAll clears a ticked key, the setting and page memory", () => {
+    setKey(CANARY);
+    setRemember(true);
+    saveSettings({ provider: "gemini", model: "m" });
+    expect(store.has(KEY_STORAGE)).toBe(true);
+    expect(store.has(SETTINGS_STORAGE)).toBe(true);
+    forgetAll();
+    expect(store.has(KEY_STORAGE)).toBe(false);
+    expect(store.has(SETTINGS_STORAGE)).toBe(false);
+    expect(getKey()).toBe("");
+    expect(isRemembered()).toBe(false);
+    loadRemembered();
+    expect(getKey()).toBe("");
   });
   it("[REQ-139] the export never holds a stored review key", async () => {
     const { exportState } = await import("../src/plan/portable");
