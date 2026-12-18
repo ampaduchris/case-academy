@@ -1,0 +1,15 @@
+{
+  "id": "dr-maths-big-numbers",
+  "type": "drill",
+  "origin": "original",
+  "title": "Multiply in millions",
+  "skill": "maths",
+  "instruction": "Multiply 2.5 million by 36 aloud and give the answer in millions.",
+  "model": "Method: 2.5 times 36 is the same as 36 times ten, divided by four. That is 360 divided by four, which is 90. So the answer is 90 million. I did not round.",
+  "ticks": [
+    "Method stated first",
+    "The answer given in millions",
+    "A unit said with the answer",
+    "No step skipped aloud"
+  ]
+}

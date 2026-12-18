@@ -1,0 +1,30 @@
+{
+  "id": "mf-breakeven-units",
+  "type": "maths",
+  "origin": "original",
+  "title": "Units to break even",
+  "group": "breakeven",
+  "unit": "plain",
+  "tol": 0.01,
+  "dp": 0,
+  "method": "Divide the fixed cost by the profit on one unit, which is price less variable cost.",
+  "question": "Fixed costs are £{fixed} a month. Each unit sells for £{price} and costs £{varCost} to make. How many units a month break even?",
+  "params": {
+    "fixed": {
+      "min": 12000,
+      "max": 60000,
+      "step": 6000
+    },
+    "price": {
+      "min": 20,
+      "max": 40,
+      "step": 5
+    },
+    "varCost": {
+      "min": 5,
+      "max": 15,
+      "step": 5
+    }
+  },
+  "formula": "fixed / (price - varCost)"
+}

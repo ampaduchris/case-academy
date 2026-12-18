@@ -1,0 +1,15 @@
+{
+  "id": "dr-conclude-thirty-seconds",
+  "type": "drill",
+  "origin": "original",
+  "title": "Conclude in thirty seconds",
+  "skill": "conclude",
+  "instruction": "Say your conclusion aloud in 30 seconds, with one reason, one risk and no new figures: a delivery firm asks whether to add a third van.",
+  "model": "Add the third van. The two vans are fully booked, so each late order is lost revenue. The risk is that demand dips in the quiet months, so I would hire the driver on a contract that can end. The next step is to confirm the booking figures for the last quarter.",
+  "ticks": [
+    "Answer in the first sentence",
+    "One reason",
+    "One risk",
+    "Under 30 seconds"
+  ]
+}

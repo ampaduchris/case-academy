@@ -1,0 +1,15 @@
+{
+  "id": "dr-drive-interim-summary",
+  "type": "drill",
+  "origin": "original",
+  "title": "Summarise what you know so far",
+  "skill": "drive",
+  "instruction": "Give an interim summary of three findings and the open question: sales are up 6%, costs are up 11%, and one site is closed for repairs.",
+  "model": "So far: sales are up 6%, costs are up 11%, and one site was closed. Costs are rising faster than sales, so margin is falling. The open question is how much of the cost rise comes from the closed site. Next I would ask for costs by site.",
+  "ticks": [
+    "Each finding stated with its figure",
+    "One line on what the findings mean together",
+    "One open question named",
+    "A next request tied to the open question"
+  ]
+}

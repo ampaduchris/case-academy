@@ -1,0 +1,15 @@
+{
+  "id": "dr-maths-fractions-to-percent",
+  "type": "drill",
+  "origin": "original",
+  "title": "Fractions to percentages",
+  "skill": "maths",
+  "instruction": "Convert 3/8, 5/6 and 7/12 to whole percentages aloud and say which way each was rounded.",
+  "model": "Three eighths is 37.5%, which I round up to 38%. Five sixths is 83.3%, which I round down to 83%. Seven twelfths is 58.3%, which I round down to 58%.",
+  "ticks": [
+    "All three conversions stated",
+    "A direction of rounding for each",
+    "Each result a whole percentage",
+    "Under 40 seconds"
+  ]
+}

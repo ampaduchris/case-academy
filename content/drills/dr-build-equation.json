@@ -1,0 +1,15 @@
+{
+  "id": "dr-build-equation",
+  "type": "drill",
+  "origin": "original",
+  "title": "Name the equation before any sum",
+  "skill": "build",
+  "instruction": "Give the equation for the number of pizzas sold in a city in a year, and name each part in words before you use a figure.",
+  "model": "Pizzas a year equals households, times orders per household per month, times twelve, times pizzas per order. I would add a second part for people who eat out. I would start with households, because I know that figure best.",
+  "ticks": [
+    "An equation of two to four parts",
+    "Each part named in words",
+    "No figure used before the equation is complete",
+    "A stated starting point"
+  ]
+}

@@ -2,8 +2,8 @@
   "id": "e-fuel-stations",
   "type": "estimation",
   "origin": "original",
-  "title": "Petrol stations the UK needs",
-  "prompt": "How many petrol stations does the UK need to serve its cars?",
+  "title": "Petrol stations the United Kingdom needs",
+  "prompt": "How many petrol stations does the United Kingdom need to serve its cars?",
   "clockS": 480,
   "topics": [
     {

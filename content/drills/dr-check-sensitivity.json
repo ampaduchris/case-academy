@@ -1,0 +1,15 @@
+{
+  "id": "dr-check-sensitivity",
+  "type": "drill",
+  "origin": "original",
+  "title": "Name the input that moves the answer most",
+  "skill": "check",
+  "instruction": "Name the input that moves this answer most, and say why: 2,000 customers times 12 visits times £30 a visit is £720,000 a year.",
+  "model": "Each input scales the answer one for one. In practice the one I know least moves it most: visits a year could be 6 or 18, a spread of three times. Customers and spend are probably within 20%. So I would check visits first.",
+  "ticks": [
+    "One input named",
+    "A reason based on how uncertain it is",
+    "A range given for that input",
+    "A next step to check it"
+  ]
+}

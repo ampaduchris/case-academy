@@ -1,0 +1,15 @@
+{
+  "id": "dr-ask-unit-and-time",
+  "type": "drill",
+  "origin": "original",
+  "title": "Pin down the unit and the time window",
+  "skill": "ask",
+  "instruction": "Write three questions that fix the unit, the time window and the place for this prompt: a bakery chain asks how much it can expect to earn from a loyalty card.",
+  "model": "Is earn profit or revenue? Over what period: the first year or the life of the card? Is this for all shops or for the three trial shops? Each answer changes the figure I would build.",
+  "ticks": [
+    "One question on the unit",
+    "One question on the time window",
+    "One question on the place or the scope",
+    "No question that a number in the prompt already answers"
+  ]
+}

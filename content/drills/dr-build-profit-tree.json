@@ -1,0 +1,15 @@
+{
+  "id": "dr-build-profit-tree",
+  "type": "drill",
+  "origin": "original",
+  "title": "Split profit into parts",
+  "skill": "build",
+  "instruction": "Draw profit for a gym as a tree in words, with two levels, and say which branch you would open first and why.",
+  "model": "Profit is revenue less costs. Revenue is members times fee per member. Costs are staff, rent and equipment. I would open members first, because a fall in profit usually starts with a fall in members, and the member count is the cheapest figure to ask for.",
+  "ticks": [
+    "Profit split into revenue and costs",
+    "A second level under at least one branch",
+    "Parts that do not overlap",
+    "A first branch chosen, with a reason"
+  ]
+}

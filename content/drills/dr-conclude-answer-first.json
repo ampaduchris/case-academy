@@ -1,0 +1,15 @@
+{
+  "id": "dr-conclude-answer-first",
+  "type": "drill",
+  "origin": "original",
+  "title": "Give the answer first",
+  "skill": "conclude",
+  "instruction": "Give a recommendation in four sentences, answer first: a café asks whether to open on Sundays. Sunday takings would be £900 a week and the extra costs £700 a week.",
+  "model": "Yes, open on Sundays. The extra profit is £200 a week, about £10,400 a year. The main risk is that staff will not want the shift, so I would offer it to part-time staff first. Next I would run an eight-week trial.",
+  "ticks": [
+    "The answer in the first sentence",
+    "Two or more figures that support it",
+    "One risk named",
+    "One next step named"
+  ]
+}

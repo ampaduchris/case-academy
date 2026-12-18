@@ -2,19 +2,23 @@
   "id": "au-estimation-habits",
   "type": "audio",
   "origin": "original",
-  "title": "Three habits for estimations",
+  "title": "Four habits for estimation questions",
   "chapters": [
     {
-      "title": "Say the equation first",
-      "script": "Start every estimation with the equation. Say it in one line before any number. For example: cups a day equals customers times cups per customer. The equation tells the listener where you are going."
+      "title": "Name the unit first",
+      "script": "Before you say a figure, say what you are counting and for how long. Is it cups a day, or cups a year? Is it people, or households? Say the unit aloud, then say it again with every figure you give. Most slips in estimation come from two figures that count different things. If the prompt leaves the unit open, ask. One question here saves a wrong answer ten minutes later."
     },
     {
-      "title": "Give each figure a reason",
-      "script": "Every number you assume needs a reason in the same breath. Say: I assume one café for every two thousand people, because a neighbourhood of that size supports one or two. A bare number is a guess."
+      "title": "Split the problem into parts you can know",
+      "script": "Build an equation with two to four parts, and make each part something you can reason about. Start from people, then households, then how often each buys. Say the equation before you use any figure. Then say which part you will work out first, and why. Pick the part you know best, so that your first figure is one you can defend."
     },
     {
-      "title": "Check against an outside figure",
-      "script": "Finish with a second route to the answer. Work from the supply side if you started from the demand side. Say how far apart the two results are, and which input moves the answer most."
+      "title": "Round on purpose",
+      "script": "Round early, and say which way you rounded. Seventy thousand people becomes seventy thousand, not sixty-eight thousand and a bit. When you round up on one part, try to round down on another, so the errors cancel. Say it aloud: I rounded that one up, so I will round the next one down. Rounding stated aloud is a method. Rounding hidden is a risk."
+    },
+    {
+      "title": "Check with a second route",
+      "script": "When you reach a figure, test it with a second route that does not reuse your first. If you built from people, check from shops. If you built from sales, check from capacity. Say both results, say how far apart they are as a percentage, and say which input would move the answer most. Close with the figure and the range, not the figure alone."
     }
   ]
 }

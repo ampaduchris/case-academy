@@ -1,0 +1,25 @@
+{
+  "id": "mf-rate-per-hour",
+  "type": "maths",
+  "origin": "original",
+  "title": "Output per hour",
+  "group": "rates",
+  "unit": "plain",
+  "tol": 0.01,
+  "dp": 1,
+  "method": "Divide the total output by the hours worked.",
+  "question": "A packing line fills {units} boxes in {hours} hours. How many boxes is that an hour?",
+  "params": {
+    "units": {
+      "min": 120,
+      "max": 960,
+      "step": 120
+    },
+    "hours": {
+      "min": 2,
+      "max": 8,
+      "step": 1
+    }
+  },
+  "formula": "units / hours"
+}

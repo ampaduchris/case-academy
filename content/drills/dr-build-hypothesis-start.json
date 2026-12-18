@@ -1,0 +1,15 @@
+{
+  "id": "dr-build-hypothesis-start",
+  "type": "drill",
+  "origin": "original",
+  "title": "Hypothesis and first move",
+  "skill": "build",
+  "instruction": "State a hypothesis and your first move for this prompt: a bus company's revenue fell 8% in a year.",
+  "model": "My hypothesis is that fewer people ride, not that fares fell. I would start with passenger numbers by route for the last two years, then check the average fare. If passengers are flat, I move to fares.",
+  "ticks": [
+    "A hypothesis stated before the analysis",
+    "A first move that names the data",
+    "A way to move on if the hypothesis is wrong",
+    "Under 30 seconds"
+  ]
+}

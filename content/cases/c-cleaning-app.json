@@ -5,7 +5,7 @@
   "title": "Home cleaning app: is the market big enough?",
   "family": "market-entry",
   "interviewerLed": false,
-  "prompt": "Our client cleans offices and wants to launch an app for booking home cleaners across the UK. Its board wants £30 million of revenue within five years. Is the market big enough?",
+  "prompt": "Our client cleans offices and wants to launch an app for booking home cleaners across the United Kingdom. Its board wants £30 million of revenue within five years. Is the market big enough?",
   "objective": "Decide whether £30 million of revenue in five years is a realistic goal.",
   "clockS": 1500,
   "topics": [
@@ -35,7 +35,7 @@
         "scope",
         "where"
       ],
-      "answer": "The whole of the UK, homes only."
+      "answer": "The whole of the United Kingdom, homes only."
     }
   ],
   "data": [

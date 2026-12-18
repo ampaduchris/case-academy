@@ -1,0 +1,35 @@
+{
+  "id": "mf-weighted-average",
+  "type": "maths",
+  "origin": "original",
+  "title": "Average price across two groups",
+  "group": "averages",
+  "unit": "plain",
+  "tol": 0.01,
+  "dp": 2,
+  "method": "Add the two revenues, then divide by the total number of customers.",
+  "question": "{n1} customers pay £{p1} each and {n2} customers pay £{p2} each. What is the average price paid, in pounds?",
+  "params": {
+    "n1": {
+      "min": 20,
+      "max": 80,
+      "step": 20
+    },
+    "p1": {
+      "min": 10,
+      "max": 30,
+      "step": 10
+    },
+    "n2": {
+      "min": 20,
+      "max": 80,
+      "step": 20
+    },
+    "p2": {
+      "min": 40,
+      "max": 60,
+      "step": 10
+    }
+  },
+  "formula": "(n1 * p1 + n2 * p2) / (n1 + n2)"
+}

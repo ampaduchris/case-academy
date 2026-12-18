@@ -1,0 +1,25 @@
+{
+  "id": "mf-capacity-utilisation",
+  "type": "maths",
+  "origin": "original",
+  "title": "Share of capacity used",
+  "group": "utilisation",
+  "unit": "percent",
+  "tol": 0.01,
+  "dp": 0,
+  "method": "Divide the places used by the places available, then multiply by 100.",
+  "question": "A hall has {capacity} seats and {used} are sold. What percentage of seats is sold?",
+  "params": {
+    "capacity": {
+      "min": 100,
+      "max": 400,
+      "step": 100
+    },
+    "used": {
+      "min": 20,
+      "max": 80,
+      "step": 20
+    }
+  },
+  "formula": "used / capacity * 100"
+}

@@ -6,15 +6,19 @@
   "chapters": [
     {
       "title": "What the chart shows",
-      "script": "Begin with the headline: say what moved, by how much and over what period. Use two or three figures. Do not read every bar."
+      "script": "Begin with the headline: say what moved, by how much and over what period. Use two or three figures. Do not read every bar. If the chart has a title and an axis, say what the axis measures before you give a figure. A listener who cannot see the chart should still know what moved."
     },
     {
       "title": "What it implies",
-      "script": "Say what the pattern means for the decision in front of you. Join two data points if you can, for example a fall in one line against a rise in another."
+      "script": "Say what the pattern means for the decision in front of you. Join two data points if you can, for example a fall in one line against a rise in another. A finding without a meaning is only a description. After each finding, say: that means, and finish the sentence."
+    },
+    {
+      "title": "What to watch for",
+      "script": "Check the axis before you speak. A bar chart that starts above zero makes a small gap look large. Check whether the figures are totals or shares, and whether the periods are equal. If you spot a trap, say so in one line, then carry on. Naming the trap is a sign you read the chart, not only the headline."
     },
     {
       "title": "What you would ask for next",
-      "script": "Close with the next request, tied to your hypothesis. Name the quantity you want, not just more data."
+      "script": "Close with the next request, tied to your hypothesis. Name the quantity you want, not just more data. For example: weekly sales by product for the last eight weeks, so that I can see which product drove the fall. Give the reason in the same breath, and then stop."
     }
   ]
 }

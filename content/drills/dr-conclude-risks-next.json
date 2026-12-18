@@ -1,0 +1,15 @@
+{
+  "id": "dr-conclude-risks-next",
+  "type": "drill",
+  "origin": "original",
+  "title": "Recommendation, risks and next steps",
+  "skill": "conclude",
+  "instruction": "End this case with a recommendation, two risks and one next step: a toy shop weighs a move to a larger unit at twice the rent.",
+  "model": "I recommend staying put for now. Moving doubles rent, and sales would need to rise by more than the extra rent to justify it. Two risks: sales may not rise, and the move costs a month of closed trading. Next, measure how many customers leave without buying because the shop is full.",
+  "ticks": [
+    "A recommendation first",
+    "Two risks",
+    "One next step",
+    "No new analysis in the conclusion"
+  ]
+}

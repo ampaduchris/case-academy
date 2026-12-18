@@ -1,0 +1,25 @@
+{
+  "id": "mf-price-after-discount",
+  "type": "maths",
+  "origin": "original",
+  "title": "Price after a discount",
+  "group": "discounts",
+  "unit": "plain",
+  "tol": 0.01,
+  "dp": 0,
+  "method": "Take the discount off 100, multiply by the price, then divide by 100.",
+  "question": "A jacket costs £{price} and is cut by {discPct}%. What is the new price, in pounds?",
+  "params": {
+    "price": {
+      "min": 40,
+      "max": 400,
+      "step": 10
+    },
+    "discPct": {
+      "min": 10,
+      "max": 50,
+      "step": 10
+    }
+  },
+  "formula": "price * (100 - discPct) / 100"
+}

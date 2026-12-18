@@ -1,0 +1,15 @@
+{
+  "id": "dr-compute-rounding",
+  "type": "drill",
+  "origin": "original",
+  "title": "Split a total, then say how you rounded",
+  "skill": "compute",
+  "instruction": "Say aloud how you would split £1.2 million across 7 sites. Give the result, say which way you rounded and say by how much.",
+  "model": "Method: divide £1,200,000 by seven. Seven goes into 12 once with five left, so it is a little over £171,000 per site. I rounded down to £171,000. The true figure is about £430 higher, which is under 0.3%.",
+  "ticks": [
+    "Method stated before the first figure",
+    "A unit on every figure",
+    "A stated direction of rounding",
+    "The size of the rounding error"
+  ]
+}

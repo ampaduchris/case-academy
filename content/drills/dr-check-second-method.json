@@ -1,0 +1,15 @@
+{
+  "id": "dr-check-second-method",
+  "type": "drill",
+  "origin": "original",
+  "title": "Check with a second route",
+  "skill": "check",
+  "instruction": "Give a second method, with figures, to check this estimate: a town of 60,000 people buys 30,000 takeaway sandwiches a week.",
+  "model": "Second route from the shops: 40 outlets selling about 110 sandwiches a day is 4,400 a day, and times seven that is 30,800 a week. That is 2.7% above my estimate, so the two agree.",
+  "ticks": [
+    "A second method that does not reuse the first",
+    "Figures in the second method",
+    "The two results compared with a gap",
+    "A one-line conclusion about the estimate"
+  ]
+}

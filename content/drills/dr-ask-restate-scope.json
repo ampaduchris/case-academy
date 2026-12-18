@@ -1,0 +1,15 @@
+{
+  "id": "dr-ask-restate-scope",
+  "type": "drill",
+  "origin": "original",
+  "title": "Restate, then fix the scope",
+  "skill": "ask",
+  "instruction": "Restate this prompt in one line, then ask the one question that fixes its scope: a council asks whether to open a second recycling centre.",
+  "model": "Restate: should the council open a second recycling centre. Does the decision rest on cost to the council, on the amount recycled, or on convenience for residents? That one question fixes what I measure.",
+  "ticks": [
+    "A restate in one line",
+    "One question about the objective or the measure",
+    "The question changes the analysis",
+    "Under 45 seconds"
+  ]
+}
