@@ -56,6 +56,9 @@ test("[REQ-120] [REQ-121] [REQ-123] [REQ-136] flow 9: diagnostic to skill map, p
     await expect(page.getByTestId("item-count")).toHaveText(`Item ${i + 1} of 10`);
     await expect(page.getByTestId("question")).toHaveText(items[i]!.question);
     await page.getByRole("textbox", { name: "Answer" }).fill(String(items[i]!.reference));
+    // REQ-195: nothing that runs after the answer is typed takes focus from the field
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))));
+    await expect(page.getByRole("textbox", { name: "Answer" })).toBeFocused();
     await page.keyboard.press("Enter");
   }
   await expect(page.getByTestId("sprint-summary")).toContainText("Right: 10 of 10");
