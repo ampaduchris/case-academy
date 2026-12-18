@@ -1,5 +1,5 @@
 // Practice mode screens (spec section 6) and the page shell. Styled to DESIGN.md by session 3.9f (closes DEV-018).
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { rangeVerdict } from "../maths/estimation";
 import { score } from "../scorer";
@@ -29,6 +29,9 @@ import { Plan } from "./Plan";
 import { Settings } from "./Settings";
 import { Rubric } from "./Rubric";
 import { Sources } from "./Sources";
+import { Dictate } from "./Dictate";
+import { ClockAnnouncer, SAY } from "./announce";
+import { Live, focusEl, focusHeading, useAnnouncer, useOnChange } from "./Live";
 
 const GROUP_TITLES = { case: "Cases", estimation: "Estimations", chart: "Chart sets", audio: "Audio episodes" } as const;
 
@@ -80,11 +83,10 @@ export function App() {
   const hash = useHash();
   const route = routeOf(hash);
   useEffect(() => {
-    // Move focus to the new route's heading, but not on first load.
+    // Move focus to the new screen's heading, but not on first load (REQ-195).
     if (first.current) { first.current = false; return; }
-    const h = document.querySelector("main h1") as HTMLElement | null;
-    if (h) { h.tabIndex = -1; h.focus(); }
-  }, [route]);
+    focusHeading();
+  }, [hash]);
   return (
     <div class="shell">
       <header class="top">
@@ -179,6 +181,8 @@ function PracticeCase({ item }: { item: ContentItem }) {
   const stage = STAGES[step]!;
   const answer = answers[stage] ?? "";
   const last = step === STAGES.length - 1;
+  const stageHead = useRef<HTMLHeadingElement>(null);
+  useOnChange(step, () => focusEl(stageHead.current));
 
   const next = () => {
     if (!last) {
@@ -223,7 +227,7 @@ function PracticeCase({ item }: { item: ContentItem }) {
           <div class="stack"><Shown text={item.prompt ?? ""} item={item} /></div>
           <section class="stack">
             <div>
-              <h3>{stage}</h3>
+              <h3 ref={stageHead}>{stage}</h3>
               <p class="small quiet">Stage {step + 1} of {STAGES.length}</p>
             </div>
             <div class="field">
@@ -238,6 +242,7 @@ function PracticeCase({ item }: { item: ContentItem }) {
             <div class="actions">
               <button type="button" disabled={!canShowKey(answer)} onClick={() => setKeyShown(true)}>Show worked key</button>
               <button type="button" class="primary" onClick={next}>{last ? "Finish and score" : "Next stage"}</button>
+              <Dictate key={stage} value={answer} onText={(v) => setAnswers({ ...answers, [stage]: v })} />
             </div>
           </section>
           {keyShown ? (
@@ -263,17 +268,29 @@ function Estimation({ item }: { item: ContentItem }) {
   const [figure, setFigure] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [gaveUp, setGaveUp] = useState(false);
+  const [said, say] = useAnnouncer();
+  const clockAt = useRef({ startedAt: 0, now: 0 });
+  clockAt.current = { startedAt, now };
+  const announcer = useRef<ClockAnnouncer | null>(null);
 
   useEffect(() => {
     if (!depth || submitted || gaveUp) return;
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, [depth, submitted, gaveUp]);
+  // REQ-197: one minute left and time up, each once, never every second
+  useEffect(() => {
+    const m = announcer.current?.read();
+    if (m) say(m);
+  }, [now]);
 
   const choose = (d: DepthId) => {
+    const t = Date.now();
     setDepth(d);
-    setStartedAt(Date.now());
-    setNow(Date.now());
+    setStartedAt(t);
+    setNow(t);
+    clockAt.current = { startedAt: t, now: t };
+    announcer.current = new ClockAnnouncer(DEPTHS.find((x) => x.id === d)!.seconds, () => clockAt.current.now - clockAt.current.startedAt);
   };
   const seconds = depth ? DEPTHS.find((d) => d.id === depth)!.seconds : 0;
   const left = depth ? seconds - Math.floor((now - startedAt) / 1000) : 0;
@@ -289,6 +306,7 @@ function Estimation({ item }: { item: ContentItem }) {
       id: attempt.id, itemId: item.id, type: "estimation", at: Date.now(),
       detail: { depth, figure: gave ? null : figure, gaveUp: gave },
     });
+    announcer.current = null;
     if (gave) setGaveUp(true);
     else setSubmitted(true);
   };
@@ -302,6 +320,7 @@ function Estimation({ item }: { item: ContentItem }) {
       <ItemHead item={item} />
       <div class="split">
         <div class="side stick stack">
+          <Live messages={said} />
           {depth && !gaveUp ? (
             <div>
               <p class={late || (zero && !submitted) ? "clock late" : "clock"} data-testid="countdown">{left > 0 ? clock(left) : "Time up"}</p>
@@ -331,6 +350,7 @@ function Estimation({ item }: { item: ContentItem }) {
                   value={answers[s as Stage] ?? ""}
                   onInput={(e) => setAnswers({ ...answers, [s]: (e.target as HTMLTextAreaElement).value })}
                 />
+                {reveal ? null : <div class="actions"><Dictate value={answers[s as Stage] ?? ""} onText={(v) => setAnswers({ ...answers, [s]: v })} /></div>}
               </div>
             ))}
             <div class="field short">

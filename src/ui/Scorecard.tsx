@@ -1,10 +1,11 @@
 // The scorecard (DESIGN.md 4.3, 4.4, 5.1): the candidate's transcript with the words each rule matched marked,
 // one row per dimension with its rule text, the notes, the pressure events and three fixes.
-import { useState } from "preact/hooks";
+import { useEffect, useState } from "preact/hooks";
 import type { Attempt, Dimension, Scorecard } from "../scorer";
 import { RULE_TABLE } from "../scorer/rules";
 import { DIM_NAMES, MarkedTranscript, eventName } from "./mark";
 import { ReviewPanel } from "./ReviewPanel";
+import { focusHeading } from "./Live";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const sentence = (s: string) => `${cap(s)}${/[.!?]$/.test(s) ? "" : "."}`;
@@ -26,6 +27,8 @@ export function ScorecardView({
   events?: { type: string; t: number; recovery: string }[];
 }) {
   const [only, setOnly] = useState<Dimension | null>(null);
+  // REQ-195: the scorecard is a new screen, so focus starts at its heading
+  useEffect(() => { focusHeading(); }, []);
   const live = Object.entries(card.scores).filter(([, v]) => v !== null) as [Dimension, number][];
   return (
     <>
