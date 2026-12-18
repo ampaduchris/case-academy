@@ -1,0 +1,15 @@
+{
+  "id": "dr-maths-fraction-method",
+  "type": "drill",
+  "origin": "original",
+  "title": "Use a fraction for a percentage",
+  "skill": "maths",
+  "instruction": "Say aloud how to find 12.5% of £96,000 using a fraction.",
+  "model": "Method: 12.5% is one eighth. £96,000 divided by eight is £12,000. I did not round.",
+  "ticks": [
+    "The percentage turned into a fraction",
+    "The method said before the sum",
+    "The unit said with the result",
+    "No written working"
+  ]
+}

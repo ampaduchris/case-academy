@@ -1,0 +1,15 @@
+{
+  "id": "dr-insight-so-what",
+  "type": "drill",
+  "origin": "original",
+  "title": "Say what a finding means",
+  "skill": "insight",
+  "instruction": "Give two findings and what each means: weekly unit sales fell from 400 to 340 over four weeks, and the price stayed at £10.",
+  "model": "Units fell by 60, which is 15%. With the price flat, weekly revenue fell from £4,000 to £3,400, which is £600 a week. That means the fall is demand, not price, so I would look at what changed in demand.",
+  "ticks": [
+    "Each finding stated with a figure",
+    "An implication after each finding",
+    "The price effect ruled in or out",
+    "A next question"
+  ]
+}

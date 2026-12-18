@@ -1,0 +1,25 @@
+{
+  "id": "mf-reverse-percentage",
+  "type": "maths",
+  "origin": "original",
+  "title": "Original price before a rise",
+  "group": "discounts",
+  "unit": "plain",
+  "tol": 0.01,
+  "dp": 1,
+  "method": "Divide the new price by 100 plus the rise, then multiply by 100.",
+  "question": "After a {risePct}% rise a ticket costs £{newPrice}. What did it cost before the rise, in pounds?",
+  "params": {
+    "newPrice": {
+      "min": 110,
+      "max": 330,
+      "step": 10
+    },
+    "risePct": {
+      "min": 10,
+      "max": 50,
+      "step": 10
+    }
+  },
+  "formula": "newPrice * 100 / (100 + risePct)"
+}

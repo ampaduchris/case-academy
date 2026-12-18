@@ -1,0 +1,15 @@
+{
+  "id": "dr-insight-benchmark",
+  "type": "drill",
+  "origin": "original",
+  "title": "Set a figure against a benchmark",
+  "skill": "insight",
+  "instruction": "Compare the figure with its benchmark and say what it implies: patients wait 34 minutes against a target of 20.",
+  "model": "Patients wait 14 minutes over target, which is 70% above it. That means the clinic misses its target by a wide margin, so I would ask whether the wait is spread evenly or driven by a few busy hours.",
+  "ticks": [
+    "The gap in minutes",
+    "The gap as a percentage of the target",
+    "An implication",
+    "A next request"
+  ]
+}

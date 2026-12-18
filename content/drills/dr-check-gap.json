@@ -1,0 +1,15 @@
+{
+  "id": "dr-check-gap",
+  "type": "drill",
+  "origin": "original",
+  "title": "Say how far apart two results are",
+  "skill": "check",
+  "instruction": "State the gap between two results, £4.2 million and £3.6 million, in pounds and as a percentage, and say which figure you would use.",
+  "model": "The results differ by £0.6 million. That is 14% of the higher figure and 17% of the lower. They agree within about 15%. I would use £3.9 million, the middle, and say the range is £3.6 million to £4.2 million.",
+  "ticks": [
+    "The gap in pounds",
+    "The gap as a percentage, with its base said",
+    "A figure chosen",
+    "The range stated"
+  ]
+}

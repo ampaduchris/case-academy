@@ -1,0 +1,30 @@
+{
+  "id": "mf-output-total",
+  "type": "maths",
+  "origin": "original",
+  "title": "Total output over a month",
+  "group": "volumes",
+  "unit": "plain",
+  "tol": 0.01,
+  "dp": 0,
+  "method": "Multiply the hourly output by the hours a day, then by the days.",
+  "question": "A kitchen makes {perHour} meals an hour, runs {hours} hours a day and opens {days} days. How many meals is that in total?",
+  "params": {
+    "perHour": {
+      "min": 50,
+      "max": 250,
+      "step": 50
+    },
+    "hours": {
+      "min": 4,
+      "max": 8,
+      "step": 2
+    },
+    "days": {
+      "min": 5,
+      "max": 25,
+      "step": 5
+    }
+  },
+  "formula": "perHour * hours * days"
+}

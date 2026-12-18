@@ -1,0 +1,15 @@
+{
+  "id": "dr-drive-next-step",
+  "type": "drill",
+  "origin": "original",
+  "title": "Propose the next step yourself",
+  "skill": "drive",
+  "instruction": "Say what you would ask for next and why: footfall is flat, but spend per visit fell 12%. Do not wait to be asked.",
+  "model": "So the fall is in spend, not in visits. I would like the average items per basket and the average price per item for the last two quarters. That shows whether people buy fewer items or cheaper ones.",
+  "ticks": [
+    "A finding restated in one line",
+    "A request that names a quantity",
+    "A reason that follows from the finding",
+    "Said without a prompt"
+  ]
+}

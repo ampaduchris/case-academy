@@ -1,0 +1,25 @@
+{
+  "id": "mf-growth-next-year",
+  "type": "maths",
+  "origin": "original",
+  "title": "Revenue after one year of growth",
+  "group": "growth",
+  "unit": "plain",
+  "tol": 0.01,
+  "dp": 0,
+  "method": "Add the growth rate to 100, multiply by revenue, then divide by 100.",
+  "question": "Revenue is £{revenue}k and grows {growthPct}% in a year. What is next year's revenue, in £k?",
+  "params": {
+    "revenue": {
+      "min": 100,
+      "max": 900,
+      "step": 100
+    },
+    "growthPct": {
+      "min": 5,
+      "max": 30,
+      "step": 5
+    }
+  },
+  "formula": "revenue * (100 + growthPct) / 100"
+}

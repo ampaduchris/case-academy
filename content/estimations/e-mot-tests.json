@@ -2,8 +2,8 @@
   "id": "e-mot-tests",
   "type": "estimation",
   "origin": "original",
-  "title": "Car MOT tests in a year",
-  "prompt": "How many car MOT tests are carried out in the UK in a year?",
+  "title": "Car Ministry of Transport (MOT) tests in a year",
+  "prompt": "How many car MOT tests are carried out in the United Kingdom in a year?",
   "clockS": 480,
   "topics": [
     {

@@ -1,0 +1,38 @@
+# Names that must not appear in content/, src/ or docs/ (spec REQ-186).
+# One name a line. Matching ignores case and needs whole words.
+# Consulting firms
+McKinsey
+Boston Consulting Group
+BCG
+Bain & Company
+Bain
+Deloitte
+Accenture
+KPMG
+PwC
+PricewaterhouseCoopers
+Ernst & Young
+Oliver Wyman
+Kearney
+Roland Berger
+Booz Allen
+Capgemini
+Monitor Deloitte
+L.E.K. Consulting
+Simon-Kucher
+Strategy&
+# Casebooks, courses and coaching products
+Case in Point
+Cracking the Case Interview
+Case Interview Secrets
+Look Over My Shoulder
+PrepLounge
+RocketBlocks
+Management Consulted
+CaseCoach
+Hacking the Case Interview
+# Real people
+Victor Cheng
+Marc Cosentino
+Marvin Bower
+Michael Porter

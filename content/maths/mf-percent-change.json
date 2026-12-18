@@ -1,0 +1,25 @@
+{
+  "id": "mf-percent-change",
+  "type": "maths",
+  "origin": "original",
+  "title": "Percentage change between two figures",
+  "group": "growth",
+  "unit": "percent",
+  "tol": 0.02,
+  "dp": 1,
+  "method": "Take the new figure from the old, divide by the old, then multiply by 100.",
+  "question": "Weekly sales rise from £{oldSales}k to £{newSales}k. What is the percentage change?",
+  "params": {
+    "oldSales": {
+      "min": 100,
+      "max": 200,
+      "step": 20
+    },
+    "newSales": {
+      "min": 220,
+      "max": 300,
+      "step": 20
+    }
+  },
+  "formula": "(newSales - oldSales) / oldSales * 100"
+}

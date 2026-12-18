@@ -1,0 +1,15 @@
+{
+  "id": "dr-compute-units",
+  "type": "drill",
+  "origin": "original",
+  "title": "Carry the units through a product",
+  "skill": "compute",
+  "instruction": "Say aloud the yearly revenue for 35,000 customers who visit 4.2 times a year and spend £18 a visit. Say the unit after every figure.",
+  "model": "Method: customers, times visits, times spend. 35,000 customers times 4.2 visits is 147,000 visits. 147,000 visits times £18 a visit is £2,646,000. I would say about £2.6 million a year, rounded down.",
+  "ticks": [
+    "Method stated first",
+    "A unit said after each figure",
+    "Each product said aloud",
+    "A final figure rounded and stated as rounded"
+  ]
+}

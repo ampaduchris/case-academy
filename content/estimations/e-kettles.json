@@ -2,8 +2,8 @@
   "id": "e-kettles",
   "type": "estimation",
   "origin": "original",
-  "title": "Kettles sold in the UK",
-  "prompt": "How many kettles are sold in the UK in a year?",
+  "title": "Kettles sold in the United Kingdom",
+  "prompt": "How many kettles are sold in the United Kingdom in a year?",
   "clockS": 480,
   "topics": [
     {

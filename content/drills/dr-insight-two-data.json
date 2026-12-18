@@ -1,0 +1,15 @@
+{
+  "id": "dr-insight-two-data",
+  "type": "drill",
+  "origin": "original",
+  "title": "Join two pieces of data",
+  "skill": "insight",
+  "instruction": "Combine these two findings in one sentence and say what follows: revenue rose 10% and customers fell 5%.",
+  "model": "Revenue is up 10% while customers are down 5%, so spend per customer rose about 16%. Revenue growth comes from higher spend, not more customers, which is fragile if those customers leave.",
+  "ticks": [
+    "Both findings in one sentence",
+    "A figure that comes from joining them",
+    "A so-what that follows from the join",
+    "A risk or next step"
+  ]
+}

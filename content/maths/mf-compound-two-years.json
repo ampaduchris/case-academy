@@ -1,0 +1,25 @@
+{
+  "id": "mf-compound-two-years",
+  "type": "maths",
+  "origin": "original",
+  "title": "Two years of compound growth",
+  "group": "growth",
+  "unit": "plain",
+  "tol": 0.01,
+  "dp": 0,
+  "method": "Apply the growth rate once, then apply it again to the new figure.",
+  "question": "A user base of {start}k grows {growthPct}% a year for two years. How many users are there at the end, in thousands?",
+  "params": {
+    "start": {
+      "min": 100,
+      "max": 500,
+      "step": 100
+    },
+    "growthPct": {
+      "min": 10,
+      "max": 20,
+      "step": 10
+    }
+  },
+  "formula": "start * (100 + growthPct) * (100 + growthPct) / 10000"
+}

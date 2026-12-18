@@ -2,8 +2,8 @@
   "id": "e-toothbrush-heads",
   "type": "estimation",
   "origin": "original",
-  "title": "Toothbrush heads in the UK",
-  "prompt": "How many toothbrushes and electric brush heads do people in the UK buy in a year?",
+  "title": "Toothbrush heads in the United Kingdom",
+  "prompt": "How many toothbrushes and electric brush heads do people in the United Kingdom buy in a year?",
   "clockS": 480,
   "topics": [
     {
@@ -24,7 +24,7 @@
         "everyone",
         "who buys"
       ],
-      "answer": "Everyone living in the UK, of any age."
+      "answer": "Everyone living in the United Kingdom, of any age."
     },
     {
       "id": "t-year",

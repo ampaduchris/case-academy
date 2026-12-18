@@ -1,0 +1,15 @@
+{
+  "id": "dr-drive-named-request",
+  "type": "drill",
+  "origin": "original",
+  "title": "Turn a vague request into a named one",
+  "skill": "drive",
+  "instruction": "Rewrite these three requests so each names a quantity, a period and a unit: Can I see the costs? Do you have numbers on customers? What about competitors?",
+  "model": "Weekly staff cost in pounds for the last 12 weeks. The number of active customers at the start and the end of last year. The shelf price of the two nearest competitors for the same product.",
+  "ticks": [
+    "Each request names a quantity",
+    "Each request names a period or a scope",
+    "Each request names a unit",
+    "No request asks for everything"
+  ]
+}
