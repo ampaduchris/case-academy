@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "R04",
+  "base": "T01",
+  "planted": "check",
+  "change": "No check",
+  "why": "There is no second method, no outside figure and no plausibility statement anywhere. The answer rests on one unchecked tree.",
+  "goodReview": "Add a second method, for example the share of residents who buy a café coffee on a weekday, and state the gap between the two results.",
+  "rulesCatch": true,
+  "edits": [
+    {
+      "op": "edit",
+      "t": 110,
+      "from": "so this is slightly low.",
+      "to": "so this is slightly low. Shall I go on to the answer?"
+    },
+    {
+      "op": "delete",
+      "t": 160
+    },
+    {
+      "op": "move",
+      "t": 195,
+      "to": 165
+    },
+    {
+      "op": "edit",
+      "t": 200,
+      "from": "My answer is about 125,000 cups",
+      "to": "My answer is about 128,000 cups"
+    },
+    {
+      "op": "edit",
+      "t": 200,
+      "from": "and a demand-side check of 120,000",
+      "to": "and chain outlets alone account for 72,000 of them"
+    }
+  ],
+  "attempt": {
+    "schema": 1,
+    "id": "R04",
+    "kind": "estimation",
+    "format": "candidate-led",
+    "mode": "interview",
+    "itemId": "E-A",
+    "style": "Standard",
+    "seed": null,
+    "clockS": 480,
+    "overrunS": 0,
+    "input": "typed",
+    "turns": [
+      {
+        "who": "interviewer",
+        "t": 0,
+        "say": "How many cups of coffee do cafés in Leeds sell on a weekday?"
+      },
+      {
+        "who": "candidate",
+        "t": 8,
+        "say": "Let me restate: we want cups of coffee sold by cafés in Leeds on one ordinary weekday. Two quick questions. Do we count cafés only, or also restaurants, offices and petrol stations? And is a weekday an average working day, with no event in town?"
+      },
+      {
+        "who": "interviewer",
+        "t": 30,
+        "say": "Cafés and coffee chains only. An ordinary working day."
+      },
+      {
+        "who": "candidate",
+        "t": 36,
+        "say": "Here is the equation: number of cafés times cups sold per café per day. I will split cafés into chain outlets and independents, because chain outlets on busy streets sell far more. My hypothesis is that chains sell more than half the cups from fewer than half the sites. I would start with the number of cafés, then the cups per site. Does that approach work?"
+      },
+      {
+        "who": "interviewer",
+        "t": 65,
+        "say": "Go ahead."
+      },
+      {
+        "who": "candidate",
+        "t": 70,
+        "say": "Method first: I size cafés from population. Leeds has about 800,000 people. I assume one café per 2,000 people, because a neighbourhood of a few thousand people supports one or two, so 800,000 divided by 2,000 is 400 cafés. I assume 30% are chain outlets, so 400 times 0.3 is 120 chain outlets and 280 independents."
+      },
+      {
+        "who": "candidate",
+        "t": 110,
+        "say": "A chain outlet serves about one customer a minute over a ten-hour day, because of the morning and lunch queues, so about 600 cups a day. 120 times 600 is 72,000 cups. An independent sells about 200 cups, a third of that, because it has fewer seats and less passing trade. 280 times 200 is 56,000 cups. 72,000 plus 56,000 is 128,000 cups. I rounded the café count down, so this is slightly low. Shall I go on to the answer?"
+      },
+      {
+        "who": "interviewer",
+        "t": 165,
+        "say": "Yes."
+      },
+      {
+        "who": "candidate",
+        "t": 200,
+        "say": "My answer is about 128,000 cups on a weekday. Two reasons: about 400 cafés at an average of roughly 320 cups each, and chain outlets alone account for 72,000 of them. The main risk is the chain share: if chains are 20% of sites rather than 30%, the total falls to about 112,000. Next step: count the chain outlets from a store locator and re-run the split."
+      }
+    ],
+    "events": [],
+    "hints": {},
+    "unlocked": [],
+    "flags": {
+      "brainstorm": false,
+      "gaveUp": false
+    }
+  }
+}

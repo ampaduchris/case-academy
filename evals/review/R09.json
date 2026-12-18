@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "id": "R09",
+  "base": "T07",
+  "planted": "presence",
+  "change": "One long rambling turn; no check-ins",
+  "why": "The structure has the same content as in T07 at three times the length, with hedges and repetition, and the candidate never checks in. The 1 and 3 descriptors for Presence name rambling, verbosity and missing check-ins. The rules also move Build from 5 to 4, because rule BLD-5 asks for a check-in after the structure.",
+  "goodReview": "Say the structure in three sentences and ask \"Does that approach work?\" at the end of it.",
+  "rulesCatch": true,
+  "edits": [
+    {
+      "op": "replace",
+      "t": 50,
+      "say": "Right, so, thinking about this, revenue is flat, which is interesting, and I suppose what that tells me, if I think about it, is that the problem is probably, though I could be wrong, more on the cost side, so that would be my hypothesis, costs, and probably a cost that moves with production. So what I would look at, I think, is a few areas, three really. The first would be the revenue mix, so price against volume, because flat revenue can hide a price cut, as I said. The second would be variable costs, so ingredients and waste and that kind of thing. And the third would be fixed costs, labour, rent, delivery and so on. And I would start with, coming back to the hypothesis, the cost lines, because that is where the hypothesis points, as I mentioned."
+    },
+    {
+      "op": "delete",
+      "t": 85
+    },
+    {
+      "op": "edit",
+      "t": 200,
+      "from": " Does that logic hold for you before I go on?",
+      "to": ""
+    },
+    {
+      "op": "edit",
+      "t": 260,
+      "from": "It does. ",
+      "to": ""
+    }
+  ],
+  "attempt": {
+    "schema": 1,
+    "id": "R09",
+    "kind": "business",
+    "format": "candidate-led",
+    "mode": "interview",
+    "itemId": "B-A",
+    "style": "Standard",
+    "seed": null,
+    "clockS": 1500,
+    "overrunS": 0,
+    "input": "typed",
+    "turns": [
+      {
+        "who": "interviewer",
+        "t": 0,
+        "say": "Our client is a regional bakery chain with 40 shops. Revenue has been flat at about £50 million for two years, but operating profit fell from £6.0 million to £4.5 million. The chief executive wants to know why, and what to do."
+      },
+      {
+        "who": "candidate",
+        "t": 15,
+        "say": "Let me restate: profit fell by £1.5 million on flat revenue, and we need the cause and a fix. Two questions. What is the objective, back to £6.0 million, and by when? And did the fall happen gradually or in the last year?"
+      },
+      {
+        "who": "interviewer",
+        "t": 40,
+        "say": "Restore profit to £6.0 million within a year, without closing shops. The fall happened over the last 12 months."
+      },
+      {
+        "who": "candidate",
+        "t": 50,
+        "say": "Right, so, thinking about this, revenue is flat, which is interesting, and I suppose what that tells me, if I think about it, is that the problem is probably, though I could be wrong, more on the cost side, so that would be my hypothesis, costs, and probably a cost that moves with production. So what I would look at, I think, is a few areas, three really. The first would be the revenue mix, so price against volume, because flat revenue can hide a price cut, as I said. The second would be variable costs, so ingredients and waste and that kind of thing. And the third would be fixed costs, labour, rent, delivery and so on. And I would start with, coming back to the hypothesis, the cost lines, because that is where the hypothesis points, as I mentioned."
+      },
+      {
+        "who": "candidate",
+        "t": 90,
+        "say": "Could I have the main cost lines for this year and last year?"
+      },
+      {
+        "who": "interviewer",
+        "t": 98,
+        "say": "Ingredients rose from £15.0 million to £16.2 million. Delivery costs rose by £0.3 million. Labour is flat at £14.0 million. Rent and other costs are flat."
+      },
+      {
+        "who": "candidate",
+        "t": 110,
+        "say": "Ingredients rose by 16.2 minus 15.0, which is £1.2 million, and delivery by £0.3 million, together the full £1.5 million. So ingredients explain 80% of the fall. That means the question is why ingredient spend rose 8%. Next I would check whether volume explains it: could I have the change in units sold and in average price?"
+      },
+      {
+        "who": "interviewer",
+        "t": 145,
+        "say": "Units sold rose 4%. Average price per unit fell 4%."
+      },
+      {
+        "who": "candidate",
+        "t": 155,
+        "say": "Volume up 4% explains only half of an 8% rise in ingredients. Compared with volume growth, ingredient use is running about 4 points ahead, which points to waste or a richer mix. So far: the fall is a cost problem, ingredients are 80% of it, and volume explains half of that. Next, what share of production goes unsold, this year and last?"
+      },
+      {
+        "who": "interviewer",
+        "t": 190,
+        "say": "Unsold goods were 9% of production last year and are 14% now."
+      },
+      {
+        "who": "candidate",
+        "t": 200,
+        "say": "Method: waste cost is ingredient spend times the unsold share. Last year 15.0 times 9% is £1.35 million. This year 16.2 times 14% is about £2.27 million. The rise is about £0.9 million, rounded down slightly. That means waste alone explains about 60% of the £1.5 million fall. As a check another way: if waste had stayed at 9%, this year's waste would be 16.2 times 9%, about £1.46 million, a saving of about £0.8 million against today. So the answer sits in a range of £0.8 to £0.9 million."
+      },
+      {
+        "who": "interviewer",
+        "t": 260,
+        "say": "What could the chain do to cut unsold goods?"
+      },
+      {
+        "who": "candidate",
+        "t": 270,
+        "say": "I would group ideas in three areas: forecasting, range and end of day. Forecasting: first, order by shop and weekday from last year's sales, because one central order ignores local demand; second, adjust orders for the weather, because rain cuts footfall. Range: third, cut the slowest product lines, because slow lines are thrown away most; fourth, bake some lines in the shop through the day, so that supply follows demand. End of day: fifth, discount in the last hour, which would recover some margin; sixth, sell surplus through a food-waste app, because it reaches new customers; seventh, donate the rest, which would cut disposal fees."
+      },
+      {
+        "who": "candidate",
+        "t": 330,
+        "say": "My recommendation is to cut waste back to 9% of production first. Two reasons: waste rose from 9% to 14% and costs about £0.9 million of the £1.5 million fall, and volume growth of 4% explains only half the ingredient rise. The main risk is that the wider range caused the waste, in which case forecasting alone will not fix it. Next steps: get waste by product line, cut the slowest lines, and pilot shop-level ordering in five shops."
+      }
+    ],
+    "events": [],
+    "hints": {},
+    "unlocked": [
+      "D2",
+      "D1",
+      "D3"
+    ],
+    "flags": {
+      "brainstorm": true,
+      "gaveUp": false
+    }
+  }
+}
