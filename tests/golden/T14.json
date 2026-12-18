@@ -87,8 +87,13 @@
     {
       "who": "candidate",
       "t": 115,
-      "say": "750 self-serve and 1,250 assisted. Basically self-serve is the smaller group.",
+      "say": "750 self-serve and 1,250 assisted. Basically self-serve is the smaller group. Any other numbers?",
       "durS": 4
+    },
+    {
+      "who": "interviewer",
+      "t": 125,
+      "say": "On what specifically?"
     },
     {
       "who": "interviewer",

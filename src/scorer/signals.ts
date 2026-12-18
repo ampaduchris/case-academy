@@ -1,6 +1,7 @@
 // Signal detectors (spec 8.2). Pure functions of one candidate turn, the item and the line before it.
 import { extractFigures } from "./figures";
 import { LEXICON } from "./lexicon";
+import { isVagueRequest } from "./vague";
 import { matchesAny, normalise, sentences, topicMatches, type Sent } from "./text";
 import type { ScorerItem } from "./types";
 
@@ -122,7 +123,7 @@ export function detect(say: string, ctx: DetectCtx): TurnDetection {
     if (test(LEXICON.hypothesis, s.norm)) fire("hypothesis", s);
     if (LEXICON.startMove.test(s.norm)) fire("start_move", s);
     if (request && dataHit) fire("request_precise", s);
-    if (request && !dataHit && LEXICON.vagueNoun.test(s.norm)) fire("request_vague", s);
+    if (request && !dataHit && isVagueRequest(s.norm)) fire("request_vague", s);
     if (LEXICON.reason.test(s.norm) && extractFigures(s.norm).length > 0) fire("figure_with_reason", s);
     if (MATHS.test(s.norm)) fire("maths_spoken", s);
     if (hasUnit(s.norm)) fire("units", s);

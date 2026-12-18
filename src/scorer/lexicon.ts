@@ -30,7 +30,6 @@ export const LEXICON = {
   hypothesis: [/\bmy hypothesis\b/, /\bhypothesis (?:is|would be|here)\b/, /\bi (?:would )?(?:expect|suspect)\b/, /\bi (?:hypothesi[sz]e|would guess|am guessing)\b/],
   startMove: /\b(?:i would|i will|i'll|i'd|let me|let's|we should|i can) (?:start|begin) (?:with|by|from|on)\b/,
   requestFrame: /\b(?:can i|could i|may i|do we|what|how)\b/,
-  vagueNoun: /\b(?:data|information|numbers|figures)\b/,
   reason: /\b(?:because|since|given that|assuming)\b/,
   op: "(?:times|multiplied by|divided by|over|plus|minus|[x×÷+/−]|\\s-\\s)",
   methodFirst: /\bmethod\b|\bi (?:size|calculate|compute|work out|estimate)\b|\b(?:calculate|compute|multiply|divide)\b|\bequation\b|\bformula\b|\btimes\b|\bplus\b|\bminus\b/,

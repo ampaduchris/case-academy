@@ -1,5 +1,6 @@
 // One pass over an attempt: signals, figures, stage evidence and the counts the rule tables read.
 import { countIdeas, type IdeaCount } from "./create";
+import { zeroTime } from "./clock";
 import { extractFigures, sameFigure, type Figure } from "./figures";
 import { LEXICON, PARAMS } from "./lexicon";
 import { findStatements, sameWithin } from "./maths";
@@ -147,6 +148,7 @@ export function analyse(attempt: Attempt, item: ScorerItem): Analysis {
     return extractFigures(text).length > 0;
   };
   let dataGiven = false;
+  const givenAt = new Map<number, number>(); // data item index -> turn index it was given at
   let prevPrevWasData = false;
   const challengeUsed = new Set<number>();
 
@@ -174,8 +176,20 @@ export function analyse(attempt: Attempt, item: ScorerItem): Analysis {
 
     let dataTurn = false;
     if (!cand) {
-      windowOpen.open = interviewerGivesData(turn, i);
-      if (windowOpen.open) dataGiven = true;
+      // the window stays open across interviewer turns that give no data (spec 8.4, REQ-086)
+      if (interviewerGivesData(turn, i)) {
+        windowOpen.open = true;
+        dataGiven = true;
+        const text = normalise(turn.say);
+        // candidate-led: the item's own text is given. Interviewer-led: the scripted line carries the item's figures.
+        const said = attempt.format === "interviewer-led" ? extractFigures(text) : [];
+        dataTexts.forEach((d, k) => {
+          if (givenAt.has(k)) return;
+          const own = d && text.includes(d);
+          const shares = said.length > 0 && figureSet([item.data[k]!.text]).some((x) => said.some((f) => sameFigure(x.value, f.value) && x.percent === f.percent));
+          if (own || shares) givenAt.set(k, i);
+        });
+      }
     } else if (windowOpen.open) {
       dataTurn = true;
       if (det.signals.request_precise || det.signals.request_vague) windowOpen.open = false;
@@ -304,10 +318,10 @@ export function analyse(attempt: Attempt, item: ScorerItem): Analysis {
   // ---- insight ----
   const soWhat = cands.filter((c) => hasSig(c, "so_what"));
   const dataFigures = item.data.map((d) => extractFigures(normalise(d.text)));
+  // INS-4 (GATE 3.9-C): two data items given before the turn, each matched by a different figure of the turn
   const soWhatTwoItems = soWhat.some((c) => {
-    const hit = new Set<number>();
-    for (const f of c.figures) dataFigures.forEach((df, k) => df.some((x) => sameFigure(x.value, f.value) && x.percent === f.percent) && hit.add(k));
-    return hit.size >= 2;
+    const matches = c.figures.map((f) => [...givenAt].filter(([k, at]) => at < c.i && dataFigures[k]!.some((x) => sameFigure(x.value, f.value) && x.percent === f.percent)).map(([k]) => k));
+    return matches.some((a, x) => a.some((ka) => matches.some((b, y) => y !== x && b.some((kb) => kb !== ka))));
   });
 
   // ---- create ----
@@ -344,7 +358,7 @@ export function analyse(attempt: Attempt, item: ScorerItem): Analysis {
   }
 
   const firstRec = recTurns[0];
-  const recAfterClock = !firstRec || firstRec.turn.t > attempt.clockS;
+  const recAfterClock = !firstRec || firstRec.turn.t > zeroTime(attempt.clockS, attempt.events);
 
   return {
     attempt, item, infos, cands, promptT, stepAways,

@@ -33,7 +33,10 @@ test("[REQ-020] [REQ-025] [REQ-026] [REQ-030] [REQ-031] [REQ-032] [REQ-034] [REQ
   await setup(page, { seed: "123" });
   await expect(page.getByTestId("clock")).toHaveText("25:00");
   await expect(page.locator("body")).not.toContainText(DEMAND);
-  expect(await page.content()).not.toContain("60 deliveries a day");
+  const html = await page.content();
+  const locked = (JSON.parse(readFileSync("content/cases/c-bike-courier.json", "utf8")).data as { text: string }[]).map((d) => d.text);
+  expect(locked.length).toBeGreaterThan(1);
+  for (const text of locked) expect(html, text).not.toContain(text);
   await send(page, "What is the objective of the second depot?");
   await expect(transcript(page)).toContainText("Raise annual profit");
   await expect(page.getByRole("textbox", { name: "Your turn" })).toHaveValue("");
