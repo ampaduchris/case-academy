@@ -19,7 +19,8 @@ export function clean(s: string): string {
     .replace(/\blike,/g, " ")
     .replace(/\s+,/g, ",")
     .replace(/,(?:\s*,)+/g, ",")
-    .replace(/(^|[.!?]\s*),\s*/g, "$1")
+    .replace(/^,\s*/, "")
+    .replace(/([.!?])\s*,\s*/g, "$1 ")
     .replace(/\s+/g, " ")
     .trim();
 }

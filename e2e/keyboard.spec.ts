@@ -151,6 +151,8 @@ test("[REQ-195] flow 9 by keyboard: the diagnostic to the skill map", async ({ p
     await page.keyboard.press("Enter");
   }
   await expect(page.getByTestId("sprint-summary")).toContainText("Right: 10 of 10");
+  // REQ-195: focus goes to the summary when the sprint ends; Tab from there, not from where focus was a moment ago
+  await expect(page.getByTestId("sprint-summary").locator("p.question")).toBeFocused();
   await finishPart();
   await part(5);
   await typeInto(page, page.getByRole("textbox", { name: "Conclude answer" }), "Recommend capping discounts, because margin fell 18,000 while volume rose.");

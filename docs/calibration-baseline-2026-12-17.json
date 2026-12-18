@@ -1,6 +1,6 @@
 {
  "format": 1,
- "scorerVersion": "1.0.2",
+ "scorerVersion": "1.0.3",
  "lexiconVersion": "1.1.0",
  "holdoutSeen": true,
  "summary": {

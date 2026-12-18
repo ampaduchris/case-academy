@@ -8,7 +8,7 @@ export interface Statement {
 
 const TOKEN = new RegExp(
   [
-    "(?<num>[£$€]?\\d[\\d,]*(?:\\.\\d+)?)(?:\\s?(?<big>thousand|million|billion)(?![a-z])|(?<small>k|bn|m)(?![a-z]))?(?<pct>%)?",
+    "(?<num>[£$€]?\\d+(?:,\\d+)*(?:\\.\\d+)?)(?:\\s?(?<big>thousand|million|billion)(?![a-z])|(?<small>k|bn|m)(?![a-z]))?(?<pct>%)?",
     "(?<op>\\btimes\\b|\\bmultiplied by\\b|\\bdivided by\\b|\\bover\\b|\\bplus\\b|\\bminus\\b|[×÷+/−]|\\s-\\s)",
     "(?<x>\\bx\\b)",
     "(?<eq>\\bis\\b|\\bequals?\\b|=|\\bgives\\b|\\bcomes to\\b|\\bmakes\\b|which is|that is)",

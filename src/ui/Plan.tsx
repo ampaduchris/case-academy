@@ -240,9 +240,16 @@ const Field = ({ label, rows = 3, value, set }: { label: string; rows?: number; 
   );
 };
 
-/** REQ-195: each part of the diagnostic is a new screen, so focus moves to its heading. Not on first show. */
+/**
+ * REQ-195: each part of the diagnostic is a new screen, so focus moves to its heading. Not on first show.
+ * This runs after the part has rendered, so a field that already took focus (the sprint's answer field) keeps it.
+ */
 function FocusOnPart({ n }: { n: number }) {
-  useOnChange(n, focusHeading);
+  useOnChange(n, () => {
+    const a = document.activeElement;
+    if (a instanceof HTMLElement && a.closest("main") && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return;
+    focusHeading();
+  });
   return null;
 }
 
