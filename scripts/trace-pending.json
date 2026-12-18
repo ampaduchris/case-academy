@@ -1,10 +1,6 @@
 {
   "note": "MUST and MUST NOT ids whose building session has not yet run (spec section 2). Remove an id in the session that adds its first test. Empty at release.",
   "pending": [
-    "REQ-200",
-    "REQ-201",
-    "REQ-203",
-    "REQ-204",
     "REQ-205"
   ]
 }

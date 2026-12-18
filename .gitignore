@@ -6,3 +6,6 @@ test-results
 .playwright-cache
 playwright-report
 evals/review/runs/
+.lighthouseci
+reports
+.stryker-tmp

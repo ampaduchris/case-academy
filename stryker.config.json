@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "mutate": [
+    "src/scorer/**/*.ts",
+    "src/maths/**/*.ts"
+  ],
+  "reporters": [
+    "progress-append-only",
+    "clear-text",
+    "json"
+  ],
+  "jsonReporter": {
+    "fileName": "reports/mutation/mutation.json"
+  },
+  "thresholds": {
+    "high": 85,
+    "low": 75,
+    "break": 70
+  },
+  "coverageAnalysis": "perTest",
+  "timeoutMS": 30000,
+  "inPlace": true,
+  "vitest": {
+    "configFile": "vitest.stryker.config.ts"
+  }
+}
