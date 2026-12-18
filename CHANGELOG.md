@@ -8,3 +8,4 @@
 - Lexicon 1.1.0, scorer 1.0.2: the `structure` signal also reads an equation named with a verb, "multiply a by b" or "divide a by b" (DEV-015). Hold-out result reported as seen (session 3.3 independent review).
 - Property tests await every fast-check assertion, so a failing property fails its test. Property M2 stops just short of the tolerance edge, so floating-point rounding no longer gives a false failure (DEV-016).
 - Sprint plan: diagnostic form, skill estimates and map, spaced drills and queue; export, import and delete-all of the stored state on `#/settings` (session 3.6).
+- British spelling is checked against the en-GB dictionary, offline, in place of the list of American spellings (DEV-046, session 3.8b).

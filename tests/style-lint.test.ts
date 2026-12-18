@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { formatProblem } from "../scripts/lint-content";
-import { imperativeProblem, loadStyle, sourceTextProblems, stringLiterals, styleProblems, textProblems, userStrings } from "../scripts/lint-style";
+import { imperativeProblem, loadStyle, misspelt, sourceTextProblems, stringLiterals, styleProblems, textProblems, userStrings } from "../scripts/lint-style";
 import { CAP_FIXES, CONDITION_FIXES, SPARE_FIXES, STAGE_FIXES } from "../src/scorer/fixes";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -29,9 +29,9 @@ describe("style rules over committed text", () => {
     expect(drills).toHaveLength(24);
     expect(drills.flatMap((d) => imperativeProblem(d.file, "instruction", d.json.instruction, style).map(formatProblem))).toEqual([]);
   });
-  it("[REQ-187] [REQ-188] the list of verbs, the American word list and the glossary are not empty", () => {
+  it("[REQ-187] [REQ-188] the list of verbs and the glossary are not empty, and the allow-list stays short", () => {
     expect(style.allowedVerbs.length).toBeGreaterThan(30);
-    expect(Object.keys(style.american).length).toBeGreaterThan(10);
+    expect(Object.keys(style.allowedWords).length).toBeLessThan(10);
     expect(Object.keys(style.glossary)).toContain("MOT");
     expect(style.bannedPhrases).toEqual(["great", "well done", "good job", "excellent", "impressive", "you've got this", "pass", "fail"]);
   });
@@ -39,7 +39,15 @@ describe("style rules over committed text", () => {
 
 describe("style rules fail on a fixture each", () => {
   it("[REQ-187] fixture 1: an American spelling fails", () => {
-    expect(one("Summarize the data.")).toEqual(["x.json: prompt: American spelling \"summarize\": write \"summarise\""]);
+    expect(one("Summarize the data.")).toEqual(["x.json: prompt: \"Summarize\" is not in the British dictionary: try \"Summarise\""]);
+  });
+  it("[REQ-187] fixture 1b: a misspelling the old flag list did not hold fails, and British spellings pass", () => {
+    expect(one("Say the neighbor will recieve it.").map((m) => m.split(": ")[2])).toEqual(["\"neighbor\" is not in the British dictionary", "\"recieve\" is not in the British dictionary"]);
+    expect(one("Summarise the colour, centre and behaviour of the neighbour. Analysing is fine.")).toEqual([]);
+  });
+  it("[REQ-187] the dictionary skips abbreviations, code names and template holes, and honours the allow-list", () => {
+    expect(one("The ABC and the XYZ use toFixed and ${someName} in a café.")).toEqual([]);
+    expect(misspelt("A caf\u00e9 near the zzxq.", { ...style, allowedWords: {} }).map((m) => m.word)).toEqual(["caf\u00e9", "zzxq"]);
   });
   it("[REQ-187] fixture 2: an em dash fails", () => {
     expect(one("Say the method \u2014 then the sum.")).toEqual(["x.json: prompt: contains an em dash"]);

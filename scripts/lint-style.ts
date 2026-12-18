@@ -3,12 +3,15 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
+import dictionary from "dictionary-en-gb";
+import nspell from "nspell";
 import type { Problem } from "./lint-content.ts";
 
 export interface Style {
   allowedVerbs: string[];
   bannedPhrases: string[];
-  american: Record<string, string>;
+  /** Words the British dictionary lacks but the text may use, each with the reason. Keep it short. */
+  allowedWords: Record<string, string>;
   glossary: Record<string, string>;
 }
 
@@ -40,13 +43,41 @@ export function userStrings(json: unknown): { field: string; text: string }[] {
   return out;
 }
 
+/** Offline British dictionary (Hunspell en-GB, read from node_modules). Built once. */
+const speller = nspell({ aff: Buffer.from(dictionary.aff), dic: Buffer.from(dictionary.dic) });
+
+/** Words of a text that a reader would see: template holes, regex escapes and email-like or code-like tokens are dropped. */
+export function spellingWords(text: string): string[] {
+  let plain = text;
+  for (let prev = ""; prev !== plain; ) {
+    prev = plain;
+    plain = plain.replace(/\$\{[^{}]*\}/g, " "); // innermost template holes first
+  }
+  plain = plain.replace(/\\[bBdDsSwWnrt]/g, " ");
+  const words = plain.match(/\p{L}[\p{L}'\u2019]*/gu) ?? [];
+  // Skip capitalised abbreviations (the glossary rule reads them) and camelCase identifiers.
+  return words.filter((w) => !/^\p{Lu}{2,}s?$/u.test(w) && !/\p{Ll}\p{Lu}/u.test(w)).map((w) => w.replace(/\u2019/g, "'"));
+}
+
+/** The words of one text that are not in the British dictionary and not in the allow-list, with a suggestion where one exists. */
+export function misspelt(text: string, style: Style): { word: string; suggestion?: string }[] {
+  const allowed = new Set(Object.keys(style.allowedWords).map((w) => w.toLowerCase()));
+  const out: { word: string; suggestion?: string }[] = [];
+  for (const word of spellingWords(text)) {
+    const lower = word.toLowerCase();
+    if (speller.correct(word) || speller.correct(lower) || allowed.has(lower)) continue;
+    out.push({ word, suggestion: speller.suggest(word)[0] });
+  }
+  return out;
+}
+
 /** REQ-187 (British spelling, em dash, abbreviations, praise) for one text. `spans` names the field of each string. */
 export function textProblems(file: string, spans: { field: string; text: string }[], style: Style): Problem[] {
   const out: Problem[] = [];
   for (const { field, text } of spans) {
     if (text.includes("\u2014")) out.push({ file, field, message: "contains an em dash" });
-    for (const [us, uk] of Object.entries(style.american)) {
-      if (wordRe(us).test(text)) out.push({ file, field, message: `American spelling "${us}": write "${uk}"` });
+    for (const { word, suggestion } of misspelt(text, style)) {
+      out.push({ file, field, message: `"${word}" is not in the British dictionary${suggestion ? `: try "${suggestion}"` : ""}` });
     }
     for (const phrase of style.bannedPhrases) {
       if (wordRe(phrase).test(text)) out.push({ file, field, message: `praise or verdict word "${phrase}"` });
@@ -125,7 +156,7 @@ export function stringLiterals(src: string): string[] {
   return [...src.matchAll(/"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)].map((m) => m[1] ?? m[2] ?? "").filter((s) => s.includes(" "));
 }
 
-/** REQ-093 and REQ-187 over the scorer and interface source: praise, verdict words, em dashes, American spelling. */
+/** REQ-093 and REQ-187 over the scorer and interface source: praise, verdict words, em dashes, spelling. */
 export function sourceTextProblems(root: string = ROOT, style: Style = loadStyle(root)): Problem[] {
   const out: Problem[] = [];
   for (const { file, text } of walkText(join(root, "src"), root).filter((f) => /\.tsx?$/.test(f.file))) {
