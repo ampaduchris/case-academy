@@ -100,8 +100,24 @@ test("[REQ-195] flow 8 by keyboard: a maths sprint, focus on each next question"
     await expect(page.getByTestId("last-result")).toContainText("Right");
   }
   await expect(page.getByTestId("sprint-summary")).toContainText("Right: 10 of 10");
+  await expect(page.locator("main :focus"), "focus is on the summary when the sprint ends").toHaveText(/^Right: 10 of 10/);
+  expect(await ringFault(page)).toBeNull();
   await activate(page, page.getByRole("button", { name: "Back to interviewer mode" }));
   await expect(page.getByRole("heading", { name: "Interview", level: 1 })).toBeVisible();
+});
+
+test("[REQ-195] flow 8 by keyboard: a question that times out takes focus to the next answer field", async ({ page }) => {
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(1000);
+  await page.goto("/#/interview/sprint");
+  await activate(page, page.getByRole("button", { name: "Start sprint" }));
+  const answer = page.getByRole("textbox", { name: "Answer" });
+  await expect(answer).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(answer).not.toBeFocused();
+  await page.clock.runFor(21_000);
+  await expect(page.getByTestId("item-count")).toHaveText("Item 2 of 10");
+  await expect(answer).toBeFocused();
 });
 
 test("[REQ-195] flow 9 by keyboard: the diagnostic to the skill map", async ({ page }) => {
