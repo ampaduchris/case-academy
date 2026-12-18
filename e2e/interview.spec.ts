@@ -83,8 +83,8 @@ test("[REQ-042] [REQ-043] [REQ-040] [REQ-048] flow 6: seeded pressure events and
   await send(page, "What is the objective of the second depot?");
   await page.getByRole("button", { name: "End attempt" }).click();
   const events = page.getByTestId("events");
-  await expect(events).toContainText("step-away");
-  await expect(events).toContainText("time-cut");
+  await expect(events).toContainText("Step away");
+  await expect(events).toContainText("Time cut");
   await expect(events).toContainText(/(not recovered|recovered)/);
 });
 
@@ -95,7 +95,7 @@ test("[REQ-046] [REQ-049] flow 6 variant: interviewer-led, scripted questions an
   await expect(transcript(page)).toContainText("That is all I have. Thank you for your time.");
   await send(page, "I recommend opening, because it pays back.");
   await page.getByRole("button", { name: "End attempt" }).click();
-  await expect(page.getByTestId("events")).toContainText("skipped-final-ask: recovered");
+  await expect(page.getByTestId("events")).toContainText("Skipped final askRecovered");
 });
 
 test("[REQ-023] [REQ-137] flow 7: reload mid-case, resume, then timer overrun", async ({ page }) => {

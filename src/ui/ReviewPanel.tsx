@@ -1,4 +1,4 @@
-// The optional model review (spec section 12). Unstyled semantic HTML (DEV-018).
+// The optional model review (spec section 12). Styled to DESIGN.md 4.7 and 4.12 by session 3.9f.
 // Every model string is a child text node. No markup API is used anywhere (REQ-162).
 import { useState } from "preact/hooks";
 import { getKey, isRemembered, loadRemembered, loadSettings, saveSettings, setKey, setRemember } from "../review/key";
@@ -38,55 +38,52 @@ export function ReviewPanel({ input }: { input: ReviewInput }) {
   };
 
   return (
-    <section data-testid="review-panel">
+    <section class="stack" data-testid="review-panel">
       <h3>Model review (optional)</h3>
       <KeyNotice />
-      <p>
-        <label>
-          Provider{" "}
-          <select value={settings.provider} onChange={(e) => pick((e.target as HTMLSelectElement).value as ProviderId)}>
+      <div class="halves">
+        <div class="field">
+          <label for="review-provider">Provider</label>
+          <select id="review-provider" value={settings.provider} onChange={(e) => pick((e.target as HTMLSelectElement).value as ProviderId)}>
             {PROVIDER_IDS.map((id) => (
               <option key={id} value={id}>{PROVIDERS[id].label}</option>
             ))}
           </select>
-        </label>{" "}
-        <label>
-          Model{" "}
-          <input type="text" value={settings.model} onInput={(e) => change({ ...settings, model: (e.target as HTMLInputElement).value })} />
-        </label>
-      </p>
-      <p>
-        <label>
-          Your key{" "}
-          <input
-            type="password"
-            autocomplete="off"
-            value={key}
-            onInput={(e) => {
-              const v = (e.target as HTMLInputElement).value;
-              setKeyState(v);
-              setKey(v);
-            }}
-          />
-        </label>
-      </p>
-      <p>
-        <label>
-          <input
-            type="checkbox"
-            checked={remember}
-            onChange={(e) => {
-              const on = (e.target as HTMLInputElement).checked;
-              setRememberState(on);
-              setRemember(on);
-            }}
-          />{" "}
-          remember this key on this device
-        </label>
-      </p>
+        </div>
+        <div class="field">
+          <label for="review-model">Model</label>
+          <input id="review-model" type="text" value={settings.model} onInput={(e) => change({ ...settings, model: (e.target as HTMLInputElement).value })} />
+        </div>
+      </div>
+      <div class="field">
+        <label for="review-key">Your key</label>
+        <input
+          id="review-key"
+          type="password"
+          autocomplete="off"
+          value={key}
+          onInput={(e) => {
+            const v = (e.target as HTMLInputElement).value;
+            setKeyState(v);
+            setKey(v);
+          }}
+        />
+      </div>
+      <label class="check">
+        <input
+          type="checkbox"
+          checked={remember}
+          onChange={(e) => {
+            const on = (e.target as HTMLInputElement).checked;
+            setRememberState(on);
+            setRemember(on);
+          }}
+        />
+        <span>remember this key on this device</span>
+      </label>
       <ReviewControl hasKey={key !== ""} busy={busy} onAsk={ask} />
       {result && !result.ok ? (
-        <p role="alert" data-testid="review-error">
+        <p class="notice warn" role="alert" data-testid="review-error">
           {result.message} The rule scorecard is unchanged. Press the button to try again.
         </p>
       ) : null}
@@ -98,7 +95,7 @@ export function ReviewPanel({ input }: { input: ReviewInput }) {
 /** REQ-152: the four statements next to the key field. */
 export function KeyNotice() {
   return (
-    <ul data-testid="key-notice">
+    <ul class="steps small" data-testid="key-notice">
       {KEY_NOTICE.map((line) => (
         <li key={line}>{line}</li>
       ))}
@@ -109,11 +106,11 @@ export function KeyNotice() {
 /** REQ-150: with no key, a one-line reason instead of a button. */
 export function ReviewControl({ hasKey, busy, onAsk }: { hasKey: boolean; busy: boolean; onAsk: () => void }) {
   return hasKey ? (
-    <p>
-      <button type="button" disabled={busy} onClick={onAsk}>{busy ? "Asking for a review" : "Ask for a model review"}</button>
-    </p>
+    <div class="actions">
+      <button type="button" class="primary" disabled={busy} onClick={onAsk}>{busy ? "Asking for a review" : "Ask for a model review"}</button>
+    </div>
   ) : (
-    <p data-testid="review-reason">{NO_KEY_REASON}</p>
+    <p class="small quiet" data-testid="review-reason">{NO_KEY_REASON}</p>
   );
 }
 
@@ -121,9 +118,9 @@ export function ReviewView({ review, provider, model, attempt, card }: { review:
   const w = review.main_weakness;
   const note = disagreement(review, card);
   return (
-    <section data-testid="review">
+    <section class="notice" data-testid="review">
       <h3>{HEADING}</h3>
-      <p data-testid="review-source">{PROVIDERS[provider].label}, {model}</p>
+      <p class="small quiet" data-testid="review-source">{PROVIDERS[provider].label}, {model}</p>
       {note ? <p data-testid="review-disagree">{note}</p> : null}
       <p>
         Main weakness: <strong data-testid="review-dim">{w.dimension}</strong> at {w.t} seconds.
@@ -134,12 +131,12 @@ export function ReviewView({ review, provider, model, attempt, card }: { review:
         <p data-testid="review-quote-missing">{w.quote} ({QUOTE_MISSING})</p>
       )}
       <p data-testid="review-why">{w.why}</p>
-      <ul>
+      <ul class="steps">
         {Object.entries(review.comments).map(([dim, text]) => (
           <li key={dim}><strong>{dim}</strong>: {text}</li>
         ))}
       </ul>
-      <ol data-testid="review-fixes">
+      <ol class="steps" data-testid="review-fixes">
         {review.fixes.map((f, i) => (
           <li key={i}>{f}</li>
         ))}

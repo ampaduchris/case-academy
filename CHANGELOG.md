@@ -10,3 +10,4 @@
 - Sprint plan: diagnostic form, skill estimates and map, spaced drills and queue; export, import and delete-all of the stored state on `#/settings` (session 3.6).
 - British spelling is checked against the en-GB dictionary, offline, in place of the list of American spellings (DEV-046, session 3.8b).
 - Review 3.9 findings fixed: cap C5 after a time cut, the data window across events, vague requests that name something, storage that fills up, the praise scan over JSX and single-quoted text, and INS-4 on given data items (session 3.9b, DEV-047 to DEV-051).
+- Interface styled to the design and the assumption mark shown (session 3.9f, DEV-055 to DEV-058). Light and dark by system setting, no motion except the clock digits (REQ-199). The scorecard marks the matched words in the transcript and shows rule texts and notes. Rule texts BLD-1 and CHK-2 corrected.

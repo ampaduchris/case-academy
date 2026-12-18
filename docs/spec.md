@@ -315,7 +315,7 @@ Extras: `hypothesis`; `start_move`; `check_in` in or straight after the structur
 | 4 | BLD-4 | BLD-3 holds and at least 2† of the four extras hold |
 | 3 | BLD-3 | `structure` in a turn that comes before the first Compute evidence |
 | 2 | BLD-2 | `structure` exists, but only after the first Compute evidence |
-| 1 | BLD-1 | no Build evidence |
+| 1 | BLD-1 | no structure |
 
 **Drive** (business cases)
 
@@ -352,7 +352,7 @@ A computing turn is a candidate turn with `maths_spoken`, or with two or more fi
 | 5 | CHK-5 | CHK-4 holds, and `gap_reconciled` and `sensitivity` both hold |
 | 4 | CHK-4 | an unprompted turn has `second_method_or_anchor` and states a figure |
 | 3 | CHK-3 | an unprompted turn has `sanity_check` or `second_method_or_anchor` |
-| 2 | CHK-2 | Check evidence exists only on the turn after a challenge |
+| 2 | CHK-2 | Check evidence, but no unprompted sanity check or second method |
 | 1 | CHK-1 | no Check evidence |
 
 **Insight** (business cases)

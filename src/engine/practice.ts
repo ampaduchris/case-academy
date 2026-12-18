@@ -8,6 +8,7 @@ export type PracticeType = "case" | "estimation" | "chart" | "audio";
 export interface Topic { id: string; terms: string[]; answer: string }
 export interface DataItem { id: string; keywords: string[]; need?: number; text: string }
 export interface Step { id: string; label?: string; formula?: string; expected?: number }
+export interface Input { id: string; value: number; unit?: string; anchor?: string; assumption?: boolean }
 export interface Depth { equation: string; steps: Step[] }
 
 export interface ContentItem {
@@ -32,6 +33,9 @@ export interface ContentItem {
   sensitive?: string;
   depths?: { quick: Depth; full: Depth };
   chart?: { kind: "bar" | "line"; unit: string; x: string[]; series: { name: string; values: number[] }[] };
+  assumption?: boolean;
+  anchor?: string;
+  inputs?: Input[];
   insights?: { id: string; text: string }[];
   chapters?: { title: string; script: string }[];
 }
