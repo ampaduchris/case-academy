@@ -22,6 +22,10 @@ const reply = (quote: string) =>
 async function toScorecard(page: Page) {
   await page.goto("/#/practice");
   await page.getByRole("link", { name: /Bicycle couriers/ }).click();
+  await fillStages(page);
+}
+
+async function fillStages(page: Page) {
   for (const stage of STAGES) {
     await page.getByRole("textbox", { name: `${stage} answer` }).fill(ANSWERS[stage]);
     await page.getByRole("button", { name: stage === "Conclude" ? "Finish and score" : "Next stage" }).click();
@@ -80,7 +84,8 @@ test("[REQ-151] [REQ-152] [REQ-153] [REQ-155] [REQ-156] [REQ-161] [REQ-162] [REQ
   // REQ-151: without the tick, a reload empties the field and storage holds no key.
   await page.reload();
   expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain(KEY);
-  await toScorecard(page);
+  await expect(page.getByRole("textbox", { name: "Ask answer" })).toBeVisible(); // a reload keeps the item route
+  await fillStages(page);
   await expect(page.getByLabel("Your key")).toHaveValue("");
 });
 
@@ -91,7 +96,8 @@ test("[REQ-151] with the tick the key survives a reload, and clearing the tick r
   expect(await page.evaluate(() => localStorage.getItem("case-academy:review-key"))).toBe(KEY);
   expect(await page.evaluate(() => localStorage.getItem("case-academy:v1") ?? "")).not.toContain(KEY);
   await page.reload();
-  await toScorecard(page);
+  await expect(page.getByRole("textbox", { name: "Ask answer" })).toBeVisible();
+  await fillStages(page);
   await expect(page.getByLabel("Your key")).toHaveValue(KEY);
   await page.getByLabel("remember this key on this device").uncheck();
   expect(await page.evaluate(() => localStorage.getItem("case-academy:review-key"))).toBeNull();
