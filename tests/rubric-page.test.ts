@@ -31,6 +31,14 @@ describe("rubric page", () => {
     for (const l of LIMITS) { expect(t).toContain(l.id); expect(t).toContain(l.meaning); }
     expect(LIMITS.map((l) => l.id)).toEqual(["LIM-1", "LIM-2", "LIM-3", "LIM-4", "LIM-5", "LIM-6", "LIM-7", "LIM-8"]);
   });
+  it("[REQ-002] no rule, condition, cap, limit or descriptor is blank", () => {
+    const texts = [
+      ...DIMENSIONS.flatMap((d) => RULE_TABLE[d].flatMap((r) => [r.text, ...r.conditions.flatMap((c) => [c.id, c.text])])),
+      ...CAP_TABLE.flatMap((c) => [c.name, c.rule]),
+      ...LIMITS.flatMap((l) => [l.limit, l.meaning]),
+    ];
+    expect(texts.filter((t) => t.trim().length < 3)).toEqual([]);
+  });
   it("[REQ-002] the page sets no markup and has a heading", () => {
     const r = walk(Rubric());
     expect(r.props).not.toContain("dangerouslySetInnerHTML");

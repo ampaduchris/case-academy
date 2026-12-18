@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractFigures } from "../src/scorer/figures";
+import { extractFigures, sameFigure } from "../src/scorer/figures";
 
 const vals = (s: string) => extractFigures(s).map((f) => f.value);
 
@@ -25,12 +25,24 @@ describe("figures", () => {
     ["no numbers here", []],
     ["0.15 of 800,000", [0.15, 800000]],
     ["the 2,000 gyms and 750 of them", [2000, 750]],
+    ["£2,500,000 in 2024.", [2500000]],
+    ["2.5 in 1950", [2.5]],
+    ["2000k, 1950% and 20000", [2000000, 1950, 20000]],
+    ["12. revenue; 3. costs", []],
+    ["a12 and 5mm", [5]],
   ];
   for (const [text, want] of cases) {
     it(`[REQ-057] "${text}" gives ${JSON.stringify(want)}`, () => {
       expect(vals(text)).toEqual(want);
     });
   }
+  it("[REQ-070] two figures read the same when they differ only by thousands, millions or billions", () => {
+    expect(sameFigure(16.2, 16_200_000)).toBe(true);
+    expect(sameFigure(16_200_000, 16.2)).toBe(true);
+    expect(sameFigure(0, 0)).toBe(true);
+    expect(sameFigure(16.2, 162)).toBe(false);
+    expect(sameFigure(16.2, 16_200_001)).toBe(false);
+  });
   it("[REQ-057] marks percent figures", () => {
     const f = extractFigures("a 6% rate and 40 units");
     expect(f.map((x) => x.percent)).toEqual([true, false]);
