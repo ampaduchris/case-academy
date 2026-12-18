@@ -70,7 +70,7 @@ const CMP = {
   rounding: c("CMP-5/rounding", "a rounding bias is named", (a) => a.roundingBias),
 };
 const CHK = {
-  after: c("CHK-2/check-after-challenge", "Check evidence exists, but only after a challenge", (a) => a.checkAfterChallengeOnly),
+  after: c("CHK-2/check-after-challenge", "Check evidence, but no unprompted sanity check or second method", (a) => a.checkAfterChallengeOnly),
   unprompted: c("CHK-3/unprompted-check", "an unprompted sanity check or second method", (a) => a.unpromptedCheck),
   second: c("CHK-4/second-method-with-figure", "an unprompted second method or outside figure, with a figure", (a) => a.unpromptedSecondWithFigure),
   gap: c("CHK-5/gap", "the gap between two results is stated", (a) => a.gap),
