@@ -11,3 +11,4 @@
 - British spelling is checked against the en-GB dictionary, offline, in place of the list of American spellings (DEV-046, session 3.8b).
 - Review 3.9 findings fixed: cap C5 after a time cut, the data window across events, vague requests that name something, storage that fills up, the praise scan over JSX and single-quoted text, and INS-4 on given data items (session 3.9b, DEV-047 to DEV-051).
 - Interface styled to the design and the assumption mark shown (session 3.9f, DEV-055 to DEV-058). Light and dark by system setting, no motion except the clock digits (REQ-199). The scorecard marks the matched words in the transcript and shows rule texts and notes. Rule texts BLD-1 and CHK-2 corrected.
+- Scorer 1.0.3: a filler at the start of a sentence no longer joins the figures either side of it, and a comma after a number no longer hides a spoken sum (session 3.9j, DEV-066). The sprint's answer field keeps focus when a diagnostic part starts (DEV-067).
