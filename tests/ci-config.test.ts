@@ -70,6 +70,9 @@ describe("continuous integration", () => {
     const sc = json("stryker.config.json");
     expect([...sc.mutate].sort()).toEqual(["src/maths/**/*.ts", "src/scorer/**/*.ts"]);
     expect(sc.thresholds.break).toBe(70);
+    // The score counts every mutant: none is left out by kind, by being static, or by a line range.
+    expect(sc.mutator).toBeUndefined();
+    expect(sc.ignoreStatic).toBeUndefined();
     const job = jobs(ci())["mutation"] ?? "";
     expect(job).toMatch(/stryker run/);
     expect(job).toMatch(/schedule/);

@@ -3,9 +3,10 @@ import { score } from "../src/scorer";
 import { C, att, loadGolden, loadItem } from "./helpers";
 
 describe("scorecard", () => {
-  const cards = loadGolden("tuning").map((g) => [g.id, score(g, loadItem(g.itemId))] as const);
+  // Scored inside each test, not while the file loads: Stryker ties a mutant to the tests that reach it.
+  const cards = () => loadGolden("tuning").map((g) => [g.id, score(g, loadItem(g.itemId))] as const);
   it("[REQ-090] the scorecard has the shape of section 8.6", () => {
-    for (const [id, c] of cards) {
+    for (const [id, c] of cards()) {
       expect(Object.keys(c).sort(), id).toEqual(["attemptId", "events", "fixes", "lexiconVersion", "notes", "rules", "schema", "scorerVersion", "scores", "skipped"]);
       expect(c.schema).toBe(1);
       expect(c.attemptId).toBe(id);
@@ -16,7 +17,7 @@ describe("scorecard", () => {
     }
   });
   it("[REQ-090] every active dimension has one rule id, its caps, and evidence or the text no evidence found", () => {
-    for (const [id, c] of cards) {
+    for (const [id, c] of cards()) {
       for (const [d, r] of Object.entries(c.rules)) {
         expect(r.rule, `${id} ${d}`).toMatch(/^[A-Z]{3}-[1-5]$/);
         expect(Array.isArray(r.caps)).toBe(true);
@@ -47,7 +48,7 @@ describe("scorecard", () => {
     }
   });
   it("the scorecard carries no total, average or overall grade", () => {
-    for (const [, c] of cards) {
+    for (const [, c] of cards()) {
       const text = JSON.stringify(c).toLowerCase();
       for (const k of ["total", "average", "overall", "grade"]) expect(Object.keys(c)).not.toContain(k);
       expect(text).not.toContain('"overall"');

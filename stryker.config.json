@@ -19,9 +19,13 @@
     "break": 70
   },
   "coverageAnalysis": "perTest",
-  "timeoutMS": 30000,
+  "timeoutMS": 10000,
   "inPlace": true,
   "vitest": {
     "configFile": "vitest.stryker.config.ts"
+  },
+  "clearTextReporter": {
+    "reportTests": false,
+    "reportMutants": false
   }
 }

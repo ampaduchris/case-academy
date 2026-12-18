@@ -1,23 +1,19 @@
-// @ts-nocheck
 import { defineConfig } from "vitest/config";
-import preact from "@preact/preset-vite";
 
-// Used only by Stryker (REQ-203). Stryker rewrites the source it mutates, so tests that read source text
-// (style lint, boundaries, security policy, spec and CI file checks) cannot run on it. They test text, not
-// behaviour, and they are excluded here only. Leaving them out can only lower the mutation score.
+// Used only by Stryker (REQ-203). `npm test` runs every suite; this is the subset that tests `src/scorer` and
+// `src/maths` directly. Left out: suites that read source text (Stryker rewrites the source), suites that start
+// a process, suites that reach the scorer only through the interview, review or page code, and the two suites of
+// generated attempts, which run the whole scorer hundreds of times for every mutant.
+// A suite missing from this list can only lower the score.
 export default defineConfig({
-  plugins: [preact()],
   test: {
-    include: ["tests/**/*.test.ts"],
-    exclude: [
-      "tests/style-lint.test.ts",
-      "tests/banned-names.test.ts",
-      "tests/boundaries.test.ts",
-      "tests/csp.test.ts",
-      "tests/scaffold.test.ts",
-      "tests/spec.test.ts",
-      "tests/ci-config.test.ts",
-      "tests/baseline.test.ts",
+    include: [
+      "tests/{analysis,caps,caps-table,estimation-range,figures,fixes,noncaps,parse,review-3.9b,rounding}.test.ts",
+      "tests/{rubric-page,schema,scorecard,signals,sprint-gen,sprint-result,stages,statements,text,units,within}.test.ts",
+      "tests/{calibration,rules}*.test.ts",
     ],
+    setupFiles: ["tests/stryker-setup.ts"],
+    // One module graph per mutant instead of one per test file. Verdicts are the same (DEV-065); the run is faster.
+    isolate: false,
   },
 });
