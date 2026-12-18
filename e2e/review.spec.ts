@@ -112,7 +112,7 @@ test("[REQ-144] [REQ-151] delete all data empties a remembered key, in storage a
   await page.getByRole("button", { name: "Confirm delete" }).click();
   expect(await page.evaluate(() => localStorage.getItem("case-academy:review-key"))).toBeNull();
   expect(await page.evaluate(() => localStorage.getItem("case-academy:review-settings"))).toBeNull();
-  await page.reload();
+  await page.goto("/");
   await toScorecard(page);
   await expect(page.getByLabel("Your key")).toHaveValue("");
 });
