@@ -18,12 +18,9 @@ const families = (): MathsFamily[] => {
   return readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")) as MathsFamily);
 };
 
-/** The focused element is a heading with this text. */
+/** The focus is on a heading with this text. Waits for it: focus moves a moment after the screen changes. */
 const focusedHeading = async (page: Page, name: string | RegExp) => {
-  const h = page.locator("main :focus");
-  await expect(h).toHaveCount(1);
-  await expect(h).toHaveText(name);
-  expect(await h.evaluate((el) => /^H[1-6]$/.test(el.tagName))).toBe(true);
+  await expect(page.locator("main h1:focus, main h2:focus, main h3:focus")).toHaveText(name);
   expect(await ringFault(page)).toBeNull();
 };
 

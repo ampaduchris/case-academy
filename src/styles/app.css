@@ -38,7 +38,7 @@ p,.prose li{max-width:42rem}
 a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{color:var(--accent-hover);text-decoration-thickness:2px}
 code,time{font:400 .8125rem/1.5 var(--mono);color:var(--ink-2)}
-:focus-visible,h1:focus,h2:focus{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+:focus-visible,h1:focus,h2:focus,h3:focus{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .num{font-variant-numeric:tabular-nums}
 .small{font-size:.875rem;line-height:1.5}
@@ -79,7 +79,7 @@ button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);
 button.primary:hover,.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
 button.danger,.btn.danger{border-color:var(--warn);color:var(--warn)}
 button.danger:hover,.btn.danger:hover{background:var(--warn-bg);color:var(--warn)}
-button:disabled{background:var(--surface);border:1px dashed var(--line-strong);color:var(--ink-2);cursor:not-allowed}
+button:disabled,button:disabled:hover,button.primary:disabled,button.primary:disabled:hover,button.danger:disabled,button.danger:disabled:hover{background:var(--surface);border:1px dashed var(--line-strong);color:var(--ink-2);cursor:not-allowed}
 .actions{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
 .actions .end{margin-left:auto}
 

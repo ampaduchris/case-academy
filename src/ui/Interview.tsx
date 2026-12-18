@@ -16,6 +16,9 @@ import { AssumeLine, Figures } from "./assume";
 import { mm } from "./mark";
 import { CONTENT } from "./content";
 import { addAttempt, clearCurrent, loadCurrent, saveCurrent, storageNotice } from "./store";
+import { Dictate } from "./Dictate";
+import { ClockAnnouncer, interviewerLine } from "./announce";
+import { Live, focusHeading, useAnnouncer } from "./Live";
 
 const INTERVIEW_ITEMS = CONTENT.filter((i) => i.type === "case" || i.type === "estimation");
 const STYLES = Object.keys(STYLE_TABLE) as Style[];
@@ -54,6 +57,7 @@ function InterviewPage() {
   const [phase, setPhase] = useState<Phase>({ name: "setup" });
   const [session, setSession] = useState<Session | null>(null);
   const [saved, setSaved] = useState(() => loadCurrent());
+  const [resumed, setResumed] = useState(false);
   // time: elapsed seconds = baseS plus the time since runStart while the clock runs
   const [baseS, setBaseS] = useState(0);
   const [runStart, setRunStart] = useState<number | null>(null);
@@ -129,7 +133,7 @@ function InterviewPage() {
                 <section class="notice">
                   <p>An attempt was left open on this page.</p>
                   <div class="actions">
-                    <button type="button" class="primary" onClick={() => { setSession(saved.session); setBaseS(saved.elapsedS); setRunStart(null); setPhase({ name: "run" }); }}>Resume</button>
+                    <button type="button" class="primary" onClick={() => { setSession(saved.session); setBaseS(saved.elapsedS); setRunStart(null); setResumed(true); setPhase({ name: "run" }); }}>Resume</button>
                     <button type="button" onClick={() => { clearCurrent(); setSaved(null); }}>Discard</button>
                   </div>
                 </section>
@@ -146,6 +150,7 @@ function InterviewPage() {
                 const s = startSession({ id: `${it.id}-${Date.now().toString(36)}`, item: it, style: o.style, seed: o.seed, pressure: o.pressure });
                 setSession(s);
                 setBaseS(0);
+                setResumed(false);
                 setRunStart(Date.now());
                 saveCurrent(s, 0);
                 setPhase({ name: "run" });
@@ -165,6 +170,7 @@ function InterviewPage() {
       session={session}
       elapsedS={Math.floor(elapsed())}
       paused={runStart === null}
+      resumed={resumed}
       onContinue={() => { setBaseS(elapsed()); setRunStart(Date.now()); }}
       onChange={(s) => { setSession(s); saveCurrent(s, elapsed()); }}
       onSend={(text) => {
@@ -236,6 +242,8 @@ function Run(props: {
   session: Session;
   elapsedS: number;
   paused: boolean;
+  /** The attempt came back after a reload: its earlier lines are not read out again. */
+  resumed: boolean;
   onContinue: () => void;
   onChange: (s: Session) => void;
   onSend: (text: string) => void;
@@ -243,11 +251,29 @@ function Run(props: {
 }) {
   const { item, session, elapsedS, paused } = props;
   const [text, setText] = useState("");
-  const [announced, setAnnounced] = useState(false);
+  const [said, say] = useAnnouncer();
   const c = clockState(session, elapsedS);
+  const turnField = useRef<HTMLTextAreaElement>(null);
+  const latest = useRef({ elapsedS, limitS: session.limitS });
+  latest.current = { elapsedS, limitS: session.limitS };
+  const announcer = useRef<ClockAnnouncer | null>(null);
+  if (!announcer.current) announcer.current = new ClockAnnouncer(() => latest.current.limitS, () => latest.current.elapsedS * 1000);
+  const seen = useRef(props.resumed ? session.turns.length : 0);
+  // REQ-195: a new screen starts at its heading
+  useEffect(() => { focusHeading(); }, []);
+  // REQ-197: one minute left and time up, each once
   useEffect(() => {
-    if (c.state === "over" && !announced) setAnnounced(true);
-  }, [c.state]);
+    const m = announcer.current?.read();
+    if (m) say(m);
+  }, [elapsedS]);
+  // REQ-197: each new interviewer line
+  useEffect(() => {
+    for (let i = seen.current; i < session.turns.length; i++) {
+      const t = session.turns[i]!;
+      if (t.who !== "candidate") say(interviewerLine(t.say));
+    }
+    seen.current = session.turns.length;
+  }, [session.turns.length]);
   const st = stepper(session, item);
   const blocked = !canSend(session, elapsedS);
   const over = c.state === "over";
@@ -271,7 +297,7 @@ function Run(props: {
                 {paused ? "Clock paused." : over ? <strong data-testid="over-label">over time</strong> : late ? "less than one minute left" : "left"}
               </p>
             </div>
-            <div class="vh" role="status" aria-live="polite">{announced ? "Over time" : ""}</div>
+            <Live messages={said} />
             {paused ? (
               <div data-testid="paused"><button type="button" onClick={props.onContinue}>Continue</button></div>
             ) : null}
@@ -307,10 +333,10 @@ function Run(props: {
               {blocked ? <p>The interviewer is away. You can write notes.</p> : null}
               <div class="field">
                 <label for="your-turn">Your turn</label>
-                <textarea id="your-turn" rows={4} value={text} onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} />
+                <textarea id="your-turn" ref={turnField} rows={4} value={text} onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} />
               </div>
               <div class="actions">
-                <button type="button" class="primary" disabled={blocked || text.trim() === ""} onClick={() => { props.onSend(text); setText(""); }}>Send turn</button>
+                <button type="button" class="primary" disabled={blocked || text.trim() === ""} onClick={() => { props.onSend(text); setText(""); turnField.current?.focus(); }}>Send turn</button>
                 {canHint(session) ? (
                   <button
                     type="button"
@@ -322,6 +348,7 @@ function Run(props: {
                     Hint
                   </button>
                 ) : null}
+                <Dictate value={text} onText={setText} />
                 <button type="button" class="end" onClick={props.onEnd}>End attempt</button>
               </div>
               {session.hintLog.length > 0 ? (

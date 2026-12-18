@@ -10,6 +10,8 @@ import { Chart } from "./Chart";
 import { CONTENT, findItem } from "./content";
 import { SprintRun } from "./SprintRun";
 import { Shown } from "./assume";
+import { Dictate } from "./Dictate";
+import { focusHeading, useOnChange } from "./Live";
 import { completeDiagnostic, loadState, saveDiagnostic, saveDrillResult, storageNotice } from "./store";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -208,6 +210,8 @@ function Diagnostic() {
   };
   const item = spec.ref ? findItem(spec.ref) : undefined;
   return (
+    <>
+    <FocusOnPart n={n} />
     <div key={n}>
       <Head title={`Part ${n + 1} of 5: ${PART_LABELS[spec.kind]}`}>
         <p class="small"><a href="#/plan">Pause diagnostic</a></p>
@@ -218,6 +222,7 @@ function Diagnostic() {
       {spec.kind === "sprint" ? <SprintPart seed={spec.seed ?? 0} done={done} /> : null}
       {spec.kind === "conclusion" && item ? <Conclusion item={item} done={done} /> : null}
     </div>
+    </>
   );
 }
 
@@ -230,9 +235,16 @@ const Field = ({ label, rows = 3, value, set }: { label: string; rows?: number; 
     <div class="field">
       <label for={id}>{label}</label>
       <textarea id={id} rows={rows} value={value} onInput={(e) => set((e.target as HTMLTextAreaElement).value)} />
+      <div class="actions"><Dictate value={value} onText={set} /></div>
     </div>
   );
 };
+
+/** REQ-195: each part of the diagnostic is a new screen, so focus moves to its heading. Not on first show. */
+function FocusOnPart({ n }: { n: number }) {
+  useOnChange(n, focusHeading);
+  return null;
+}
 
 /** Scores for one part come from the scorer on a practice-style attempt. A dimension the scorer leaves null counts as 1. */
 function scored(item: ContentItem, answers: StageAnswers, depth: "quick" | "full" = "full") {

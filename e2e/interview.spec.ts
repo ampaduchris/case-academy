@@ -119,7 +119,7 @@ test("[REQ-023] [REQ-137] flow 7: reload mid-case, resume, then timer overrun", 
   await expect(page.getByTestId("over-label")).toHaveCount(0);
   await page.clock.runFor(18 * 60_000);
   await expect(page.getByTestId("over-label")).toHaveText("over time");
-  await expect(page.getByRole("status")).toHaveText("Over time");
+  await expect(page.getByRole("status")).toContainText("Time up");
   await page.clock.runFor(30_000);
   await expect(page.getByTestId("clock")).toHaveText(/^0[0-9]:[0-9]{2}$/);
   await expect(page.getByRole("button", { name: "End attempt" })).toBeEnabled();

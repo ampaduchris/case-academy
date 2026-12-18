@@ -103,3 +103,31 @@ test("[REQ-090] the scorecard marks the words a rule matched, shows its rule tex
   await button.click();
   await expect(button).toHaveAttribute("aria-pressed", "false");
 });
+
+test("[REQ-006] a disabled primary button looks disabled, hovered or not (GATE 3.9f-B)", async ({ page }) => {
+  await page.goto("/#/interview");
+  await page.getByLabel("Item").selectOption({ label: "Bicycle couriers: a second depot" });
+  await page.getByRole("button", { name: "Start" }).click();
+  const send = page.getByRole("button", { name: "Send turn" });
+  await expect(send).toBeDisabled();
+  const look = () => send.evaluate((el) => {
+    const c = getComputedStyle(el);
+    return { ground: c.backgroundColor, edge: c.borderTopStyle, cursor: c.cursor };
+  });
+  const quiet = await look();
+  expect(quiet.edge).toBe("dashed");
+  expect(quiet.cursor).toBe("not-allowed");
+  const surface = await page.evaluate(() => {
+    const probe = document.createElement("div");
+    probe.className = "probe";
+    probe.setAttribute("style", "");
+    document.body.append(probe);
+    probe.style.background = "var(--surface)";
+    const c = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return c;
+  });
+  expect(quiet.ground).toBe(surface);
+  await send.hover({ force: true });
+  expect(await look()).toEqual(quiet);
+});

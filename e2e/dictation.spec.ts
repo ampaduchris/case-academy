@@ -1,6 +1,7 @@
 // REQ-198: dictation is offered only where the browser speech recognition interface exists, and dictated text lands
 // in the same editable field as typed text. Tested against a mock recogniser (LIM-6), never a real one.
 import { expect, test, type Page } from "@playwright/test";
+import { tabTo } from "./keys";
 
 /** A recogniser that does what the browser one does, as far as the app reads it: start, stop, result events. */
 const MOCK = () => {
@@ -93,8 +94,7 @@ test.describe("recogniser present", () => {
   test("[REQ-198] dictation works from the keyboard", async ({ page }) => {
     await page.goto("/#/practice/c-bike-courier");
     await page.getByRole("textbox", { name: "Ask answer" }).focus();
-    await page.keyboard.press("Tab");
-    await expect(page.getByRole("button", { name: "Dictate", exact: true })).toBeFocused();
+    await tabTo(page, page.getByRole("button", { name: "Dictate", exact: true }));
     await page.keyboard.press("Enter");
     await expect(page.getByRole("button", { name: "Stop dictating" })).toBeFocused();
     await page.keyboard.press("Space");
