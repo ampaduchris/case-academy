@@ -4,9 +4,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  schedule:
-    # Weekly run while the build is CURRENT. Removed at release.
-    - cron: "17 5 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -86,9 +83,9 @@ jobs:
         run: npx size-limit
 
   mutation:
-    # REQ-203. Weekly (the schedule trigger) and on request (workflow_dispatch); also run at release.
+    # REQ-203. On request (workflow_dispatch); also run at release.
     # Stryker fails the job when the score is under the 70% break threshold in stryker.config.json.
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:

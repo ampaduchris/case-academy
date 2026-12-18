@@ -62,7 +62,7 @@ describe("README", () => {
     for (const h of ["## Demo", "## Install", "## Usage", "## Verify it yourself", "## Limits", "## Calibration status", "## Authorship"]) {
       expect(README, h).toContain(h + "\n");
     }
-    expect(README).toMatch(/^Status: active\.$/m);
+    expect(README).toMatch(/^Status: released, dependencies reviewed monthly\.$/m);
   });
 
   it("[REQ-205] says nothing that is false now: no scaffold wording", () => {
