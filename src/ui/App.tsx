@@ -26,6 +26,8 @@ import { Interview } from "./Interview";
 import { Chart } from "./Chart";
 import { Plan } from "./Plan";
 import { Settings } from "./Settings";
+import { Rubric } from "./Rubric";
+import { Sources } from "./Sources";
 
 const GROUP_TITLES = { case: "Cases", estimation: "Estimations", chart: "Chart sets", audio: "Audio episodes" } as const;
 
@@ -43,6 +45,8 @@ function useHashId(): string | null {
   return id;
 }
 
+const first = { current: true };
+
 function useHash(): string {
   const [h, setH] = useState(window.location.hash);
   useEffect(() => {
@@ -53,14 +57,30 @@ function useHash(): string {
   return h;
 }
 
+export const ROUTES = ["practice", "interview", "plan", "rubric", "sources", "settings"] as const;
+export type Route = (typeof ROUTES)[number];
+
+/** The route a fragment names (REQ-001). An unknown fragment is Practice. */
+export function routeOf(hash: string): Route {
+  const m = /^#\/([a-z]+)(?:\/|$)/.exec(hash);
+  return (ROUTES as readonly string[]).includes(m?.[1] ?? "") ? (m![1] as Route) : "practice";
+}
+
 export function App() {
   const hash = useHash();
+  const route = routeOf(hash);
+  useEffect(() => {
+    // Move focus to the new route's heading, but not on first load.
+    if (first.current) { first.current = false; return; }
+    const h = document.querySelector("main h1") as HTMLElement | null;
+    if (h) { h.tabIndex = -1; h.focus(); }
+  }, [route]);
   return (
     <main>
       <nav aria-label="Main">
-        <a href="#/practice">Practice</a> <a href="#/interview">Interview</a> <a href="#/plan">Plan</a> <a href="#/settings">Settings</a>
+        <a href="#/practice">Practice</a> <a href="#/interview">Interview</a> <a href="#/plan">Plan</a> <a href="#/rubric">Rubric</a> <a href="#/sources">Sources</a> <a href="#/settings">Settings</a>
       </nav>
-      {/^#\/interview(\/|$)/.test(hash) ? <Interview /> : /^#\/plan(\/|$)/.test(hash) ? <Plan /> : /^#\/settings(\/|$)/.test(hash) ? <Settings /> : <PracticeApp />}
+      {route === "interview" ? <Interview /> : route === "plan" ? <Plan /> : route === "settings" ? <Settings /> : route === "rubric" ? <Rubric /> : route === "sources" ? <Sources /> : <PracticeApp />}
     </main>
   );
 }

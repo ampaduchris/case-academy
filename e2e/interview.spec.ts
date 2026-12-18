@@ -50,7 +50,7 @@ test("[REQ-020] [REQ-025] [REQ-026] [REQ-030] [REQ-031] [REQ-032] [REQ-034] [REQ
   await page.getByRole("button", { name: "End attempt" }).click();
   await expect(page.getByRole("heading", { name: "Scorecard" })).toBeVisible();
   await expect(page.getByText("estimate from text rules")).toBeVisible();
-  await expect(page.getByRole("link", { name: "rubric" })).toHaveAttribute("href", "#/rubric");
+  await expect(page.getByRole("link", { name: "the public rubric" })).toHaveAttribute("href", "#/rubric");
   await expect(page.getByTestId("score-row").first()).toBeVisible();
   await expect(page.getByText(/total|average|overall/i)).toHaveCount(0);
 });

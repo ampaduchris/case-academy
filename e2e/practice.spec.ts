@@ -33,7 +33,7 @@ test("[REQ-010] [REQ-011] [REQ-013] flow 1: a practice case from start to scorec
   }
   await expect(page.getByRole("heading", { name: "Scorecard" })).toBeVisible();
   await expect(page.getByText("estimate from text rules")).toBeVisible();
-  await expect(page.getByRole("link", { name: "rubric" })).toHaveAttribute("href", "#/rubric");
+  await expect(page.getByRole("link", { name: "the public rubric" })).toHaveAttribute("href", "#/rubric");
   const rows = page.getByTestId("score-row");
   await expect(rows).toHaveCount(8);
   for (const row of await rows.all()) await expect(row.getByTestId("rule-id")).not.toBeEmpty();
