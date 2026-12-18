@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import Ajv from "ajv";
+import { styleProblems } from "./lint-style.ts";
 import { leakedAnswers, parseSources, sourceProblems, verifyNumbers, type Anchor } from "./lint-numbers.ts";
 
 export const TYPE_DIRS: Record<string, string> = {
@@ -115,7 +116,7 @@ export function lintItems(items: { file: string; json: unknown }[], anchors?: Ma
       continue;
     }
     if (type === "case") out.push(...keywordProblems(file, json));
-    out.push(...verifyNumbers(file, json), ...leakedAnswers(file, json));
+    out.push(...verifyNumbers(file, json), ...leakedAnswers(file, json), ...styleProblems(file, json));
     if (anchors) out.push(...sourceProblems(file, json, anchors, used));
   }
   if (anchors) {
@@ -124,6 +125,48 @@ export function lintItems(items: { file: string; json: unknown }[], anchors?: Ma
     }
   }
   return out;
+}
+
+export const MINIMUMS: Record<string, number> = { case: 8, estimation: 8, chart: 6, maths: 12, drill: 24, audio: 2, diagnostic: 1 };
+export const SKILLS = ["ask", "build", "drive", "compute", "check", "insight", "conclude", "maths"];
+
+/** REQ-171: the version 1.0 counts, and diagnostic parts that point at items that exist. */
+export function countProblems(items: { file: string; json: unknown }[]): Problem[] {
+  const out: Problem[] = [];
+  const of = (type: string): any[] => items.map((i) => i.json as any).filter((j) => j?.type === type);
+  for (const [type, min] of Object.entries(MINIMUMS)) {
+    const n = of(type).length;
+    if (n < min) out.push({ file: `content/${TYPE_DIRS[type]}`, field: "(count)", message: `${n} ${type} items, at least ${min} needed` });
+  }
+  const groups = new Set(of("maths").map((m) => m.group));
+  if (groups.size < 6) out.push({ file: "content/maths", field: "group", message: `${groups.size} groups, at least 6 needed` });
+  for (const skill of SKILLS) {
+    const n = of("drill").filter((d) => d.skill === skill).length;
+    if (n < 2) out.push({ file: "content/drills", field: "skill", message: `${n} drills for ${skill}, at least 2 needed` });
+  }
+  const ids = (type: string) => new Set(of(type).map((j) => j.id));
+  const refType: Record<string, string> = { opening: "case", estimation: "estimation", chart: "chart", conclusion: "case" };
+  for (const { file, json } of items) {
+    const d = json as any;
+    if (d?.type !== "diagnostic") continue;
+    d.parts.forEach((part: any, i: number) => {
+      const want = refType[part.kind];
+      if (want && !ids(want).has(part.ref)) out.push({ file, field: `parts[${i}].ref`, message: `no ${want} with id ${part.ref}` });
+    });
+  }
+  return out;
+}
+
+export function loadItems(dir: string): { file: string; json: unknown }[] {
+  const items: { file: string; json: unknown }[] = [];
+  for (const sub of Object.values(TYPE_DIRS)) {
+    const d = join(dir, sub);
+    if (!existsSync(d)) continue;
+    for (const f of readdirSync(d).filter((n) => n.endsWith(".json")).sort()) {
+      items.push({ file: relative(dir, join(d, f)), json: JSON.parse(readFileSync(join(d, f), "utf8")) });
+    }
+  }
+  return items;
 }
 
 export function lintDir(dir: string): Problem[] {
@@ -149,7 +192,7 @@ export function lintDir(dir: string): Problem[] {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const dir = process.argv[2] ?? join(new URL("..", import.meta.url).pathname, "content");
-  const problems = lintDir(dir);
+  const problems = [...lintDir(dir), ...countProblems(loadItems(dir))];
   if (problems.length) {
     for (const p of problems) console.error(formatProblem(p));
     console.error(`${problems.length} content problem(s)`);

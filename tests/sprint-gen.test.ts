@@ -15,12 +15,22 @@ const families = (): MathsFamily[] =>
 const INDEPENDENT: Record<string, (p: Record<string, number>) => number> = {
   "mf-margin-change": (p) => (p.revenue! * p.marginPct!) / 100,
   "mf-share-of-total": (p) => p.part! / p.total!,
+  "mf-price-after-discount": (p) => (p.price! * (100 - p.discPct!)) / 100,
+  "mf-reverse-percentage": (p) => (p.newPrice! * 100) / (100 + p.risePct!),
+  "mf-growth-next-year": (p) => (p.revenue! * (100 + p.growthPct!)) / 100,
+  "mf-compound-two-years": (p) => p.start! * (1 + p.growthPct! / 100) ** 2,
+  "mf-percent-change": (p) => ((p.newSales! - p.oldSales!) / p.oldSales!) * 100,
+  "mf-breakeven-units": (p) => p.fixed! / (p.price! - p.varCost!),
+  "mf-rate-per-hour": (p) => p.units! / p.hours!,
+  "mf-capacity-utilisation": (p) => (p.used! / p.capacity!) * 100,
+  "mf-output-total": (p) => p.perHour! * p.hours! * p.days!,
+  "mf-weighted-average": (p) => (p.n1! * p.p1! + p.n2! * p.p2!) / (p.n1! + p.n2!),
 };
 
 describe("sprint generation", () => {
-  it("[REQ-111] there are at least two sample families, each with an independent recomputation", () => {
+  it("[REQ-111] there are at least twelve families, each with an independent recomputation", () => {
     const fam = families();
-    expect(fam.length).toBeGreaterThanOrEqual(2);
+    expect(fam.length).toBeGreaterThanOrEqual(12);
     for (const f of fam) expect(INDEPENDENT[f.id], f.id).toBeTypeOf("function");
   });
   it("[REQ-111] [M1] reference equals an independent recomputation; same seed gives equal items", async () => {
