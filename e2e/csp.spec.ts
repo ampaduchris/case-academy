@@ -15,22 +15,24 @@ test("[REQ-005] the browser blocks eval, an inline script and a request to anoth
   const out = await page.evaluate(async () => {
     const seen: string[] = [];
     document.addEventListener("securitypolicyviolation", (e) => seen.push(e.violatedDirective));
-    let evalError = "none";
-    try { eval("1 + 1"); } catch (e) { evalError = (e as Error).name; }
-    try { new Function("return 1")(); } catch { /* blocked */ }
-    (window as unknown as { __ran?: boolean }).__ran = false;
+    // Playwright runs this function through the debugger protocol, which skips the policy for code it calls
+    // directly. A string timer and a new script element are started by the page itself, so the policy applies.
+    const w = window as unknown as { __ran?: boolean; __evalRan?: boolean };
+    w.__ran = false;
+    w.__evalRan = false;
+    setTimeout("window.__evalRan = true", 0);
     const s = document.createElement("script");
     s.textContent = "window.__ran = true";
     document.head.appendChild(s);
     let fetchError = "none";
     try { await fetch("https://example.invalid/x"); } catch (e) { fetchError = (e as Error).name; }
     await new Promise((r) => setTimeout(r, 100));
-    return { evalError, ran: (window as unknown as { __ran?: boolean }).__ran, fetchError, seen };
+    return { evalRan: w.__evalRan, ran: w.__ran, fetchError, seen };
   });
-  expect(out.evalError).toBe("EvalError");
+  expect(out.evalRan).toBe(false);
   expect(out.ran).toBe(false);
   expect(out.fetchError).toBe("TypeError");
-  expect(out.seen).toEqual(expect.arrayContaining(["script-src", "connect-src"]));
+  expect(out.seen).toEqual(expect.arrayContaining(["script-src", "script-src-elem", "connect-src"]));
 });
 
 test("[REQ-004] the page loads no image, font, style or script from another origin", async ({ page }) => {
