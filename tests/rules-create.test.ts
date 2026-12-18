@@ -56,8 +56,31 @@ describe("Create rules", () => {
     ["groups declared first", "Two groups: longer hours and more output. Longer hours: open evenings; start earlier. More output: add a chair, so that dentists do fewer cleans; shorten check-ups.", { I: 4, G: 2, R: 1 }],
     ["a clause that only names a group is a group", "On the cost side. Cut waste. On the revenue side. Raise prices.", { I: 2, G: 2, R: 0 }],
     ["semicolons with one reason", "Discount late in the day because unsold bread is thrown away; donate the rest; stop baking slow lines; bake some lines to order; sell surplus through an app.", { I: 5, G: 0, R: 1 }],
+    ["questions and exclamations end an idea", "Bake less! Discount late? Donate the rest.", { I: 3, G: 0, R: 0 }],
+    ["two-digit and bracketed markers, with blank lines", "9) forecast demand\n\n10. discount late\n 11. donate the rest", { I: 3, G: 0, R: 0 }],
+    ["the larger of the groups announced and the groups labelled", "Three groups: costs, sales and waste. Costs: bake less. Sales: raise prices.", { I: 2, G: 3, R: 0 }],
+    ["a list with a clause of more than 12 words stays one idea", "Bake less, discount late, and ask each of the shops to send its own forecast to the bakery by noon.", { I: 1, G: 0, R: 0 }],
     ["three short clauses", "Bake less, discount late, and donate.", { I: 3, G: 0, R: 0 }],
   ];
+  const order: [string, string, boolean][] = [
+    ["no group", "Discount late; donate the rest.", false],
+    ["a label before its ideas", "Cost side: cut waste; renegotiate rent.", true],
+    ["a label alone on its line", "Costs:\ncut waste; renegotiate rent", true],
+    ["a label after the first idea", "Donate the rest. Cost side: cut waste; renegotiate rent.", false],
+    ["a spoken group before its ideas", "On the cost side. Cut waste.", true],
+    ["a spoken group after the first idea", "Donate the rest. On the cost side. Cut waste.", false],
+    ["groups announced after the first idea", "Donate the rest. Two groups: costs and revenue. Costs: cut waste.", true],
+  ];
+  for (const [name, text, want] of order) {
+    it(`[REQ-071] groups named first: ${name} gives ${want}`, () => {
+      expect(countIdeas(text).groupsFirst).toBe(want);
+    });
+  }
+  it("[REQ-071] a label is at most four words with no digit; anything longer is an idea", () => {
+    expect(countIdeas("Things we do on site: cut waste; bake less.")).toMatchObject({ I: 2, G: 0 });
+    expect(countIdeas("Things done on site: cut waste; bake less.")).toMatchObject({ I: 2, G: 1 });
+    expect(countIdeas("Option 1: cut waste; bake less.")).toMatchObject({ I: 2, G: 0 });
+  });
   for (const [name, text, want] of idea) {
     it(`[REQ-071] idea counting: ${name}`, () => {
       expect(countIdeas(text)).toMatchObject(want);

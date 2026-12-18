@@ -57,6 +57,39 @@ describe("sprint generation", () => {
     expect(s1).toEqual(s2);
     expect(s1.map((i) => i.question)).not.toEqual(s3.map((i) => i.question));
   });
+  it("[REQ-111] a question shows every drawn value and leaves no placeholder", () => {
+    for (const f of families()) {
+      for (const seed of [1, 2, 3]) {
+        const item = generateItem(f, seed);
+        const want = Object.entries(item.params).reduce((q, [k, v]) => q.split(`{${k}}`).join(String(v)), f.question);
+        expect(item.question, f.id).toBe(want);
+        expect(item.question, f.id).not.toMatch(/[{}]|undefined/);
+      }
+    }
+  });
+  it("[REQ-111] drawn values stay in range, sit on a step, and reach both ends", () => {
+    const f: MathsFamily = { ...families()[0]!, question: "{a} {b}", formula: "a + b", params: { a: { min: 10, max: 30, step: 10 }, b: { min: 1, max: 3 } } };
+    const drawn = Array.from({ length: 200 }, (_, seed) => generateItem(f, seed).params);
+    expect([...new Set(drawn.map((p) => p.a!))].sort((x, y) => x - y)).toEqual([10, 20, 30]);
+    expect([...new Set(drawn.map((p) => p.b!))].sort((x, y) => x - y)).toEqual([1, 2, 3]);
+  });
+  it("[REQ-111] a sprint repeats no family until all are used, varies the order by seed, and ignores the order of the files", () => {
+    const fam = families().slice(0, 12);
+    const ids = (seed: number, list = fam, n = 12) => generateSprint(list, seed, { n }).map((i) => i.familyId);
+    expect(new Set(ids(5)).size).toBe(12);
+    expect(new Set(ids(5, fam, 24).slice(12)).size).toBe(12);
+    expect(ids(5)).not.toEqual(ids(6));
+    expect(ids(5)).not.toEqual([...ids(5)].sort());
+    expect(ids(5, [...fam].reverse())).toEqual(ids(5));
+    expect(new Set(Array.from({ length: 60 }, (_, s) => ids(s)[0])).size).toBe(12);
+    expect(generateSprint(fam, 5, { groups: ["no such group"] })).toEqual([]);
+  });
+  it("[REQ-111] two items of one family in a sprint draw different values", () => {
+    const f = families().find((x) => x.id === "mf-growth-next-year")!;
+    const items = generateSprint([f], 5);
+    expect(items).toHaveLength(10);
+    expect(new Set(items.map((i) => i.question)).size).toBeGreaterThan(5);
+  });
   it("[REQ-111] a sprint with chosen groups draws only from them", () => {
     const fam = families();
     const g = fam[0]!.group;
@@ -69,5 +102,14 @@ describe("sprint generation", () => {
     expect(() => evalFormula("a + c", { a: 1 })).toThrow(/c/);
     expect(() => evalFormula("process.exit()", {})).toThrow();
     expect(() => evalFormula("1 / 0", {})).toThrow(/finite/);
+    expect(evalFormula("2.25 * 4 ", {})).toBe(9);
+    expect(evalFormula("+3 - -2", {})).toBe(5);
+    expect(evalFormula("20 - 5 - 3", {})).toBe(12);
+    expect(() => evalFormula("2 +", {})).toThrow(/ends early/);
+    expect(() => evalFormula("(2 + 1", {})).toThrow(/missing \)/);
+    expect(() => evalFormula("(2 1)", {})).toThrow(/missing \)/);
+    expect(() => evalFormula("2 * )", {})).toThrow(/unexpected \)/);
+    expect(() => evalFormula("2 3", {})).toThrow(/unexpected token/);
+    expect(() => evalFormula("2 ^ 3", {})).toThrow(/unexpected character at 1/);
   });
 });

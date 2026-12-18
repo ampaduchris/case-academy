@@ -17,22 +17,30 @@ function cells() {
 }
 
 describe("calibration, hold-out set", () => {
-  const rows = cells();
-  const inBand = rows.filter((r) => r.err === 0).length / rows.length;
-  const mean = rows.reduce((a, r) => a + r.err, 0) / rows.length;
-  const worst = Math.max(...rows.map((r) => Math.abs(r.err)));
-  console.log(`hold-out: ${rows.length} cells, ${(inBand * 100).toFixed(1)}% in band, mean signed error ${mean.toFixed(3)}, largest miss ${worst}`);
+  // Scored inside each test, not while the file loads: Stryker ties a mutant to the tests that reach it.
+  const result = () => {
+    const rows = cells();
+    const inBand = rows.filter((r) => r.err === 0).length / rows.length;
+    const mean = rows.reduce((a, r) => a + r.err, 0) / rows.length;
+    const worst = Math.max(...rows.map((r) => Math.abs(r.err)));
+    return { rows, inBand, mean, worst };
+  };
   it("[REQ-102] the hold-out set has 10 transcripts", () => {
     expect(loadGolden("holdout")).toHaveLength(10);
+    const { rows, inBand, mean, worst } = result();
+    console.log(`hold-out: ${rows.length} cells, ${(inBand * 100).toFixed(1)}% in band, mean signed error ${mean.toFixed(3)}, largest miss ${worst}`);
   });
   it("[REQ-102] at least 85% of cells are in band", () => {
+    const { inBand } = result();
     expect(inBand).toBeGreaterThanOrEqual(0.85);
   });
   it("[REQ-102] the mean signed error is from -0.3 to +0.3", () => {
+    const { mean } = result();
     expect(mean).toBeGreaterThanOrEqual(-0.3);
     expect(mean).toBeLessThanOrEqual(0.3);
   });
   it("[REQ-102] no cell is more than 1 point outside its band", () => {
+    const { worst } = result();
     expect(worst).toBeLessThanOrEqual(1);
   });
 });
