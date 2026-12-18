@@ -2,11 +2,13 @@
 
 Interviewer-led case interview practice with inspectable rubric scoring, maths sprints and a sprint planner. Every score shows the words that produced it.
 
-Status: active.
+Status: released, dependencies reviewed monthly.
 
 ## Demo
 
-A 60-second recording is added in the release session (3.10). Until then there is no recording and no live page.
+A 60-second recording of the app, made with Playwright by `scripts/record-demo.mjs`: [docs/demo/demo.webm](docs/demo/demo.webm). It shows a timed interview turn, the rubric, the sprint plan, the sources and the settings page. The recording was not frame-checked by the agent; the owner watches it before merging.
+
+Live page: https://ampaduchris.github.io/case-academy/ (after the owner enables GitHub Pages).
 
 ## Install
 

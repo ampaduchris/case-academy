@@ -66,7 +66,7 @@ describe("continuous integration", () => {
     expect(sl[0]!.limit).toBe("250 kB");
     expect(sl[0]!.gzip).toBe(true);
   });
-  it("[REQ-203] Stryker targets the scorer and the maths with a 70% break threshold, weekly and on request", () => {
+  it("[REQ-203] Stryker targets the scorer and the maths with a 70% break threshold, on request only", () => {
     const sc = json("stryker.config.json");
     expect([...sc.mutate].sort()).toEqual(["src/maths/**/*.ts", "src/scorer/**/*.ts"]);
     expect(sc.thresholds.break).toBe(70);
@@ -75,7 +75,7 @@ describe("continuous integration", () => {
     expect(sc.ignoreStatic).toBeUndefined();
     const job = jobs(ci())["mutation"] ?? "";
     expect(job).toMatch(/stryker run/);
-    expect(job).toMatch(/schedule/);
+    expect(job).not.toMatch(/schedule/);
     expect(job).toMatch(/workflow_dispatch/);
     expect(job).toMatch(/timeout-minutes:/);
   });
@@ -83,7 +83,7 @@ describe("continuous integration", () => {
     const text = ci();
     expect(text).toMatch(/node-version: \["22", "24"\]/);
     expect(text).toMatch(/^permissions:\n {2}contents: read$/m);
-    expect(text).toMatch(/cron:/);
+    expect(text).not.toMatch(/cron:|schedule:/);
     expect(text).toMatch(/cancel-in-progress: true/);
     for (const [name, body] of Object.entries(jobs(text))) {
       expect(body, `job ${name}`).toMatch(/timeout-minutes:\s*\d+/);
