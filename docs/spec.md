@@ -781,6 +781,7 @@ The three private calibration transcripts were read against the rule tables for 
 | N6 | Browser speech synthesis voices differ by device; quality of audio episodes is untested. | Manual check on two browsers before release, recorded in the BUILD-LOG |
 | N7 | The Lighthouse floor has not been tried with this stack. The scaffold bundle is 5.0 kilobytes after gzip against a 250 kilobyte budget (section 16.4 note), but the app is not built yet. | REQ-200 and REQ-201 in continuous integration from session 3.4 |
 | N8 | Names in `content/banned-names.txt` are a public list written for this repository. It is a different file from the private denylist and catches less. | The scrubber stays the control for private terms |
+| N9 | REQ-167: the review eval has never run on a real model. No baseline file is committed and the release bar of 8 of 10 is unmeasured. The runner is tested on arithmetic and canned answers only. | Owner ruling, GATE 3.8-C (DEV-039): v1.0 releases with this NOT VERIFIED, and the README says so. Closed by an owner run |
 
 ### 16.4 Changes made on adoption (17 Dec 2026, session 3.2)
 
