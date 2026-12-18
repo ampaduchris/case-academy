@@ -151,19 +151,38 @@ export function bannedNameScan(root: string = ROOT): Problem[] {
   return bannedNameProblems(files, names);
 }
 
-/** String literals of a TypeScript source, for the em dash and praise rules over scorer and interface text. */
-export function stringLiterals(src: string): string[] {
-  return [...src.matchAll(/"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)].map((m) => m[1] ?? m[2] ?? "").filter((s) => s.includes(" "));
+/** Quoted strings of a TypeScript source (double, single, backtick). With `all`, one-word strings too. */
+function quoted(src: string): string[] {
+  return [...src.matchAll(/"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\]|\\.)*)`/g)].map((m) => m[1] ?? m[2] ?? m[3] ?? "");
 }
 
-/** REQ-093 and REQ-187 over the scorer and interface source: praise, verdict words, em dashes, spelling. */
+/** Text between JSX tags: plain words and punctuation only, so code between a `>` and a `<` is not read. `{...}` is skipped. */
+export function jsxText(src: string): string[] {
+  return [...src.matchAll(/>([A-Za-z0-9\s.,'\u2019:!?\u00a3%\/\-\u2014]*[A-Za-z][A-Za-z0-9\s.,'\u2019:!?\u00a3%\/\-\u2014]*)</g)]
+    .map((m) => m[1]!.trim())
+    .filter((t) => /[A-Za-z]{2}/.test(t));
+}
+
+/** Text the spelling and em dash rules read: quoted strings with a space (any quote), and JSX text. */
+export function stringLiterals(src: string): string[] {
+  return quoted(src).filter((s) => s.includes(" "));
+}
+
+/** REQ-093 and REQ-187 over one source file: praise in any quoted string or JSX text, one word too; em dashes and spelling where there is a space. */
+export function sourceProblemsFor(file: string, src: string, style: Style): Problem[] {
+  const looser = { ...style, glossary: {} };
+  const spaced = [...stringLiterals(src), ...jsxText(src)];
+  const out = textProblems(file, spaced.map((t, i) => ({ field: `string ${i + 1}`, text: t })), looser);
+  const all = [...quoted(src), ...jsxText(src)].filter((t) => t && !spaced.includes(t));
+  const praise = textProblems(file, all.map((t, i) => ({ field: `word ${i + 1}`, text: t })), { ...looser, bannedPhrases: style.bannedPhrases }).filter((p) => p.message.startsWith("praise"));
+  return [...out, ...praise];
+}
+
+/** REQ-093 and REQ-187 over the scorer and interface source. */
 export function sourceTextProblems(root: string = ROOT, style: Style = loadStyle(root)): Problem[] {
-  const out: Problem[] = [];
-  for (const { file, text } of walkText(join(root, "src"), root).filter((f) => /\.tsx?$/.test(f.file))) {
-    const spans = stringLiterals(text).map((t, i) => ({ field: `string ${i + 1}`, text: t }));
-    for (const p of textProblems(file, spans, { ...style, glossary: {} })) out.push(p);
-  }
-  return out;
+  return walkText(join(root, "src"), root)
+    .filter((f) => /\.tsx?$/.test(f.file))
+    .flatMap((f) => sourceProblemsFor(f.file, f.text, style));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

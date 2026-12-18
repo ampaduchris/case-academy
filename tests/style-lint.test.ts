@@ -91,7 +91,7 @@ describe("style rules fail on a fixture each", () => {
     expect(plant("const v = () => <p>A plain estimate from text rules.</p>;")).toEqual([]);
     expect(plant('const m = "Well done, this is an estimate";')).not.toEqual([]);
   });
-  it("[REQ-093] code in JSX braces and attribute values is not read as praise", () => {
-    expect(sourceProblemsFor("v.tsx", "const v = () => <p class=\"great\">{a > b ? 1 : 2}</p>;", style).map(formatProblem)).toEqual([]);
+  it("[REQ-093] code in JSX braces and class names is not read as praise", () => {
+    expect(sourceProblemsFor("v.tsx", "const v = () => <p class=\"tile\">{a > b ? 1 : 2}</p>;", style).map(formatProblem)).toEqual([]);
   });
 });

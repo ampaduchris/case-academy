@@ -1,4 +1,5 @@
 // Clarification topics and data on request (spec 7.2). Pure functions of one candidate turn.
+import { isVagueRequest } from "../scorer/vague";
 import { matchesAny, matchesTerm } from "../scorer/text";
 
 export const VAGUE_LINE = "On what specifically?";
@@ -8,7 +9,6 @@ export interface Topic { id: string; terms: string[]; answer: string }
 export interface DataItem { id: string; keywords: string[]; need?: number; text: string }
 
 const REQUEST_FRAME = /\b(can i|could i|may i|do we|what|how)\b/i;
-const VAGUE_NOUN = /\b(data|information|numbers|figures)\b/i;
 
 export const isRequest = (say: string): boolean => say.includes("?") || REQUEST_FRAME.test(say);
 
@@ -30,5 +30,5 @@ export function requestData(say: string, data: DataItem[], unlocked: string[]): 
   const anyKeyword = data.some((d) => hits(d) > 0);
   const unlock = data.filter((d) => !unlocked.includes(d.id) && hits(d) >= (d.need ?? 1)).slice(0, 2).map((d) => d.id);
   if (anyKeyword) return { unlock, line: null };
-  return { unlock: [], line: VAGUE_NOUN.test(say) ? VAGUE_LINE : NONE_LINE };
+  return { unlock: [], line: isVagueRequest(say) ? VAGUE_LINE : NONE_LINE };
 }

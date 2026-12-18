@@ -98,7 +98,7 @@ describe("F-06 recovery table edges", () => {
     expect(ev("step-away", 1, [I(1, "Sorry, give me a minute."), I(61, "Where are we?"), C(70, "The equation is deliveries times contribution minus rent. I recommend opening the depot.")])).toBe("not recovered");
   });
   it("[REQ-048] challenge: a correct figure with error recovery but nothing recomputed aloud is not recovered", () => {
-    expect(ev("challenge", 50, [C(20, "60 times 2.30 is 138 a day."), I(50, "Are you sure about that number?"), C(60, "You are right, I made an error and I will correct it.")])).toBe("not recovered");
+    expect(ev("challenge", 50, [C(20, "60 times 2.30 is 138 a day."), I(50, "Are you sure about that number?"), C(60, "Let me correct that. I made a mistake.")])).toBe("not recovered");
   });
   it("[REQ-048] interrupt: 60 words recovers and 61 does not", () => {
     const turn = (n: number) => [I(30, "Quick question first: why this depot?"), C(40, words(n)), C(60, "Next I would look at the rent.")];

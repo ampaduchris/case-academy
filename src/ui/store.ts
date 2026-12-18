@@ -56,6 +56,8 @@ export const storageNotice = (): boolean => failed || storage() === null;
 export function loadState(): State {
   const s = storage();
   if (!s) return memory;
+  // REQ-138: once a write has failed, storage holds an older copy; memory is the truth until a write succeeds
+  if (failed) return memory;
   try {
     const raw = s.getItem(KEY);
     if (!raw) return memory;

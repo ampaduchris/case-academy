@@ -4,6 +4,7 @@ import type { ContentItem } from "../engine/practice";
 import { toScorerItem } from "../engine/practice";
 import { rng } from "../maths/sprint";
 import { analyse } from "../scorer/analysis";
+import { CUT_MINUTES, limitAfterCut } from "../scorer/clock";
 import { detect } from "../scorer/signals";
 import { STAGES, type Attempt, type Stage, type Turn } from "../scorer/types";
 import { isRequest, matchTopics, requestData } from "./match";
@@ -237,8 +238,7 @@ export function takeTurn(s0: Session, item: ContentItem, text: string, t0: numbe
       if (ev.type === "time-cut") {
         due = ev.when === "compute" ? s.unlocked.length >= 2 || s.candCount >= 5 : info.evidence.has("Ask") || info.evidence.has("Build") || s.candCount >= 2;
         if (due) {
-          const rem = s.limitS - at;
-          if (rem > 60) s.limitS = at + Math.max(60, rem - (ev.minutes ?? 5) * 60);
+          s.limitS = limitAfterCut(s.limitS, at, ev.minutes ?? CUT_MINUTES);
           eventLine = LINES.timeCut;
         }
       } else if (ev.type === "challenge") {
