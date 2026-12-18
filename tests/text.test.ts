@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { extractFigures } from "../src/scorer/figures";
 import { clean, countFillers, matchesTerm, normalise, sentences, wordCount } from "../src/scorer/text";
 
 describe("scorer text helpers", () => {
@@ -16,6 +17,11 @@ describe("scorer text helpers", () => {
   it("[REQ-056] detectors read lower case text with the fillers and the commas around them removed", () => {
     expect(clean("Um, so, uh,  I would, you know, open.")).toBe("so, i would, open.");
     expect(clean("It is, like, big, ummm , yes.")).toBe("it is, big, yes.");
+  });
+  it("[REQ-056] [REQ-057] a filler that starts a sentence keeps the space after the full stop, so two figures stay two", () => {
+    expect(clean("The rent is £40. Um, 90 people come.")).toBe("the rent is £40. 90 people come.");
+    expect(extractFigures(clean("The rent is £40. Um, 90 people come.")).map((f) => f.value)).toEqual([40, 90]);
+    expect(clean("Is it 40? Uh, 90!")).toBe("is it 40? 90!");
   });
   it("[REQ-073] words and fillers are counted over any white space, whatever the case", () => {
     expect(wordCount("  one   two\nthree ")).toBe(3);

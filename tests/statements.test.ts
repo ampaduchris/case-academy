@@ -28,6 +28,7 @@ const cases: [string, string, [computed: number, stated: number][]][] = [
   ["an operation with no second number is not a sum", "40 times is 3,600", []],
   ["a division by nought is not a sum", "40 divided by 0 is 3,600", []],
   ["an operation with no first number is not a sum", "times 90 is 3,600", []],
+  ["a comma after a number does not join it to the next word", "40 times 90, about 3,200", [[3600, 3200]]],
 ];
 
 describe("spoken sums", () => {
