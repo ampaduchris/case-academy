@@ -8,7 +8,7 @@ Status: released, dependencies reviewed monthly.
 
 A 60-second recording of the app, made with Playwright by `scripts/record-demo.mjs`: [docs/demo/demo.webm](docs/demo/demo.webm). It shows a timed interview turn, the rubric, the sprint plan, the sources and the settings page. The recording was not frame-checked by the agent; the owner watches it before merging.
 
-Live page: https://ampaduchris.github.io/case-academy/ (after the owner enables GitHub Pages).
+Live page: https://ampaduchris.github.io/case-academy/
 
 ## Install
 
