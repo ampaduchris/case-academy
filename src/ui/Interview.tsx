@@ -92,7 +92,7 @@ function InterviewPage() {
         </section>
       );
     }
-    return <ScorecardView card={phase.card} events={phase.attempt?.events} backHref="#/interview" />;
+    return <ScorecardView card={phase.card} events={phase.attempt?.events} backHref="#/interview" {...(phase.attempt && item ? { review: { attempt: phase.attempt, prompt: item.prompt ?? "" } } : {})} />;
   }
 
   if (phase.name === "setup") {

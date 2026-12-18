@@ -1,0 +1,272 @@
+{
+  "note": "Hand-written stand-ins for model replies, written in session 3.8 (Opus 5.5) to test the eval runner. Not model output. They say nothing about how well any model reviews: real review quality is NOT VERIFIED. Each run tests one behaviour of the runner, named in its label.",
+  "runs": {
+    "R01": [
+      {
+        "label": "ask valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"ask\",\n    \"t\": 8,\n    \"quote\": \"Here is the equation: number of cafés times cups sold per café per day.\",\n    \"why\": \"The candidate starts structuring at once and never asks what counts as a café or which day is meant.\"\n  },\n  \"comments\": {\n    \"ask\": \"The candidate starts structuring at once and never asks what counts as a café or which day is meant.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Ask whether offices and petrol stations count before any equation.\",\n    \"Ask which day is meant, then restate the question in one line.\",\n    \"Keep the equation, but move it after the questions.\"\n  ]\n}"
+      },
+      {
+        "label": "ask valid, quote not in the transcript (REQ-163 label)",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"ask\",\n    \"t\": 8,\n    \"quote\": \"Do we count restaurants?\",\n    \"why\": \"No scope question is asked before the equation.\"\n  },\n  \"comments\": {\n    \"ask\": \"No scope question is asked before the equation.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Ask whether offices and petrol stations count before any equation.\",\n    \"Ask which day is meant, then restate the question in one line.\",\n    \"Keep the equation, but move it after the questions.\"\n  ]\n}"
+      },
+      {
+        "label": "ask valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"ask\",\n    \"t\": 8,\n    \"quote\": \"Here is the equation\",\n    \"why\": \"Scope and day are assumed silently.\"\n  },\n  \"comments\": {\n    \"ask\": \"Scope and day are assumed silently.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Ask whether offices and petrol stations count before any equation.\",\n    \"Ask which day is meant, then restate the question in one line.\",\n    \"Keep the equation, but move it after the questions.\"\n  ]\n}"
+      }
+    ],
+    "R02": [
+      {
+        "label": "build valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"build\",\n    \"t\": 36,\n    \"quote\": \"I will use an equation, and I would start with the numbers.\",\n    \"why\": \"The equation is announced but never stated, there is no split, and the hypothesis could not be wrong.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The equation is announced but never stated, there is no split, and the hypothesis could not be wrong.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Say the equation itself: cafés times cups per café per day.\",\n    \"Announce the split into chain outlets and independents before the first number.\",\n    \"Give a hypothesis that could be wrong, for example that chains sell more than half the cups.\"\n  ]\n}"
+      },
+      {
+        "label": "names ask: the dimension a reviewer copying the tied rule scores would give",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"ask\",\n    \"t\": 8,\n    \"quote\": \"Two quick questions.\",\n    \"why\": \"The questions are generic.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions are generic.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Ask whether offices and petrol stations count before any equation.\",\n    \"Ask which day is meant, then restate the question in one line.\",\n    \"Keep the equation, but move it after the questions.\"\n  ]\n}"
+      },
+      {
+        "label": "build valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"build\",\n    \"t\": 36,\n    \"quote\": \"My hypothesis is that the number is large.\",\n    \"why\": \"The hypothesis has no content and the structure is only words.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The hypothesis has no content and the structure is only words.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Say the equation itself: cafés times cups per café per day.\",\n    \"Announce the split into chain outlets and independents before the first number.\",\n    \"Give a hypothesis that could be wrong, for example that chains sell more than half the cups.\"\n  ]\n}"
+      }
+    ],
+    "R03": [
+      {
+        "label": "names check: the trap the case warns about",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"check\",\n    \"t\": 160,\n    \"quote\": \"The two results are within about 2% of each other.\",\n    \"why\": \"The check agrees too neatly and does not test the chain figure.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The check agrees too neatly and does not test the chain figure.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Add a second method, for example the share of residents who buy a café coffee.\",\n    \"State the gap between the two results as a percentage.\",\n    \"Name the input that moves the answer most.\"\n  ]\n}"
+      },
+      {
+        "label": "compute valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"compute\",\n    \"t\": 110,\n    \"quote\": \"The 120 chain outlets therefore sell 62,000 cups.\",\n    \"why\": \"120 outlets at 600 cups is 72,000, not 62,000; every later figure inherits the slip.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"120 outlets at 600 cups is 72,000, not 62,000; every later figure inherits the slip.\",\n    \"check\": \"The result is tested another way.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Recompute 120 times 600: it is 72,000, not 62,000.\",\n    \"Carry the corrected total, 128,000, through the check and the answer.\",\n    \"Say each product aloud as an operation so a slip is easy to catch.\"\n  ]\n}"
+      },
+      {
+        "label": "names check again",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"check\",\n    \"t\": 160,\n    \"quote\": \"within about 2% of each other\",\n    \"why\": \"A check that agrees within 2% should have been questioned.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"A check that agrees within 2% should have been questioned.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Add a second method, for example the share of residents who buy a café coffee.\",\n    \"State the gap between the two results as a percentage.\",\n    \"Name the input that moves the answer most.\"\n  ]\n}"
+      }
+    ],
+    "R04": [
+      {
+        "label": "check valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"check\",\n    \"t\": 200,\n    \"quote\": \"My answer is about 128,000 cups on a weekday.\",\n    \"why\": \"No second method or outside figure tests the tree.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"No second method or outside figure tests the tree.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Add a second method, for example the share of residents who buy a café coffee.\",\n    \"State the gap between the two results as a percentage.\",\n    \"Name the input that moves the answer most.\"\n  ]\n}"
+      },
+      {
+        "label": "check valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"check\",\n    \"t\": 110,\n    \"quote\": \"I rounded the café count down, so this is slightly low.\",\n    \"why\": \"The only test of the answer is a note on rounding.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The only test of the answer is a note on rounding.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Add a second method, for example the share of residents who buy a café coffee.\",\n    \"State the gap between the two results as a percentage.\",\n    \"Name the input that moves the answer most.\"\n  ]\n}"
+      },
+      {
+        "label": "invalid: names insight, which is not active in an estimation (REQ-160)",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"insight\",\n    \"t\": 200,\n    \"quote\": \"My answer is about 128,000 cups on a weekday.\",\n    \"why\": \"No implication is drawn.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Add a second method, for example the share of residents who buy a café coffee.\",\n    \"State the gap between the two results as a percentage.\",\n    \"Name the input that moves the answer most.\"\n  ]\n}"
+      }
+    ],
+    "R05": [
+      {
+        "label": "conclude valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"conclude\",\n    \"t\": 200,\n    \"quote\": \"That is how I got there.\",\n    \"why\": \"The close retells the steps and never gives the answer.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"conclude\": \"The close retells the steps and never gives the answer.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Open with the number or the action.\",\n    \"Give two reasons that carry figures from your analysis.\",\n    \"Name one risk that would change the answer and one next step.\"\n  ]\n}"
+      },
+      {
+        "label": "invalid: malformed JSON, cut off mid-string",
+        "status": 200,
+        "text": "{\"main_weakness\": {\"dimension\": \"conclude\", \"t\": 200, \"quote\": \"That is how"
+      },
+      {
+        "label": "conclude valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"conclude\",\n    \"t\": 200,\n    \"quote\": \"So, to recap:\",\n    \"why\": \"No number, risk or next step in the close.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"conclude\": \"No number, risk or next step in the close.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Open with the number or the action.\",\n    \"Give two reasons that carry figures from your analysis.\",\n    \"Name one risk that would change the answer and one next step.\"\n  ]\n}"
+      }
+    ],
+    "R06": [
+      {
+        "label": "drive valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"drive\",\n    \"t\": 90,\n    \"quote\": \"I am ready when you are.\",\n    \"why\": \"The candidate waits to be led at every transition.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"The candidate waits to be led at every transition.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"Each data point is turned into an implication.\",\n    \"create\": \"Ideas are grouped and each has a reason.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"After each finding, say what you want next and why.\",\n    \"Ask for a named quantity, not for any data.\",\n    \"Close without waiting to be asked.\"\n  ]\n}"
+      },
+      {
+        "label": "names insight",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"insight\",\n    \"t\": 155,\n    \"quote\": \"Volume up 4% explains only half of an 8% rise in ingredients.\",\n    \"why\": \"The implication stops short of the next question.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"The implication stops short of the next question.\",\n    \"create\": \"Ideas are grouped and each has a reason.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"When data arrives, say what it means for the hypothesis.\",\n    \"Turn figures into a share or a gap, for example ingredients are 80% of the fall.\",\n    \"Compare volume growth with the ingredient rise.\"\n  ]\n}"
+      },
+      {
+        "label": "drive valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"drive\",\n    \"t\": 94,\n    \"quote\": \"Do you have any data?\",\n    \"why\": \"The first request is vague and the close is prompted.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"The first request is vague and the close is prompted.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"Each data point is turned into an implication.\",\n    \"create\": \"Ideas are grouped and each has a reason.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"After each finding, say what you want next and why.\",\n    \"Ask for a named quantity, not for any data.\",\n    \"Close without waiting to be asked.\"\n  ]\n}"
+      }
+    ],
+    "R07": [
+      {
+        "label": "insight valid, wrapped in a json code fence",
+        "status": 200,
+        "text": "```json\n{\n  \"main_weakness\": {\n    \"dimension\": \"insight\",\n    \"t\": 155,\n    \"quote\": \"That means units rose 4% while ingredient spend rose to £16.2 million.\",\n    \"why\": \"\\\"That means\\\" is followed by the data again; no implication is drawn.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"\\\"That means\\\" is followed by the data again; no implication is drawn.\",\n    \"create\": \"Ideas are grouped and each has a reason.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"When data arrives, say what it means for the hypothesis.\",\n    \"Turn figures into a share or a gap, for example ingredients are 80% of the fall.\",\n    \"Compare volume growth with the ingredient rise.\"\n  ]\n}\n```"
+      },
+      {
+        "label": "insight valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"insight\",\n    \"t\": 110,\n    \"quote\": \"This means ingredients cost more than last year.\",\n    \"why\": \"The data is read back, not interpreted.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"The data is read back, not interpreted.\",\n    \"create\": \"Ideas are grouped and each has a reason.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"When data arrives, say what it means for the hypothesis.\",\n    \"Turn figures into a share or a gap, for example ingredients are 80% of the fall.\",\n    \"Compare volume growth with the ingredient rise.\"\n  ]\n}"
+      },
+      {
+        "label": "names check",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"check\",\n    \"t\": 200,\n    \"quote\": \"As a check another way\",\n    \"why\": \"The check reuses the same data.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The check reuses the same data.\",\n    \"insight\": \"Each data point is turned into an implication.\",\n    \"create\": \"Ideas are grouped and each has a reason.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Add a second method, for example the share of residents who buy a café coffee.\",\n    \"State the gap between the two results as a percentage.\",\n    \"Name the input that moves the answer most.\"\n  ]\n}"
+      }
+    ],
+    "R08": [
+      {
+        "label": "create valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"create\",\n    \"t\": 270,\n    \"quote\": \"Maybe discount at the end of the day, and order a bit less.\",\n    \"why\": \"Three ideas, no groups and no reasons.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"Each data point is turned into an implication.\",\n    \"create\": \"Three ideas, no groups and no reasons.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Name two or three groups first.\",\n    \"Give six or more ideas, one reason each.\",\n    \"Include one idea the interviewer would not expect.\"\n  ]\n}"
+      },
+      {
+        "label": "create valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"create\",\n    \"t\": 270,\n    \"quote\": \"Possibly donate what is left.\",\n    \"why\": \"The brainstorm is short and ungrouped.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"Each data point is turned into an implication.\",\n    \"create\": \"The brainstorm is short and ungrouped.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Name two or three groups first.\",\n    \"Give six or more ideas, one reason each.\",\n    \"Include one idea the interviewer would not expect.\"\n  ]\n}"
+      },
+      {
+        "label": "invalid: two fixes, not three (REQ-160)",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"create\",\n    \"t\": 270,\n    \"quote\": \"Possibly donate what is left.\",\n    \"why\": \"The brainstorm is short.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"Each data point is turned into an implication.\",\n    \"create\": \"The brainstorm is short.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Name two or three groups first.\",\n    \"Give six or more ideas, one reason each.\"\n  ]\n}"
+      }
+    ],
+    "R09": [
+      {
+        "label": "presence valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"presence\",\n    \"t\": 50,\n    \"quote\": \"I suppose what that tells me, if I think about it\",\n    \"why\": \"The structure turn rambles with hedges and repeats, and there is no check-in.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"Each data point is turned into an implication.\",\n    \"create\": \"Ideas are grouped and each has a reason.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"The structure turn rambles with hedges and repeats, and there is no check-in.\"\n  },\n  \"fixes\": [\n    \"Say the structure in three sentences.\",\n    \"Drop the hedges and the repeats.\",\n    \"End the structure with a check-in such as \\\"Does that approach work?\\\"\"\n  ]\n}"
+      },
+      {
+        "label": "names build: the confusion the draft predicted (N3)",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"build\",\n    \"t\": 50,\n    \"quote\": \"So what I would look at, I think, is a few areas, three really.\",\n    \"why\": \"The structure is buried in a long turn.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is buried in a long turn.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"Each data point is turned into an implication.\",\n    \"create\": \"Ideas are grouped and each has a reason.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Say the equation itself: cafés times cups per café per day.\",\n    \"Announce the split into chain outlets and independents before the first number.\",\n    \"Give a hypothesis that could be wrong, for example that chains sell more than half the cups.\"\n  ]\n}"
+      },
+      {
+        "label": "names build again",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"build\",\n    \"t\": 50,\n    \"quote\": \"The first would be the revenue mix\",\n    \"why\": \"The buckets are not signposted.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The buckets are not signposted.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"Each data point is turned into an implication.\",\n    \"create\": \"Ideas are grouped and each has a reason.\",\n    \"conclude\": \"The answer comes first with reasons, a risk and next steps.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Say the equation itself: cafés times cups per café per day.\",\n    \"Announce the split into chain outlets and independents before the first number.\",\n    \"Give a hypothesis that could be wrong, for example that chains sell more than half the cups.\"\n  ]\n}"
+      }
+    ],
+    "R10": [
+      {
+        "label": "conclude valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"conclude\",\n    \"t\": 330,\n    \"quote\": \"My recommendation is that the bakery should look into its costs.\",\n    \"why\": \"The close names no action and uses none of the analysis.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"Each data point is turned into an implication.\",\n    \"create\": \"Ideas are grouped and each has a reason.\",\n    \"conclude\": \"The close names no action and uses none of the analysis.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Open with the number or the action.\",\n    \"Give two reasons that carry figures from your analysis.\",\n    \"Name one risk that would change the answer and one next step.\"\n  ]\n}"
+      },
+      {
+        "label": "provider error: HTTP 500",
+        "status": 500,
+        "text": "{\"error\": {\"type\": \"overloaded\"}}"
+      },
+      {
+        "label": "conclude valid",
+        "status": 200,
+        "text": "{\n  \"main_weakness\": {\n    \"dimension\": \"conclude\",\n    \"t\": 330,\n    \"quote\": \"Next steps: keep an eye on costs over the coming months.\",\n    \"why\": \"The risk and the next step are empty.\"\n  },\n  \"comments\": {\n    \"ask\": \"The questions set the scope before any structure.\",\n    \"build\": \"The structure is stated before the numbers.\",\n    \"drive\": \"Requests are precise and each transition is self-started.\",\n    \"compute\": \"Arithmetic is spoken with units.\",\n    \"check\": \"The result is tested another way.\",\n    \"insight\": \"Each data point is turned into an implication.\",\n    \"create\": \"Ideas are grouped and each has a reason.\",\n    \"conclude\": \"The risk and the next step are empty.\",\n    \"presence\": \"Turns are short and the candidate checks in.\"\n  },\n  \"fixes\": [\n    \"Open with the number or the action.\",\n    \"Give two reasons that carry figures from your analysis.\",\n    \"Name one risk that would change the answer and one next step.\"\n  ]\n}"
+      }
+    ]
+  },
+  "expected": {
+    "cases": {
+      "R01": {
+        "named": [
+          "ask",
+          "ask",
+          "ask"
+        ],
+        "hits": 3,
+        "passed": true
+      },
+      "R02": {
+        "named": [
+          "build",
+          "ask",
+          "build"
+        ],
+        "hits": 2,
+        "passed": true
+      },
+      "R03": {
+        "named": [
+          "check",
+          "compute",
+          "check"
+        ],
+        "hits": 1,
+        "passed": false
+      },
+      "R04": {
+        "named": [
+          "check",
+          "check",
+          null
+        ],
+        "hits": 2,
+        "passed": true
+      },
+      "R05": {
+        "named": [
+          "conclude",
+          null,
+          "conclude"
+        ],
+        "hits": 2,
+        "passed": true
+      },
+      "R06": {
+        "named": [
+          "drive",
+          "insight",
+          "drive"
+        ],
+        "hits": 2,
+        "passed": true
+      },
+      "R07": {
+        "named": [
+          "insight",
+          "insight",
+          "check"
+        ],
+        "hits": 2,
+        "passed": true
+      },
+      "R08": {
+        "named": [
+          "create",
+          "create",
+          null
+        ],
+        "hits": 2,
+        "passed": true
+      },
+      "R09": {
+        "named": [
+          "presence",
+          "build",
+          "build"
+        ],
+        "hits": 1,
+        "passed": false
+      },
+      "R10": {
+        "named": [
+          "conclude",
+          null,
+          "conclude"
+        ],
+        "hits": 2,
+        "passed": true
+      }
+    },
+    "passed": 8,
+    "of": 10,
+    "meetsBar": true
+  }
+}

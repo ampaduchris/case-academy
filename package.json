@@ -15,7 +15,8 @@
     "trace": "node scripts/trace.ts",
     "content": "node scripts/lint-content.ts",
     "baseline": "WRITE_BASELINE=1 vitest run tests/baseline.test.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "eval:review": "node scripts/eval-review.ts"
   },
   "dependencies": {
     "preact": "^11.3.0"

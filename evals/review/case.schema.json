@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Model review eval case (spec 12.3, REQ-165)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "base", "planted", "change", "why", "goodReview", "rulesCatch", "edits", "attempt"],
+  "properties": {
+    "schema": { "const": 1 },
+    "id": { "type": "string", "pattern": "^R(0[1-9]|10)$" },
+    "base": { "type": "string", "pattern": "^T\\d\\d$" },
+    "planted": { "enum": ["ask", "build", "drive", "compute", "check", "insight", "create", "conclude", "presence"] },
+    "change": { "type": "string", "minLength": 1 },
+    "why": { "type": "string", "minLength": 1 },
+    "goodReview": { "type": "string", "minLength": 1 },
+    "rulesCatch": { "type": "boolean" },
+    "edits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "type": "object", "additionalProperties": false, "required": ["op", "t"], "properties": { "op": { "const": "delete" }, "t": { "type": "integer" } } },
+          { "type": "object", "additionalProperties": false, "required": ["op", "t", "say"], "properties": { "op": { "const": "replace" }, "t": { "type": "integer" }, "say": { "type": "string", "minLength": 1 } } },
+          { "type": "object", "additionalProperties": false, "required": ["op", "t", "from", "to"], "properties": { "op": { "const": "edit" }, "t": { "type": "integer" }, "from": { "type": "string", "minLength": 1 }, "to": { "type": "string" } } },
+          { "type": "object", "additionalProperties": false, "required": ["op", "t", "to"], "properties": { "op": { "const": "move" }, "t": { "type": "integer" }, "to": { "type": "integer" } } },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["op", "after", "turns"],
+            "properties": {
+              "op": { "const": "insert" },
+              "after": { "type": "integer" },
+              "turns": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["who", "t", "say"],
+                  "properties": { "who": { "enum": ["interviewer", "candidate"] }, "t": { "type": "integer" }, "say": { "type": "string", "minLength": 1 } }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "attempt": { "type": "object" }
+  }
+}

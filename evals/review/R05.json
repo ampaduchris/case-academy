@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "id": "R05",
+  "base": "T01",
+  "planted": "conclude",
+  "change": "A recap of steps in place of an answer",
+  "why": "The close retells the steps and never states the answer, a risk or a next step. This is the 1 descriptor for Conclude.",
+  "goodReview": "Open with the number, then two reasons with figures, one risk and one next step.",
+  "rulesCatch": true,
+  "edits": [
+    {
+      "op": "replace",
+      "t": 200,
+      "say": "So, to recap: I asked about scope, set up an equation, sized the cafés at 400, split chains and independents, multiplied through, and checked it from the demand side. That is how I got there."
+    }
+  ],
+  "attempt": {
+    "schema": 1,
+    "id": "R05",
+    "kind": "estimation",
+    "format": "candidate-led",
+    "mode": "interview",
+    "itemId": "E-A",
+    "style": "Standard",
+    "seed": null,
+    "clockS": 480,
+    "overrunS": 0,
+    "input": "typed",
+    "turns": [
+      {
+        "who": "interviewer",
+        "t": 0,
+        "say": "How many cups of coffee do cafés in Leeds sell on a weekday?"
+      },
+      {
+        "who": "candidate",
+        "t": 8,
+        "say": "Let me restate: we want cups of coffee sold by cafés in Leeds on one ordinary weekday. Two quick questions. Do we count cafés only, or also restaurants, offices and petrol stations? And is a weekday an average working day, with no event in town?"
+      },
+      {
+        "who": "interviewer",
+        "t": 30,
+        "say": "Cafés and coffee chains only. An ordinary working day."
+      },
+      {
+        "who": "candidate",
+        "t": 36,
+        "say": "Here is the equation: number of cafés times cups sold per café per day. I will split cafés into chain outlets and independents, because chain outlets on busy streets sell far more. My hypothesis is that chains sell more than half the cups from fewer than half the sites. I would start with the number of cafés, then the cups per site. Does that approach work?"
+      },
+      {
+        "who": "interviewer",
+        "t": 65,
+        "say": "Go ahead."
+      },
+      {
+        "who": "candidate",
+        "t": 70,
+        "say": "Method first: I size cafés from population. Leeds has about 800,000 people. I assume one café per 2,000 people, because a neighbourhood of a few thousand people supports one or two, so 800,000 divided by 2,000 is 400 cafés. I assume 30% are chain outlets, so 400 times 0.3 is 120 chain outlets and 280 independents."
+      },
+      {
+        "who": "candidate",
+        "t": 110,
+        "say": "A chain outlet serves about one customer a minute over a ten-hour day, because of the morning and lunch queues, so about 600 cups a day. 120 times 600 is 72,000 cups. An independent sells about 200 cups, a third of that, because it has fewer seats and less passing trade. 280 times 200 is 56,000 cups. 72,000 plus 56,000 is 128,000 cups. I rounded the café count down, so this is slightly low."
+      },
+      {
+        "who": "candidate",
+        "t": 160,
+        "say": "As a check with a second method, from the demand side: if 15% of the 800,000 people buy one café coffee on a weekday, 800,000 times 0.15 is 120,000 cups. The two results are within about 7% of each other. The most sensitive input is cups per chain outlet: at 500 instead of 600, the total drops by 12,000. Does that check cover what you need?"
+      },
+      {
+        "who": "interviewer",
+        "t": 195,
+        "say": "Yes."
+      },
+      {
+        "who": "candidate",
+        "t": 200,
+        "say": "So, to recap: I asked about scope, set up an equation, sized the cafés at 400, split chains and independents, multiplied through, and checked it from the demand side. That is how I got there."
+      }
+    ],
+    "events": [],
+    "hints": {},
+    "unlocked": [],
+    "flags": {
+      "brainstorm": false,
+      "gaveUp": false
+    }
+  }
+}
