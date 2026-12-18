@@ -78,6 +78,9 @@ test("[REQ-120] [REQ-121] [REQ-123] [REQ-136] flow 9: diagnostic to skill map, p
 test("[REQ-124] [REQ-125] [REQ-126] [REQ-136] flow 10: spaced drills, due order under an injected time source", async ({ page }) => {
   const askDrill = read("drills/dr-ask-two-questions.json");
   const calcDrill = read("drills/dr-compute-aloud.json");
+  // The other drills are marked done, so that the queue holds only the two this flow uses.
+  const others = readdirSync(new URL("../content/drills/", import.meta.url)).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, "")).filter((id) => id !== askDrill.id && id !== calcDrill.id);
+  await seedStorage(page, { ...SEED, drills: Object.fromEntries(others.map((id) => [id, { step: 2, dueAt: 0, done: true }])) });
   await page.clock.install({ time: 0 });
   await page.clock.pauseAt(1000);
   // With the clock paused, effects (hash listener, queue refresh) run only when time moves: settle after each page change.
