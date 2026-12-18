@@ -3,7 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import type { ComponentChildren } from "preact";
 import { rangeVerdict } from "../maths/estimation";
 import { score } from "../scorer";
-import type { Scorecard } from "../scorer";
+import type { Attempt, Scorecard } from "../scorer";
 import { STAGES } from "../scorer/types";
 import type { Stage } from "../scorer/types";
 import {
@@ -119,8 +119,9 @@ function PracticeCase({ item }: { item: ContentItem }) {
   const [answers, setAnswers] = useState<StageAnswers>({});
   const [keyShown, setKeyShown] = useState(false);
   const [card, setCard] = useState<Scorecard | null>(null);
+  const [attemptDone, setAttemptDone] = useState<Attempt | null>(null);
 
-  if (card) return <ScorecardView card={card} />;
+  if (card) return <ScorecardView card={card} {...(attemptDone ? { review: { attempt: attemptDone, prompt: item.prompt ?? "" } } : {})} />;
   const stage = STAGES[step]!;
   const answer = answers[stage] ?? "";
   const last = step === STAGES.length - 1;
@@ -134,6 +135,7 @@ function PracticeCase({ item }: { item: ContentItem }) {
     const attempt = buildPracticeAttempt({ id: newId(item), item, answers });
     const scored = score(attempt, toScorerItem(item));
     addAttempt({ id: attempt.id, itemId: item.id, type: "case", at: Date.now(), detail: { scores: scored.scores } });
+    setAttemptDone(attempt);
     setCard(scored);
   };
 

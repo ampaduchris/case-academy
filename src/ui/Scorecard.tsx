@@ -1,11 +1,12 @@
-import type { Scorecard } from "../scorer";
+import type { Attempt, Scorecard } from "../scorer";
+import { ReviewPanel } from "./ReviewPanel";
 
 const DIM_NAMES: Record<string, string> = {
   ask: "Ask", build: "Build", drive: "Drive", compute: "Compute", check: "Check",
   insight: "Insight", create: "Create", conclude: "Conclude", presence: "Presence",
 };
 
-export function ScorecardView({ card, events, backHref = "#/practice" }: { card: Scorecard; backHref?: string; events?: { type: string; t: number; recovery: string }[] }) {
+export function ScorecardView({ card, events, backHref = "#/practice", review }: { card: Scorecard; backHref?: string; review?: { attempt: Attempt; prompt: string }; events?: { type: string; t: number; recovery: string }[] }) {
   const live = Object.entries(card.scores).filter(([, v]) => v !== null);
   return (
     <section>
@@ -43,6 +44,7 @@ export function ScorecardView({ card, events, backHref = "#/practice" }: { card:
           <li key={f}>{f}</li>
         ))}
       </ol>
+      {review ? <ReviewPanel input={{ attempt: review.attempt, prompt: review.prompt, card }} /> : null}
       <p><a href={backHref}>Back to the list</a></p>
     </section>
   );
