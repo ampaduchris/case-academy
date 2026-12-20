@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Use GitHub private vulnerability reporting: the "Report a vulnerability" button on the Security tab of this repository. Please do not open a public issue for a vulnerability.
+Use GitHub private vulnerability reporting: the "Report a vulnerability" button on the Security tab of this repository, at https://github.com/ampaduchris/case-academy/security/advisories/new. Please do not open a public issue for a vulnerability.
 
 ## Scope
 
